@@ -1,6 +1,10 @@
 package com.junsang.course_backend.domain.place.collection.pipeline.naver.service;
 
+import com.junsang.course_backend.infra.naver.dto.response.NaverLocalSearchResponse.NaverLocalItem;
+import java.math.BigDecimal;
+import java.text.Normalizer;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.regex.Pattern;
 import org.springframework.stereotype.Component;
 import org.springframework.web.util.HtmlUtils;
@@ -26,7 +30,7 @@ public class NaverPlaceNormalizer {
 
     // HTML과 구분 문자를 제거해 장소명 비교 문자열을 만든다.
     public String normalizeName(String value) {
-        return NON_NAME_CHARACTER.matcher(cleanTitle(value))
+        return NON_NAME_CHARACTER.matcher(Normalizer.normalize(cleanTitle(value), Normalizer.Form.NFC))
                 .replaceAll("")
                 .toLowerCase(Locale.ROOT);
     }
@@ -49,6 +53,44 @@ public class NaverPlaceNormalizer {
             }
         }
         return String.join("", tokens);
+    }
+
+    boolean sameAddress(String left, String right) {
+        String normalizedLeft = normalizeAddress(left);
+        String normalizedRight = normalizeAddress(right);
+        return !normalizedLeft.isEmpty()
+                && !normalizedRight.isEmpty()
+                && (normalizedLeft.equals(normalizedRight)
+                        || normalizeBaseAddress(left).equals(normalizeBaseAddress(right))
+                                && !hasConflictingAddressDetail(left, right));
+    }
+
+    boolean hasAddressNumber(String value) {
+        return WHITESPACE.splitAsStream(normalizeAdministrativeName(value))
+                .anyMatch(token -> ADDRESS_NUMBER.matcher(token).matches());
+    }
+
+    boolean isLocalityPrefix(String abbreviated, String fullAddress) {
+        String prefix = normalizeAdministrativeName(abbreviated);
+        return prefix.split(" ").length >= 3 && normalizeAdministrativeName(fullAddress).startsWith(prefix + " ");
+    }
+
+    // API Hub returns WGS84 longitude and latitude in units of 10^-7 degrees.
+    Optional<Coordinates> coordinates(NaverLocalItem item) {
+        if (item.mapx() == null || item.mapy() == null
+                || !item.mapx().matches("[0-9]{9,10}") || !item.mapy().matches("[0-9]{9}")) {
+            return Optional.empty();
+        }
+        BigDecimal longitude = BigDecimal.valueOf(Long.parseLong(item.mapx()), 7);
+        BigDecimal latitude = BigDecimal.valueOf(Long.parseLong(item.mapy()), 7);
+        if (longitude.doubleValue() < 124 || longitude.doubleValue() > 132
+                || latitude.doubleValue() < 32 || latitude.doubleValue() > 40) {
+            return Optional.empty();
+        }
+        return Optional.of(new Coordinates(latitude, longitude));
+    }
+
+    record Coordinates(BigDecimal latitude, BigDecimal longitude) {
     }
 
     // 두 주소에 모두 상세 정보가 있고 서로 다르면 같은 장소로 보지 않는다.

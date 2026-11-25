@@ -210,7 +210,7 @@ public class AiBatchResultWriter {
                 temp.getLatitude(),
                 temp.getLongitude(),
                 temp.getKakaoPlaceUrl(),
-                createNaverSearchUrl(temp),
+                resolveNaverUrl(temp, place.getNaverSearchUrl()),
                 temp.getPhone()
         );
         return place;
@@ -232,7 +232,7 @@ public class AiBatchResultWriter {
                 temp.getLatitude(),
                 temp.getLongitude(),
                 temp.getKakaoPlaceUrl(),
-                createNaverSearchUrl(temp),
+                resolveNaverUrl(temp, null),
                 temp.getPhone(),
                 false,
                 null,
@@ -258,8 +258,11 @@ public class AiBatchResultWriter {
         return preferred == null || preferred.isBlank() ? fallback : preferred;
     }
 
-    // 기존 Temp 데이터도 최종 Place 저장 시 최신 형식의 네이버 검색 링크로 보정한다.
-    private String createNaverSearchUrl(PlaceCollectionTemp temp) {
+    // 최종 저장에서 최신 상세 링크를 우선하고 기존 Place의 상세 링크도 보존한다.
+    private String resolveNaverUrl(PlaceCollectionTemp temp, String existingUrl) {
+        String matchedUrl = temp.getNaverSearchUrl();
+        if (naverSearchUrlCreator.isPlaceDetailUrl(matchedUrl)) return matchedUrl;
+        if (naverSearchUrlCreator.isPlaceDetailUrl(existingUrl)) return existingUrl;
         return naverSearchUrlCreator.create(temp.getName(), temp.getAddressName());
     }
 

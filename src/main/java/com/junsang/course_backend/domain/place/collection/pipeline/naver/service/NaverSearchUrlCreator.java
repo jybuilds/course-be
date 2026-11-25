@@ -1,5 +1,6 @@
 package com.junsang.course_backend.domain.place.collection.pipeline.naver.service;
 
+import java.net.URI;
 import org.springframework.stereotype.Component;
 import org.springframework.web.util.UriComponentsBuilder;
 
@@ -22,6 +23,29 @@ public class NaverSearchUrlCreator {
                 .pathSegment("p", "search", createQuery(name, address))
                 .encode()
                 .toUriString();
+    }
+
+    public boolean isPlaceDetailUrl(String url) {
+        if (url == null || url.isBlank()) return false;
+
+        URI uri;
+        try {
+            uri = URI.create(url);
+        } catch (IllegalArgumentException invalidUrl) {
+            return false;
+        }
+        String host = uri.getHost();
+        if (!"https".equalsIgnoreCase(uri.getScheme()) || host == null
+                || uri.getUserInfo() != null || uri.getPort() != -1) {
+            return false;
+        }
+        String path = uri.getPath();
+        if ("map.naver.com".equalsIgnoreCase(host)) {
+            return path.matches("/(?:p/|v5/)?(?:entry/)?place/[0-9]+/?");
+        }
+        return ("m.place.naver.com".equalsIgnoreCase(host) || "pcmap.place.naver.com".equalsIgnoreCase(host)
+                || "place.naver.com".equalsIgnoreCase(host))
+                && path.matches("/[a-zA-Z]+/[0-9]+(?:/.*)?");
     }
 
     // 지번주소에서 법정동 표기를 찾아 검색어에 사용할 동네명으로 바꾼다.

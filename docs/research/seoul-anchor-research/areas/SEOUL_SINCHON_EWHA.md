@@ -11,7 +11,7 @@
 
 ## 추가 확인
 
-- POPUP: 현대백화점 신촌 유플렉스. 여러 층의 교체 팝업 이력과 현장후기 플랫폼 기록을 대조. 종료 행사는 현재 이용 가능 근거가 아니다.
+- POPUP: 현대백화점유플렉스 신촌점. 여러 층의 교체 팝업 이력과 현장후기 플랫폼 기록을 대조. 종료 행사는 현재 이용 가능 근거가 아니다.
 - PERFORMANCE: 유플렉스 앞 스타광장. 여러 그룹 공연·관람객 사진과 정례화 계획 확인. 행사 편성일 방문 조건.
 - EXHIBITION: 이대박물관 일반 관람 공식 페이지 확인. 독립 방문 근거는 추가 조사 중.
 - WORKSHOP: 솜씨당 클래스 페이지는 본문 추출이 되지 않아 독립 후기 확인을 완료하지 못함.
@@ -24,10 +24,10 @@
 |---|---|---|
 |CAFE|독수리다방|역사 있는 카페 공간에서 커피와 대화|
 |BOOKSTORE|홍익문고|직원 추천 비밀책과 도서 탐색·구매|
-|POPUP|현대백화점 신촌 유플렉스|여러 캐릭터·게임·뷰티 팝업과 굿즈 탐방|
-|PERFORMANCE|신촌 유플렉스 앞 스타광장|공연 일정에 맞춰 신인 아이돌 무대·팬 이벤트 관람|
+|POPUP|현대백화점유플렉스 신촌점|여러 캐릭터·게임·뷰티 팝업과 굿즈 탐방|
+|PERFORMANCE|스타광장|공연 일정에 맞춰 신인 아이돌 무대·팬 이벤트 관람|
 |CAFE|미네르바|사이폰 원두 커피와 오래된 대학가 카페 공간 체험|
-|SHOPPING|현대백화점 신촌 유플렉스|패션·캐릭터 상품을 비교하며 탐색·구매|
+|SHOPPING|현대백화점유플렉스 신촌점|패션·캐릭터 상품을 비교하며 탐색·구매|
 |WALK|연세로·신촌 문학의거리 산책|문학·청년문화 흔적과 골목을 따라 걷기|
 |WALK|연세대 신촌캠퍼스 역사건축 산책|대학 캠퍼스의 근대 건축과 역사 흔적을 걸으며 감상|
 
@@ -61,11 +61,11 @@ EXHIBITION·WORKSHOP은 조사했으나 근거 부족으로 채택하지 않았�
 
 ### recommend_visit_places용 목록
 - CAFE: ["독수리다방", "미네르바"]
-- SHOPPING: ["현대백화점 신촌 유플렉스"]
-- POPUP: ["현대백화점 신촌 유플렉스"]
+- SHOPPING: ["현대백화점유플렉스 신촌점"]
+- POPUP: ["현대백화점유플렉스 신촌점"]
 - EXHIBITION: []
 - WALK: ["연세로·신촌 문학의거리 산책", "연세대 신촌캠퍼스 역사건축 산책"]
-- PERFORMANCE: ["신촌 유플렉스 앞 스타광장"]
+- PERFORMANCE: ["스타광장"]
 - BOOKSTORE: ["홍익문고"]
 - WORKSHOP: []
 
@@ -77,10 +77,10 @@ EXHIBITION·WORKSHOP은 조사했으나 근거 부족으로 채택하지 않았�
 |---|---|---|---|
 | CAFE | 독수리다방 | 역사 있는 카페 공간에서 커피와 대화 | [SRC-SC-EAGLE-FIELD](https://standmode.tistory.com/30) |
 | BOOKSTORE | 홍익문고 | 직원 추천 비밀책과 도서 탐색·구매 | [SRC-SC-HONGIK-FIELD](https://v.daum.net/v/20260731043244586) |
-| POPUP | 현대백화점 신촌 유플렉스 | 여러 캐릭터·게임·뷰티 팝업과 굿즈 탐방 | [SRC-SC-UPLEX-POPGA](https://www.popga.co.kr/content/magazine/465) · [SRC-SC-UPLEX-REVIEWS](https://prezem.site/places/1537/) |
-| PERFORMANCE | 신촌 유플렉스 앞 스타광장 | 공연 일정에 맞춰 신인 아이돌 무대·팬 이벤트 관람 | [SRC-SC-STAR-PERFORMANCE](https://www.newspim.com/news/view/20260922000199) |
+| POPUP | 현대백화점유플렉스 신촌점 | 여러 캐릭터·게임·뷰티 팝업과 굿즈 탐방 | [SRC-SC-UPLEX-POPGA](https://www.popga.co.kr/content/magazine/465) · [SRC-SC-UPLEX-REVIEWS](https://prezem.site/places/1537/) |
+| PERFORMANCE | 스타광장 | 공연 일정에 맞춰 신인 아이돌 무대·팬 이벤트 관람 | [SRC-SC-STAR-PERFORMANCE](https://www.newspim.com/news/view/20260922000199) |
 | CAFE | 미네르바 | 사이폰 원두 커피와 오래된 대학가 카페 공간 체험 | [SRC-SC-MINERVA-FIELD](https://thing-i-love.com/entry/minerva) · [SRC-SC-MINERVA-HERITAGE](https://futureheritage.seoul.go.kr/futureHeritageMeet/futureHeritage/view.do?htNo=2531) |
-| SHOPPING | 현대백화점 신촌 유플렉스 | 패션·캐릭터 상품을 비교하며 탐색·구매 | [SRC-SC-UPLEX-SHOP-FIELD](https://view.asiae.co.kr/article/2009082321424856136) · [SRC-SC-UPLEX-POPGA](https://www.popga.co.kr/content/magazine/465) |
+| SHOPPING | 현대백화점유플렉스 신촌점 | 패션·캐릭터 상품을 비교하며 탐색·구매 | [SRC-SC-UPLEX-SHOP-FIELD](https://view.asiae.co.kr/article/2009082321424856136) · [SRC-SC-UPLEX-POPGA](https://www.popga.co.kr/content/magazine/465) |
 | WALK | 연세로·신촌 문학의거리 산책 | 문학·청년문화 흔적과 골목을 따라 걷기 | [SRC-SC-WALK-FIELD](https://mediahub.seoul.go.kr/archives/2007939) |
 | WALK | 연세대 신촌캠퍼스 역사건축 산책 | 대학 캠퍼스의 근대 건축과 역사 흔적을 걸으며 감상 | [SRC-SC-WALK-FIELD](https://mediahub.seoul.go.kr/archives/2007939) |
 

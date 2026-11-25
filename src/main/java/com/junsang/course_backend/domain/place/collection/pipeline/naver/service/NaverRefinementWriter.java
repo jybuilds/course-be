@@ -20,26 +20,26 @@ public class NaverRefinementWriter {
 
     private final PlaceCollectionTempRepository tempRepository;
 
-    // Temp를 읽기 전용 트랜잭션으로 조회한다.
-    @Transactional(readOnly = true)
-    public PlaceCollectionTemp find(Long tempId) {
-        return tempRepository.findById(tempId).orElseThrow(() -> new IllegalArgumentException("정제 Temp 없음: " + tempId));
-    }
-
-    // 외부 API 호출 전에 처리 상태를 저장한다.
+    // 선점 트랜잭션에서 읽은 스냅샷을 반환해 외부 호출 전 같은 행을 다시 읽지 않는다.
     @Transactional
-    public boolean tryStart(Long tempId) {
-        PlaceCollectionTemp temp = tempRepository.findByIdForUpdate(tempId)
-                .orElseThrow(() -> new IllegalArgumentException("정제할 임시 장소를 찾을 수 없습니다: " + tempId));
+    public Claim tryStart(Long tempId) {
+        PlaceCollectionTemp temp = findTemp(tempId);
         if (temp.getProcessingStep() != PlaceCollectionStep.NAVER_ENRICHMENT
                 || (temp.getStatus() != PlaceCollectionTempStatus.PENDING
-                && temp.getStatus() != PlaceCollectionTempStatus.FAILED)) {
-            return false;
+                && temp.getStatus() != PlaceCollectionTempStatus.FAILED)
+                || (temp.getNextRetryAt() != null && temp.getNextRetryAt().isAfter(LocalDateTime.now()))) {
+            return new Claim(temp, false);
         }
-        if (temp.getNextRetryAt() != null
-                && temp.getNextRetryAt().isAfter(LocalDateTime.now())) return false;
         temp.startProcessing();
-        return true;
+        return new Claim(temp, true);
+    }
+
+    public record Claim(PlaceCollectionTemp temp, boolean started) {
+    }
+
+    @Transactional
+    public void useNameOnlySearch(Long tempId) {
+        findTemp(tempId).useNaverNameOnlySearch();
     }
 
     // 지역·블로그 검색이 끝난 네이버 정제 결과를 저장한다.

@@ -11,16 +11,16 @@
 
 | 태그 | 앵커 |
 |---|---|
-| CAFE | 누데이크 하우스 노웨어 도산 |
+| CAFE | 누데이크 누데이크 하우스 노웨어 도산 |
 | SHOPPING | 하우스 노웨어 도산 |
 | POPUP | 선정 보류 — reviews참조 |
 | EXHIBITION | 송은 |
-| MARKET | 강남 영동전통시장 |
+| MARKET | 영동전통시장 |
 | WALK | 도산공원 |
 | PARK | 도산공원 |
 | PERFORMANCE | 광림아트센터 BBCH홀 |
 | BOOKSTORE | 선정 보류 — reviews참조 |
-| TRENDY | 하우스 노웨어 도산 |
+| TRENDY | 누데이크 하우스 노웨어 도산 |
 
 KREAM은 반복행사만으로 채택하지않고 주소·실제참가자료 부족을 남겼다. 10꼬르소꼬모는 카페후기를 서점후기로 대체하지않았다. 하우스도산 쇼핑후기는 외부취합본문이므로 원문접근한계가 있다. 추가 갤러리아·현대압구정·가로수길·편집숍·호림·개별카페는 보완후보이며이목록이전부는아니다.
 
@@ -48,10 +48,10 @@ KREAM은 반복행사만으로 채택하지않고 주소·실제참가자료 부
 |---|---|---|---|
 | EXHIBITION | 송은 | 동시대작가 전시·매체작품 관람 | [SRC-AC-SONGEUN](https://www.a4b4.co.kr/78829) |
 | PERFORMANCE | 광림아트센터 BBCH홀 | 뮤지컬 객석관람 | [SRC-AC-STAGE](https://winny100.tistory.com/88) |
-| CAFE | 누데이크 하우스 노웨어 도산 | 조형적인 디저트·음료 카페체험 | [SRC-AC-HOUSE-VISIT](https://gourmet-database.tistory.com/972) |
+| CAFE | 누데이크 누데이크 하우스 노웨어 도산 | 조형적인 디저트·음료 카페체험 | [SRC-AC-HOUSE-VISIT](https://gourmet-database.tistory.com/972) |
 | SHOPPING | 하우스 노웨어 도산 | 안경 피팅·향수 시향·브랜드상품 비교 | [SRC-AC-HOUSE-SHOP](https://www.diningcode.com/profile.php?rid=3R0Dkg2xiHPR) · [SRC-AC-HOUSE-INFO](https://www.gentlemonster.com/kr/ko/stores/detail/779149629756556663) |
-| TRENDY | 하우스 노웨어 도산 | 브랜드의 조형물·층별 연출 공간 탐방 | [SRC-AC-HOUSE-SHOP](https://www.diningcode.com/profile.php?rid=3R0Dkg2xiHPR) · [SRC-AC-HOUSE-INFO](https://www.gentlemonster.com/kr/ko/stores/detail/779149629756556663) |
-| MARKET | 강남 영동전통시장 | 시장 음식·소매상품 구경 | [SRC-AC-MARKET](https://v.daum.net/v/20210223050832628) |
+| TRENDY | 누데이크 하우스 노웨어 도산 | 브랜드의 조형물·층별 연출 공간 탐방 | [SRC-AC-HOUSE-SHOP](https://www.diningcode.com/profile.php?rid=3R0Dkg2xiHPR) · [SRC-AC-HOUSE-INFO](https://www.gentlemonster.com/kr/ko/stores/detail/779149629756556663) |
+| MARKET | 영동전통시장 | 시장 음식·소매상품 구경 | [SRC-AC-MARKET](https://v.daum.net/v/20210223050832628) |
 | WALK | 도산공원 | 도심공원 내부 짧은산책 | [SRC-AC-PARK-VISIT](https://www.yugacrew.com/crewtalk/21542) · [SRC-AC-PARK-PHOTO](https://myphotohistory.tistory.com/549) · [SRC-AC-PARK-INFO](https://www.gangnam.go.kr/board/gnpark/4/view.do?mid=ID02_011103) |
 | PARK | 도산공원 | 녹지·공원에 머물며 휴식 | [SRC-AC-PARK-VISIT](https://www.yugacrew.com/crewtalk/21542) · [SRC-AC-PARK-INFO](https://www.gangnam.go.kr/board/gnpark/4/view.do?mid=ID02_011103) |
 

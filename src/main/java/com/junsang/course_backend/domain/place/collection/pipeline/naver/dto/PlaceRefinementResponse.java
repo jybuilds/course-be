@@ -19,8 +19,10 @@ public record PlaceRefinementResponse(
 
     // 저장된 Temp 상태를 API 응답으로 변환한다.
     public static PlaceRefinementResponse from(PlaceCollectionTemp temp) {
-        boolean success = temp.getProcessingStep() == PlaceCollectionStep.AI_TAGGING
-                && temp.getStatus() == PlaceCollectionTempStatus.PENDING;
+        boolean success = (temp.getProcessingStep() == PlaceCollectionStep.AI_TAGGING
+                && temp.getStatus() == PlaceCollectionTempStatus.PENDING)
+                || (temp.getProcessingStep() == PlaceCollectionStep.NAVER_ENRICHMENT
+                && temp.getStatus() == PlaceCollectionTempStatus.COMPLETED);
         return new PlaceRefinementResponse(
                 temp.getId(),
                 success,

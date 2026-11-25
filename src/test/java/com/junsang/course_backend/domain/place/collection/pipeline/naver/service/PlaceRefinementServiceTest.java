@@ -2,6 +2,8 @@ package com.junsang.course_backend.domain.place.collection.pipeline.naver.servic
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.inOrder;
+import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -49,7 +51,6 @@ class PlaceRefinementServiceTest {
         PlaceCollectionTempRepository repository = mock(PlaceCollectionTempRepository.class);
         NaverLocalClient client = mock(NaverLocalClient.class);
         PlaceCollectionTemp temp = createTemp();
-        when(repository.findById(1L)).thenReturn(Optional.of(temp));
         when(repository.findByIdForUpdate(1L)).thenReturn(Optional.of(temp));
         var cause = new RestClientResponseException(
                 "provider error", status, "", null, null, null
@@ -68,10 +69,8 @@ class PlaceRefinementServiceTest {
     void leavesAlreadyClaimedTempProcessing() {
         PlaceCollectionTempRepository repository = mock(PlaceCollectionTempRepository.class);
         NaverLocalClient client = mock(NaverLocalClient.class);
-        PlaceCollectionTemp pendingSnapshot = createTemp();
         PlaceCollectionTemp claimed = createTemp();
         claimed.startProcessing();
-        when(repository.findById(1L)).thenReturn(Optional.of(pendingSnapshot), Optional.of(claimed));
         when(repository.findByIdForUpdate(1L)).thenReturn(Optional.of(claimed));
 
         assertThat(createService(repository, client, mock(NaverBlogClient.class)).refine(1L).success())
@@ -111,7 +110,6 @@ class PlaceRefinementServiceTest {
                 "1274277000",
                 "363275000"
         );
-        when(repository.findById(1L)).thenReturn(Optional.of(temp));
         when(repository.findByIdForUpdate(1L)).thenReturn(Optional.of(temp));
         when(repository.save(temp)).thenReturn(temp);
         when(client.search("성심당 본점 은행동"))
@@ -156,7 +154,6 @@ class PlaceRefinementServiceTest {
                 "1274277000",
                 "363275000"
         );
-        when(repository.findById(1L)).thenReturn(Optional.of(temp));
         when(repository.findByIdForUpdate(1L)).thenReturn(Optional.of(temp));
         when(repository.save(temp)).thenReturn(temp);
         when(client.search("성심당 본점 은행동"))
@@ -180,7 +177,6 @@ class PlaceRefinementServiceTest {
                 "성심당 본점", "", "카페,디저트>베이커리", "", "",
                 "대전광역시 중구 은행동 145", "대전광역시 중구 대종로480번길 15", "", ""
         );
-        when(repository.findById(1L)).thenReturn(Optional.of(temp));
         when(repository.findByIdForUpdate(1L)).thenReturn(Optional.of(temp));
         when(localClient.search("성심당 본점 은행동"))
                 .thenReturn(new NaverLocalSearchResponse("", 1, 1, 1, List.of(matched)));
@@ -194,6 +190,92 @@ class PlaceRefinementServiceTest {
         assertThat(temp.getNaverBlogStatus()).isEqualTo(NaverBlogCollectionStatus.FAILED);
         assertThat(temp.getNaverBlogErrorMessage()).isEqualTo("외부 API 오류: NAVER_BLOG_API_REQUEST_FAILED");
         assertThat(temp.getProcessingStep()).isEqualTo(PlaceCollectionStep.AI_TAGGING);
+    }
+
+    @Test
+    void collectsOnlyNaverBlogEvidenceForPreviouslyAdoptedPlace() {
+        var repository = mock(PlaceCollectionTempRepository.class);
+        var local = mock(NaverLocalClient.class);
+        var blog = mock(NaverBlogClient.class);
+        var temp = PlaceCollectionTemp.createNaver(mock(Area.class), "naver-key", PlaceType.CAFE,
+                "테스트카페", "서울 마포구 합정동 12", "서울 마포구 포은로 12", "카페,디저트",
+                new BigDecimal("37.55"), new BigDecimal("126.91"), "https://map.naver.com/p/search/test");
+        when(repository.findByIdForUpdate(1L)).thenReturn(Optional.of(temp));
+        when(blog.search("테스트카페 합정동")).thenReturn(new NaverBlogSearchResponse("", 2, 1, 2, List.of(
+                new NaverBlogItem("테스트 카페 방문", "커피 후기", "20261123"),
+                new NaverBlogItem("합정동 타 매장", "다른 가게 소개", "20261123")
+        )));
+
+        assertThat(createService(repository, local, blog).refine(1L).success()).isTrue();
+        verifyNoInteractions(local);
+        verify(blog).search("테스트카페 합정동");
+        assertThat(temp.getProvider()).isEqualTo(PlaceProvider.NAVER);
+        assertThat(temp.getKakaoCategoryName()).isNull();
+        assertThat(temp.getKakaoPlaceUrl()).isNull();
+        assertThat(temp.getPhone()).isNull();
+        assertThat(temp.getNaverBlogEvidence()).contains("테스트 카페 방문").doesNotContain("타 매장");
+    }
+
+    @Test
+    void triesNameOnlyAfterBothAddressQueriesReturnNoCandidates() {
+        var repository = mock(PlaceCollectionTempRepository.class);
+        var local = mock(NaverLocalClient.class);
+        var blog = mock(NaverBlogClient.class);
+        var temp = createTemp();
+        var empty = new NaverLocalSearchResponse("", 0, 1, 0, List.of());
+        var matched = new NaverLocalItem("성심당 본점", "", "카페,디저트>베이커리", "", "",
+                "대전광역시 중구 은행동 145", "대전광역시 중구 대종로480번길 15", "", "");
+        when(repository.findByIdForUpdate(1L)).thenReturn(Optional.of(temp));
+        when(local.search("성심당 본점 은행동")).thenReturn(empty);
+        when(local.search("성심당 본점 대전 중구 대종로480번길 15")).thenReturn(empty);
+        when(local.search("성심당 본점")).thenReturn(new NaverLocalSearchResponse("", 1, 1, 1, List.of(matched)));
+        when(blog.search("성심당 본점 은행동")).thenReturn(new NaverBlogSearchResponse("", 0, 1, 0, List.of()));
+
+        assertThat(createService(repository, local, blog).refine(1L).success()).isTrue();
+
+        var sequence = inOrder(local);
+        sequence.verify(local).search("성심당 본점 은행동");
+        sequence.verify(local).search("성심당 본점 대전 중구 대종로480번길 15");
+        sequence.verify(local).search("성심당 본점");
+        sequence.verifyNoMoreInteractions();
+        assertThat(temp.isNaverNameOnlySearch()).isTrue();
+    }
+
+    @Test
+    void doesNotRepeatNameOnlyWhenItWasAlreadyTheFirstQuery() {
+        var repository = mock(PlaceCollectionTempRepository.class);
+        var local = mock(NaverLocalClient.class);
+        var temp = createTemp("은행동성심당");
+        var empty = new NaverLocalSearchResponse("", 0, 1, 0, List.of());
+        when(repository.findByIdForUpdate(1L)).thenReturn(Optional.of(temp));
+        when(local.search(anyString())).thenReturn(empty);
+
+        assertThat(createService(repository, local, mock(NaverBlogClient.class)).refine(1L).errorCode())
+                .isEqualTo(PlaceRefinementErrorCode.NAVER_RESULT_NOT_FOUND);
+        verify(local).search("은행동성심당");
+        verify(local).search("은행동성심당 대전 중구 대종로480번길 15");
+        verifyNoMoreInteractions(local);
+    }
+
+    @Test
+    void resumedNameOnlySearchDoesNotRepeatAddressQueriesOrAdoptAnotherBranch() {
+        var repository = mock(PlaceCollectionTempRepository.class);
+        var local = mock(NaverLocalClient.class);
+        var blog = mock(NaverBlogClient.class);
+        var temp = createTemp();
+        temp.startProcessing();
+        temp.useNaverNameOnlySearch();
+        temp.deferNaver(null);
+        var otherBranch = new NaverLocalItem("성심당 본점", "", "카페,디저트>베이커리", "", "",
+                "대전광역시 중구 오류동 1", "대전광역시 중구 오류로 1", "", "");
+        when(repository.findByIdForUpdate(1L)).thenReturn(Optional.of(temp));
+        when(local.search("성심당 본점")).thenReturn(new NaverLocalSearchResponse("", 1, 1, 1, List.of(otherBranch)));
+
+        assertThat(createService(repository, local, blog).refine(1L).errorCode())
+                .isEqualTo(PlaceRefinementErrorCode.NAVER_PLACE_NOT_MATCHED);
+        verify(local).search("성심당 본점");
+        verifyNoMoreInteractions(local);
+        verifyNoInteractions(blog);
     }
 
     private PlaceRefinementService createService(
@@ -214,17 +296,22 @@ class PlaceRefinementServiceTest {
                 new NaverBlogEvidenceFilter(),
                 new NaverRefinementWriter(repository),
                 new PlaceTypeClassifier(ruleRepository),
-                new NaverRefinementErrorHandler(new NaverRefinementWriter(repository))
+                new NaverRefinementErrorHandler(new NaverRefinementWriter(repository)),
+                mock(NaverPlaceAdoption.class)
         );
     }
 
     private PlaceCollectionTemp createTemp() {
+        return createTemp("성심당 본점");
+    }
+
+    private PlaceCollectionTemp createTemp(String name) {
         return PlaceCollectionTemp.create(
                 mock(Area.class),
                 PlaceProvider.KAKAO,
                 "1",
                 PlaceType.CAFE,
-                "성심당 본점",
+                name,
                 "대전 중구 은행동 145",
                 "대전 중구 대종로480번길 15",
                 "카페",

@@ -21,9 +21,9 @@ PARK·PERFORMANCE 및 추가 주요후보 검토중.
 
 ## 9태그 1차 검토 마감
 
-- CAFE: 피크닉 piknic
+- CAFE: 피크닉
 - SHOPPING: 무신사 스탠다드 명동점, 남대문시장
-- EXHIBITION: 피크닉 piknic, 문화역서울284, 서울시립미술관 서소문본관
+- EXHIBITION: 피크닉, 문화역서울284, 서울시립미술관 서소문본관
 - MARKET: 남대문시장
 - WALK: 서울로7017, 서대문독립공원, 덕수궁, 덕수궁 돌담길·정동길
 - PARK: 서대문독립공원
@@ -44,8 +44,8 @@ PARK·PERFORMANCE 및 추가 주요후보 검토중.
 | MARKET | 남대문시장 | 상품골목·먹거리를 함께 경험하는 시장 나들이 | [SRC-SN-MARKET-FIELD](https://m.ohmynews.com/NWS_Web/Mobile/amp.aspx?CNTN_CD=A0003253110) · [SRC-SN-MARKET-NEWS](https://v.daum.net/v/20260829060146517) · [SRC-SN-MARKET-LOCATION](https://myhand.junggu.seoul.kr/user/business/file/download/82) |
 | WALK | 서울로7017 | 도심 고가보행로 산책 | [SRC-SN-SEOULLO-FIELD](https://mediahub.seoul.go.kr/archives/2001726) |
 | SCENIC_VIEW | 서울로7017 | 공중보행로에서 서울역·도심 빌딩풍경 감상 | [SRC-SN-SEOULLO-FIELD](https://mediahub.seoul.go.kr/archives/2001726) · [SRC-SN-HOEHYEON-FIELD](https://mediahub.seoul.go.kr/archives/1177366) |
-| CAFE | 피크닉 piknic | 카페 공간과 커피를 즐기기 위한 방문 | [SRC-SN-PIKNIC-CAFE](https://allmomentsarchive.tistory.com/63) |
-| EXHIBITION | 피크닉 piknic | 기획 전시 감상 | [SRC-SN-HOEHYEON-FIELD](https://mediahub.seoul.go.kr/archives/1177366) · [SRC-SN-PIKNIC-CAFE](https://allmomentsarchive.tistory.com/63) |
+| CAFE | 피크닉 | 카페 공간과 커피를 즐기기 위한 방문 | [SRC-SN-PIKNIC-CAFE](https://allmomentsarchive.tistory.com/63) |
+| EXHIBITION | 피크닉 | 기획 전시 감상 | [SRC-SN-HOEHYEON-FIELD](https://mediahub.seoul.go.kr/archives/1177366) · [SRC-SN-PIKNIC-CAFE](https://allmomentsarchive.tistory.com/63) |
 | EXHIBITION | 문화역서울284 | 근대역사 공간에서 공예·예술 기획전 관람 | [SRC-SN-284-CRAFT](https://mediahub.seoul.go.kr/archives/2007536) · [SRC-SN-284-OFFICIAL](https://www.seoul284.org/cms/content/view/250) |
 | PARK | 서대문독립공원 | 역사공원 녹지·정원에서 휴식 | [SRC-SN-INDEP-GARDEN](https://mediahub.seoul.go.kr/archives/2011155) · [SRC-SN-INDEP-LOCATION](https://mediahub.seoul.go.kr/archives/2008783) |
 | WALK | 서대문독립공원 | 독립문과 공개 정원을 잇는 산책 | [SRC-SN-INDEP-GARDEN](https://mediahub.seoul.go.kr/archives/2011155) |

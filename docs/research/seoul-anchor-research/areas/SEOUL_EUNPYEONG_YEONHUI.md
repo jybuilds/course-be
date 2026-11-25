@@ -8,7 +8,7 @@
 | SHOPPING | 포셋 연희 | 작가 엽서와 종이 문구를 비교하고 구매 | ["SRC-EP-POSET-FIELD"] |
 | CAFE | 프로토콜 연희 | 카페 공간과 커피를 즐기며 머무르는 방문 | ["SRC-EP-PROTO-FIELD"] |
 | CAFE | 카페폭포 | 폭포를 바라보며 커피를 즐기는 방문 | ["SRC-EP-WATER-FIELD", "SRC-EP-YEONHUI-EDITOR"] |
-| SHOPPING | 바늘이야기 연희점 | 뜨개실·도구와 작품을 탐색하는 취향 쇼핑 | ["SRC-EP-BANUL-FIELD"] |
+| SHOPPING | 바늘이야기 연희직영점 | 뜨개실·도구와 작품을 탐색하는 취향 쇼핑 | ["SRC-EP-BANUL-FIELD"] |
 | CAFE | 1인1잔 | 한옥과 북한산 풍경을 보며 커피 마시기 | ["SRC-EP-WALK-EDITOR"] |
 | EXHIBITION | 은평역사한옥박물관 | 은평 역사와 한옥 건축 전시 관람 | ["SRC-EP-WALK-EDITOR"] |
 | EXHIBITION | 서대문자연사박물관 | 공룡·생명 진화·지구환경 전시 관람 | ["SRC-EP-MUSEUM-FIELD"] |
@@ -19,13 +19,13 @@
 | EXHIBITION | 삼각산금암미술관 | 한옥 전시공간에서 작품 감상 | ["SRC-EP-WALK-EDITOR"] |
 | EXHIBITION | 홍제유연 | 고가 하부 공공미술과 빛 작품 감상 | ["SRC-EP-MUSEUM-FIELD"] |
 | WALK | 연희숲속쉼터 | 숲·계절 꽃을 즐기며 가볍게 걷기 | ["SRC-EP-YEONHUI-PARK-FIELD", "SRC-EP-YEONHUI-EDITOR"] |
-| WALK | 홍제폭포 공개 감상 구역 | 홍제천을 걸으며 폭포와 수변 공간 구경 | ["SRC-EP-MUSEUM-FIELD"] |
+| WALK | 서대문 홍제폭포 | 홍제천을 걸으며 폭포와 수변 공간 구경 | ["SRC-EP-MUSEUM-FIELD"] |
 | WALK | 불광천 응암·증산 산책길 | 계절 꽃·수변·동네 풍경을 따라 걷기 | ["SRC-EP-WALK-EDITOR", "SRC-EP-BULGWANG-ARCHIVE"] |
-| WALK | 진관사 공개 경내·진입길 | 한옥마을에서 사찰 경내로 이어 걷기 | ["SRC-EP-MASIL-FIELD", "SRC-EP-WALK-EDITOR"] |
-| PARK | 마실길근린공원 | 나무그늘에서 쉬며 공원 나들이 | ["SRC-EP-MASIL-FIELD"] |
+| WALK | 진관사 | 한옥마을에서 사찰 경내로 이어 걷기 | ["SRC-EP-MASIL-FIELD", "SRC-EP-WALK-EDITOR"] |
+| PARK | 마실길 근린공원 | 나무그늘에서 쉬며 공원 나들이 | ["SRC-EP-MASIL-FIELD"] |
 | PARK | 북한산생태공원 | 숲과 계곡의 자연을 가까이서 즐기기 | ["SRC-EP-WALK-EDITOR"] |
 | PERFORMANCE | 은평문화예술회관 | 음악·무용·뮤지컬 공연을 예매해 관람 | ["SRC-EP-PERFORMANCE-FIELD", "SRC-EP-ARTSCENTER-CURRENT"] |
-| SCENIC_VIEW | 홍제폭포 공개 감상 구역 | 절벽의 폭포 물줄기와 수변 풍경 감상 | ["SRC-EP-MUSEUM-FIELD", "SRC-EP-WATER-FIELD"] |
+| SCENIC_VIEW | 서대문 홍제폭포 | 절벽의 폭포 물줄기와 수변 풍경 감상 | ["SRC-EP-MUSEUM-FIELD", "SRC-EP-WATER-FIELD"] |
 | SCENIC_VIEW | 은평한옥마을 | 한옥 지붕과 북한산이 어우러진 풍경 감상 | ["SRC-EP-HANOK-FIELD"] |
 | SCENIC_VIEW | 1인1잔 | 높은 층에서 한옥마을과 북한산 조망 | ["SRC-EP-WALK-EDITOR"] |
 
@@ -56,7 +56,7 @@
 | SHOPPING | 포셋 연희 | 작가 엽서와 종이 문구를 비교하고 구매 | [SRC-EP-POSET-FIELD](https://ssmium.tistory.com/76) |
 | CAFE | 프로토콜 연희 | 카페 공간과 커피를 즐기며 머무르는 방문 | [SRC-EP-PROTO-FIELD](https://euphoria25.tistory.com/174) |
 | CAFE | 카페폭포 | 폭포를 바라보며 커피를 즐기는 방문 | [SRC-EP-WATER-FIELD](https://hkuku.tistory.com/entry/seoul-waterfall-cafe-review) · [SRC-EP-YEONHUI-EDITOR](https://korean.visitseoul.net/editorspicks/2026-Yeonhuidong/KON1itsml) |
-| SHOPPING | 바늘이야기 연희점 | 뜨개실·도구와 작품을 탐색하는 취향 쇼핑 | [SRC-EP-BANUL-FIELD](https://arori9034.tistory.com/179) |
+| SHOPPING | 바늘이야기 연희직영점 | 뜨개실·도구와 작품을 탐색하는 취향 쇼핑 | [SRC-EP-BANUL-FIELD](https://arori9034.tistory.com/179) |
 | CAFE | 1인1잔 | 한옥과 북한산 풍경을 보며 커피 마시기 | [SRC-EP-WALK-EDITOR](https://mediahub.seoul.go.kr/archives/2014844) |
 | EXHIBITION | 은평역사한옥박물관 | 은평 역사와 한옥 건축 전시 관람 | [SRC-EP-WALK-EDITOR](https://mediahub.seoul.go.kr/archives/2014844) |
 | EXHIBITION | 서대문자연사박물관 | 공룡·생명 진화·지구환경 전시 관람 | [SRC-EP-MUSEUM-FIELD](https://mediahub.seoul.go.kr/archives/2018231) |
@@ -67,13 +67,13 @@
 | EXHIBITION | 삼각산금암미술관 | 한옥 전시공간에서 작품 감상 | [SRC-EP-WALK-EDITOR](https://mediahub.seoul.go.kr/archives/2014844) |
 | EXHIBITION | 홍제유연 | 고가 하부 공공미술과 빛 작품 감상 | [SRC-EP-MUSEUM-FIELD](https://mediahub.seoul.go.kr/archives/2018231) |
 | WALK | 연희숲속쉼터 | 숲·계절 꽃을 즐기며 가볍게 걷기 | [SRC-EP-YEONHUI-PARK-FIELD](https://mediahub.seoul.go.kr/archives/2017758) · [SRC-EP-YEONHUI-EDITOR](https://korean.visitseoul.net/editorspicks/2026-Yeonhuidong/KON1itsml) |
-| WALK | 홍제폭포 공개 감상 구역 | 홍제천을 걸으며 폭포와 수변 공간 구경 | [SRC-EP-MUSEUM-FIELD](https://mediahub.seoul.go.kr/archives/2018231) |
+| WALK | 서대문 홍제폭포 | 홍제천을 걸으며 폭포와 수변 공간 구경 | [SRC-EP-MUSEUM-FIELD](https://mediahub.seoul.go.kr/archives/2018231) |
 | WALK | 불광천 응암·증산 산책길 | 계절 꽃·수변·동네 풍경을 따라 걷기 | [SRC-EP-WALK-EDITOR](https://mediahub.seoul.go.kr/archives/2014844) · [SRC-EP-BULGWANG-ARCHIVE](https://www.eparchives.net/b901c424-f2f6-4a69-915c-3318fd2a2c18) |
-| WALK | 진관사 공개 경내·진입길 | 한옥마을에서 사찰 경내로 이어 걷기 | [SRC-EP-MASIL-FIELD](https://thefestival.co.kr/review/all/12873) · [SRC-EP-WALK-EDITOR](https://mediahub.seoul.go.kr/archives/2014844) |
-| PARK | 마실길근린공원 | 나무그늘에서 쉬며 공원 나들이 | [SRC-EP-MASIL-FIELD](https://thefestival.co.kr/review/all/12873) |
+| WALK | 진관사 | 한옥마을에서 사찰 경내로 이어 걷기 | [SRC-EP-MASIL-FIELD](https://thefestival.co.kr/review/all/12873) · [SRC-EP-WALK-EDITOR](https://mediahub.seoul.go.kr/archives/2014844) |
+| PARK | 마실길 근린공원 | 나무그늘에서 쉬며 공원 나들이 | [SRC-EP-MASIL-FIELD](https://thefestival.co.kr/review/all/12873) |
 | PARK | 북한산생태공원 | 숲과 계곡의 자연을 가까이서 즐기기 | [SRC-EP-WALK-EDITOR](https://mediahub.seoul.go.kr/archives/2014844) |
 | PERFORMANCE | 은평문화예술회관 | 음악·무용·뮤지컬 공연을 예매해 관람 | [SRC-EP-PERFORMANCE-FIELD](https://mediahub.seoul.go.kr/archives/2008522) · [SRC-EP-ARTSCENTER-CURRENT](https://www.efac.or.kr/page02/sub01.php?type=view&uid=5446) |
-| SCENIC_VIEW | 홍제폭포 공개 감상 구역 | 절벽의 폭포 물줄기와 수변 풍경 감상 | [SRC-EP-MUSEUM-FIELD](https://mediahub.seoul.go.kr/archives/2018231) · [SRC-EP-WATER-FIELD](https://hkuku.tistory.com/entry/seoul-waterfall-cafe-review) |
+| SCENIC_VIEW | 서대문 홍제폭포 | 절벽의 폭포 물줄기와 수변 풍경 감상 | [SRC-EP-MUSEUM-FIELD](https://mediahub.seoul.go.kr/archives/2018231) · [SRC-EP-WATER-FIELD](https://hkuku.tistory.com/entry/seoul-waterfall-cafe-review) |
 | SCENIC_VIEW | 은평한옥마을 | 한옥 지붕과 북한산이 어우러진 풍경 감상 | [SRC-EP-HANOK-FIELD](https://mediahub.seoul.go.kr/archives/2017014) |
 | SCENIC_VIEW | 1인1잔 | 높은 층에서 한옥마을과 북한산 조망 | [SRC-EP-WALK-EDITOR](https://mediahub.seoul.go.kr/archives/2014844) |
 

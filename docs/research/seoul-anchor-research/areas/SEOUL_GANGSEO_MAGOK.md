@@ -6,9 +6,9 @@
 |---|---|
 | CAFE | 마곡·발산 테라스 상업거리 |
 | TRENDY | 마곡·발산 테라스 상업거리 |
-| WALK | 서울식물원 열린숲·호수원 |
-| PARK | 서울식물원 열린숲·호수원 |
-| SCENIC_VIEW | 서울식물원 열린숲·호수원 |
+| WALK | 서울식물원 호수공원 |
+| PARK | 서울식물원 호수공원 |
+| SCENIC_VIEW | 서울식물원 호수공원 |
 | PERFORMANCE | LG아트센터 서울 |
 | EXHIBITION | 스페이스K 서울 |
 | BOOKSTORE | 교보문고 원그로브점 |
@@ -67,9 +67,9 @@
 |---|---|---|---|
 | CAFE | 마곡·발산 테라스 상업거리 | 테라스와 커피전문점을 찾아 음료·공간 즐기기 | [SRC-GS-LOCAL](https://mediahub.seoul.go.kr/archives/2018963) |
 | TRENDY | 마곡·발산 테라스 상업거리 | 계획도시 보행상권과 노천카페의 공간경험 | [SRC-GS-LOCAL](https://mediahub.seoul.go.kr/archives/2018963) |
-| WALK | 서울식물원 열린숲·호수원 | 호수원 수변데크와 보행교 따라 산책 | [SRC-GS-LOCAL](https://mediahub.seoul.go.kr/archives/2018963) · [SRC-GS-NIGHT](https://mediahub.seoul.go.kr/archives/2014314) |
-| PARK | 서울식물원 열린숲·호수원 | 열린숲·잔디쉼터에서 식물감상과 휴식 | [SRC-GS-LOCAL](https://mediahub.seoul.go.kr/archives/2018963) |
-| SCENIC_VIEW | 서울식물원 열린숲·호수원 | 호수와 도시건축 반영·야경 감상 | [SRC-GS-LOCAL](https://mediahub.seoul.go.kr/archives/2018963) · [SRC-GS-NIGHT](https://mediahub.seoul.go.kr/archives/2014314) |
+| WALK | 서울식물원 호수공원 | 호수원 수변데크와 보행교 따라 산책 | [SRC-GS-LOCAL](https://mediahub.seoul.go.kr/archives/2018963) · [SRC-GS-NIGHT](https://mediahub.seoul.go.kr/archives/2014314) |
+| PARK | 서울식물원 호수공원 | 열린숲·잔디쉼터에서 식물감상과 휴식 | [SRC-GS-LOCAL](https://mediahub.seoul.go.kr/archives/2018963) |
+| SCENIC_VIEW | 서울식물원 호수공원 | 호수와 도시건축 반영·야경 감상 | [SRC-GS-LOCAL](https://mediahub.seoul.go.kr/archives/2018963) · [SRC-GS-NIGHT](https://mediahub.seoul.go.kr/archives/2014314) |
 | PERFORMANCE | LG아트센터 서울 | 예매한 공연·이머시브 프로그램 관람 | [SRC-GS-ART-FIELD](https://mediahub.seoul.go.kr/archives/2006115) · [SRC-GS-LG-INFO](https://m.lgart.com/Home/ko/Main) |
 | EXHIBITION | 스페이스K 서울 | 현대미술 작가 기획전 관람 | [SRC-GS-ART-FIELD](https://mediahub.seoul.go.kr/archives/2006115) · [SRC-GS-LOCAL](https://mediahub.seoul.go.kr/archives/2018963) |
 | BOOKSTORE | 교보문고 원그로브점 | 분야별서가·추천도서를 둘러보고 책 고르기 | [SRC-GS-BOOK](https://wowdelicious.tistory.com/m/211) · [SRC-GS-BOOK-INFO](https://www.edaily.co.kr/News/Read?newsId=03735926645483032) |

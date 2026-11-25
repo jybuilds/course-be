@@ -5,7 +5,7 @@
 
 ## 11태그 1차검토 (2026-11-06)
 
-- **CAFE**: LCDC SEOUL · 성수동 대림창고 갤러리 카페
+- **CAFE**: LCDC SEOUL · 성수동대림창고갤러리
 - **SHOPPING**: LCDC SEOUL
 - **POPUP**: 성수 연무장길 브랜드·팝업 상권
 - **EXHIBITION**: 수도박물관
@@ -35,6 +35,6 @@
 | EXHIBITION | 수도박물관 | 근대 수도역사·정수장 유산 전시 관람 | [SRC-SS-WATER-FIELD](https://www.cstimes.com/news/articleView.html?idxno=690694) · [SRC-SS-WATER-LOCATION](https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S221229095405951078) |
 | BOOKSTORE | 낫저스트북스 | 작은 서가와 큐레이션 도서를 찾아 읽고 고르기 | [SRC-SS-BOOK-FIELD](https://nekonekosoda.tistory.com/entry/성수서울숲뚝섬-독립서점-낫저스트북스-방문기?category=1277823) · [SRC-SS-BOOK-LOCATION](https://corp.oliveyoung.com/ko/newsroom/editorial/341) |
 | WORKSHOP | 가죽공방 형공방 | 바느질·마감을 거쳐 가죽 카드지갑 만들기 | [SRC-SS-HYUNG-CLASS](https://bizmall.sssd.co.kr/class/52537) |
-| CAFE | 성수동 대림창고 갤러리 카페 | 창고재생 대형공간에서 커피·베이커리 즐기기 | [SRC-SS-DAELIM-FIELD](https://smalltripllife.tistory.com/entry/성수-갤러리-대형-카페-대림창고) |
+| CAFE | 성수동대림창고갤러리 | 창고재생 대형공간에서 커피·베이커리 즐기기 | [SRC-SS-DAELIM-FIELD](https://smalltripllife.tistory.com/entry/성수-갤러리-대형-카페-대림창고) |
 
 채택 없는 태그와 후보별 보류 사유는 [검토 CSV](../area_tag_reviews.csv), 출처 접근 한계는 [출처 CSV](../sources.csv)를 참조하세요.

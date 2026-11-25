@@ -4,5 +4,11 @@ public enum PlaceCollectionTempStatus {
     PENDING,
     PROCESSING,
     FAILED,
-    COMPLETED
+    COMPLETED,
+    EXCLUDED,
+    MERGED;
+
+    public boolean screenedOut() {
+        return this == EXCLUDED || this == MERGED;
+    }
 }

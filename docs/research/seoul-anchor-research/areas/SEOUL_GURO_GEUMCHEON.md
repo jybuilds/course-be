@@ -15,7 +15,7 @@
 | 태그 | 앵커 |
 |---|---|
 | CAFE | 인크커피 가산점 |
-| SHOPPING | 마리오아울렛 |
+| SHOPPING | 마리오아울렛 1관 |
 | EXHIBITION | 서울시립 서서울미술관 |
 | MARKET | 선정 보류 — reviews참조 |
 | WALK | 푸른수목원 · 항동철길 수목원 인접 산책구간 |
@@ -51,6 +51,6 @@
 | SCENIC_VIEW | 푸른수목원 | 항동저수지 수면반영·수목과 노을풍경 감상 | [SRC-GG-LAKE](https://mediahub.seoul.go.kr/archives/2019196) |
 | WALK | 항동철길 수목원 인접 산책구간 | 옛철길 흔적과 정원연결길 산책 | [SRC-GG-RAIL](https://mediahub.seoul.go.kr/archives/2014432) |
 | EXHIBITION | 서울시립 서서울미술관 | 뉴미디어·기록·현대미술 전시감상 | [SRC-GG-MUSEUM](https://mediahub.seoul.go.kr/archives/2017427) · [SRC-GG-MUSEUM-LATER](https://mediahub.seoul.go.kr/archives/2018557) |
-| SHOPPING | 마리오아울렛 | 다양한패션·생활브랜드 비교쇼핑 | [SRC-GG-MARIO-INFO](https://mariooutlet.com/) · [SRC-GG-MARIO-VISIT](https://www.diningcode.com/profile.php?rid=jmqb0C8ruosb) |
+| SHOPPING | 마리오아울렛 1관 | 다양한패션·생활브랜드 비교쇼핑 | [SRC-GG-MARIO-INFO](https://mariooutlet.com/) · [SRC-GG-MARIO-VISIT](https://www.diningcode.com/profile.php?rid=jmqb0C8ruosb) |
 
 채택 없는 태그와 후보별 보류 사유는 [검토 CSV](../area_tag_reviews.csv), 출처 접근 한계는 [출처 CSV](../sources.csv)를 참조하세요.

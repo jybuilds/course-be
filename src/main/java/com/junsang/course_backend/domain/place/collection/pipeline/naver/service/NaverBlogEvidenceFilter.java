@@ -5,6 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Component;
 import org.springframework.web.util.HtmlUtils;
@@ -17,12 +18,23 @@ public class NaverBlogEvidenceFilter {
 
     // 네이버의 장소명·동네명 검색 결과를 최대 10개로 정리해 AI 입력 문자열로 만든다.
     public String filter(List<NaverBlogItem> items) {
+        return filter(items, evidence -> true);
+    }
+
+    // 독립 채택은 카카오 근거가 없으므로 상호가 실제로 등장하는 검색 결과만 전달한다.
+    public String filterForPlace(List<NaverBlogItem> items, String title) {
+        String name = normalize(title);
+        return name.isEmpty() ? "" : filter(items, evidence -> evidence.normalizedText().contains(name));
+    }
+
+    private String filter(List<NaverBlogItem> items, Predicate<Evidence> relevant) {
         if (items == null || items.isEmpty()) {
             return "";
         }
         List<Evidence> evidences = items.stream()
                 .map(this::clean)
                 .filter(Objects::nonNull)
+                .filter(relevant)
                 .collect(Collectors.toMap(
                         Evidence::normalizedText,
                         evidence -> evidence,
@@ -58,10 +70,14 @@ public class NaverBlogEvidenceFilter {
         return value == null ? "" : HtmlUtils.htmlUnescape(value.replaceAll("<[^>]*>", "")).trim();
     }
 
+    private static String normalize(String value) {
+        return value == null ? "" : value.replaceAll("[^\\p{L}\\p{N}]", "").toLowerCase(Locale.ROOT);
+    }
+
     private record Evidence(String title, String description, String postdate) {
 
         private String normalizedText() {
-            return (title + " " + description).replaceAll("[^가-힣a-zA-Z0-9]", "").toLowerCase(Locale.ROOT);
+            return normalize(title + " " + description);
         }
 
         private String toPromptText(int order) {

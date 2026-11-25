@@ -38,8 +38,8 @@
 
 ## 기존 자료 보존
 
-- `legacy-before-sol-review/`: 이전 조사 산출물 보존.
-- `history-before-final-audit-2026-11-07/`: 최종 감사 전 CSV·목록·이전 README 보존. 최종 보류로 바뀐 두 후보의 기존 채택 데이터도 여기 남아 있다.
+- [legacy-before-sol-review](../../archive/seoul-anchor-research/legacy-before-sol-review/): 이전 조사 산출물 보존.
+- [history-before-final-audit-2026-11-07](../../archive/seoul-anchor-research/history-before-final-audit-2026-11-07/): 최종 감사 전 CSV·목록·이전 README 보존. 최종 보류로 바뀐 두 후보의 기존 채택 데이터도 여기 남아 있다.
 - 기존 지역별 조사 기록과 출처는 삭제하지 않았다. 현재 채택 여부는 루트 CSV와 통합 목록이 기준이다.
 
 입력 seed·가중치·순위·애플리케이션·DB·사용자 설정은 수정하지 않았다. Place ID 매칭과 실제 seed 반영은 이번 작업에 포함하지 않았다.

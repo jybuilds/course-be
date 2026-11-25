@@ -9,7 +9,7 @@
 | SHOPPING | 스타필드 코엑스몰 |
 | POPUP | 스타필드 코엑스몰 |
 | MARKET | 선정 보류 — reviews참조 |
-| WALK | 선정릉 공개 관람 숲길 · 봉은사 공개 경내·산책길 |
+| WALK | 선정릉 공개 관람 숲길 · 대한불교조계종 봉은사 |
 | PARK | 삼성해맞이공원 |
 | PERFORMANCE | 코엑스아티움 우리은행홀 |
 | BOOKSTORE | 영풍문고 스타필드코엑스몰점 |
@@ -40,7 +40,7 @@
 | SHOPPING | 스타필드 코엑스몰 | 패션·생활상품 비교쇼핑 | [SRC-CX-SHOP](https://loveartlove.tistory.com/288) · [SRC-CX-MALL-INFO](https://www.starfield.co.kr/coexmall/tenant/floorInfo) |
 | POPUP | 스타필드 코엑스몰 | 교체형 캐릭터·영화체험 팝업탐방 | [SRC-CX-POPUP1](https://wonderducks.tistory.com/43) · [SRC-CX-POPUP2](https://ordinary-worker.tistory.com/49) |
 | WALK | 선정릉 공개 관람 숲길 | 왕릉 공개숲길 역사산책 | [SRC-CX-WALK](https://mediahub.seoul.go.kr/archives/1194858) |
-| WALK | 봉은사 공개 경내·산책길 | 도심사찰 공개경내의 짧은산책 | [SRC-CX-WALK](https://mediahub.seoul.go.kr/archives/1194858) |
+| WALK | 대한불교조계종 봉은사 | 도심사찰 공개경내의 짧은산책 | [SRC-CX-WALK](https://mediahub.seoul.go.kr/archives/1194858) |
 | PARK | 삼성해맞이공원 | 공원쉼터·녹지에서휴식 | [SRC-CX-PARK](https://mediahub.seoul.go.kr/archives/2018430) |
 | SCENIC_VIEW | 삼성해맞이공원 | 한강·교량·도심스카이라인감상 | [SRC-CX-PARK](https://mediahub.seoul.go.kr/archives/2018430) |
 | PERFORMANCE | 코엑스아티움 우리은행홀 | 뮤지컬·콘서트 객석관람 | [SRC-CX-STAGE](https://shinwoongs.tistory.com/1564) · [SRC-CX-STAGE-INFO](https://www.coexartium.co.kr/) |

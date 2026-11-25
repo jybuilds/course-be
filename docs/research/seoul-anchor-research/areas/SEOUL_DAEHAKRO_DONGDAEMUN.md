@@ -11,7 +11,7 @@
 
 ## 산책·공원·경관·전시
 
-- 낙산공원·종로측 성곽길: WALK·SCENIC_VIEW. 성북측 자동확장과 전망포인트별 중복을 피했다. PARK는 별도 휴식목적 근거 보완 전 보류.
+- 낙산공원: WALK·SCENIC_VIEW. 성북측 자동확장과 전망포인트별 중복을 피했다. PARK는 별도 휴식목적 근거 보완 전 보류.
 - 이화벽화마을 공개골목: WALK. 사유지·폐쇄계단은 포함하지 않는다.
 - 마로니에공원: PARK. 공원 실제방문·가로수 공원경험. 공연은 장소존재만으로 연결하지 않는다.
 - 아르코미술관: EXHIBITION. 현장기사 전시장 내부사진 확인.
@@ -36,11 +36,11 @@
 |SHOPPING|창신동 문구완구거리, 동묘 벼룩시장·구제상점가|
 |EXHIBITION|아르코미술관|
 |MARKET|동묘 벼룩시장·구제상점가|
-|WALK|낙산공원·종로측 성곽길, 이화동 벽화마을 공개 골목|
+|WALK|낙산공원, 이화동 벽화마을 공개 골목|
 |PARK|마로니에공원|
-|PERFORMANCE|아르코예술극장, 대학로예술극장, 홍익대 대학로 아트센터|
+|PERFORMANCE|아르코예술극장, 대학로예술극장, 홍익대학교 대학로 아트센터|
 |BOOKSTORE|동양서림|
-|SCENIC_VIEW|낙산공원·종로측 성곽길|
+|SCENIC_VIEW|낙산공원|
 
 ## 최종 CSV 기준 연결표 (2026-11-07)
 
@@ -51,8 +51,8 @@
 | CAFE | 학림다방 | 빈티지 다방 공간에서 커피·담소를 즐기기 | [SRC-DD-HAKRIM-FIELD](https://mediahub.seoul.go.kr/archives/1072611) · [SRC-DD-HERITAGE-FIELD2026](https://mediahub.seoul.go.kr/archives/2019210) |
 | SHOPPING | 창신동 문구완구거리 | 완구·문구·미술재료를 비교하며 구매 | [SRC-DD-TOYSTREET-FIELD](https://mediahub.seoul.go.kr/archives/2001468) · [SRC-DD-TOYSTREET-LOCATION](https://jongno.go.kr/chTown.do?menuId=9384&menuNo=9384) |
 | BOOKSTORE | 동양서림 | 오래된 동네서점의 서가와 도서를 탐색 | [SRC-DD-DONGYANG-FIELD](https://mediahub.seoul.go.kr/archives/2003096) · [SRC-DD-HERITAGE-FIELD2026](https://mediahub.seoul.go.kr/archives/2019210) · [SRC-DD-DONGYANG-LOCATION](https://futureheritage.seoul.go.kr/futureHeritageMeet/futureHeritage/view.do?htNo=181) |
-| WALK | 낙산공원·종로측 성곽길 | 언덕 공원과 조명 성곽길 도보 탐방 | [SRC-DD-HERITAGE-FIELD2026](https://mediahub.seoul.go.kr/archives/2019210) |
-| SCENIC_VIEW | 낙산공원·종로측 성곽길 | 성벽 조명·노을·대학로 방향 도시 야경 감상 | [SRC-DD-HERITAGE-FIELD2026](https://mediahub.seoul.go.kr/archives/2019210) |
+| WALK | 낙산공원 | 언덕 공원과 조명 성곽길 도보 탐방 | [SRC-DD-HERITAGE-FIELD2026](https://mediahub.seoul.go.kr/archives/2019210) |
+| SCENIC_VIEW | 낙산공원 | 성벽 조명·노을·대학로 방향 도시 야경 감상 | [SRC-DD-HERITAGE-FIELD2026](https://mediahub.seoul.go.kr/archives/2019210) |
 | WALK | 이화동 벽화마을 공개 골목 | 주거지 공개 골목의 벽화와 오래된 도시풍경 탐방 | [SRC-DD-HERITAGE-FIELD2026](https://mediahub.seoul.go.kr/archives/2019210) |
 | PARK | 마로니에공원 | 대학로 예술공간 사이 가로수 공원 방문·휴식 | [SRC-DD-HERITAGE-FIELD2026](https://mediahub.seoul.go.kr/archives/2019210) |
 | EXHIBITION | 아르코미술관 | 동시대 미술 기획전과 소장품 전시 관람 | [SRC-DD-HERITAGE-FIELD2026](https://mediahub.seoul.go.kr/archives/2019210) |
@@ -60,6 +60,6 @@
 | PERFORMANCE | 대학로예술극장 | 동시대 연극·무용 작품을 골라 관람 | [SRC-DD-DAEHAKRO-THEATER-FIELD](https://mediahub.seoul.go.kr/archives/1082515) · [SRC-DD-THEATERS-LOCATION](https://www.arko.or.kr/content/962) · [SRC-DD-THEATERS-CURRENT](https://theater.arko.or.kr/product/performance/year) |
 | MARKET | 동묘 벼룩시장·구제상점가 | 중고 좌판과 골동품을 구경하며 흥정하는 벼룩시장 경험 | [SRC-DD-DONGMYO-FIELD](https://mediahub.seoul.go.kr/archives/2007137) · [SRC-DD-DONGMYO-LOCATION](https://iaudience.kbs.co.kr/broadcast/11096) |
 | SHOPPING | 동묘 벼룩시장·구제상점가 | 고정 구제의류·빈티지 가방·음반 상점을 비교하며 구매 | [SRC-DD-DONGMYO-FIELD](https://mediahub.seoul.go.kr/archives/2007137) · [SRC-DD-DONGMYO-FIELD2024](https://mediahub.seoul.go.kr/archives/2010202) · [SRC-DD-DONGMYO-LOCATION](https://iaudience.kbs.co.kr/broadcast/11096) |
-| PERFORMANCE | 홍익대 대학로 아트센터 | 뮤지컬·연극을 골라 반복 관람 | [SRC-DD-HONGIK-FIELD](https://shinwoongs.tistory.com/2921) · [SRC-DD-HONGIK-INFO](https://artscenter.hongik.ac.kr/artcenter/010302.do) · [SRC-DD-HONGIK-LOCATION](https://mticket.interpark.com/Place/Detail?placeCode=12011571) |
+| PERFORMANCE | 홍익대학교 대학로 아트센터 | 뮤지컬·연극을 골라 반복 관람 | [SRC-DD-HONGIK-FIELD](https://shinwoongs.tistory.com/2921) · [SRC-DD-HONGIK-INFO](https://artscenter.hongik.ac.kr/artcenter/010302.do) · [SRC-DD-HONGIK-LOCATION](https://mticket.interpark.com/Place/Detail?placeCode=12011571) |
 
 채택 없는 태그와 후보별 보류 사유는 [검토 CSV](../area_tag_reviews.csv), 출처 접근 한계는 [출처 CSV](../sources.csv)를 참조하세요.

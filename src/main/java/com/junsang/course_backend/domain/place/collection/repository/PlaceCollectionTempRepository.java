@@ -55,7 +55,7 @@ public interface PlaceCollectionTempRepository extends JpaRepository<PlaceCollec
     );
 
     @Query("""
-            select temp from PlaceCollectionTemp temp
+            select temp.id from PlaceCollectionTemp temp
             where temp.processingStep = :step
               and ((temp.status = :pending and (temp.nextRetryAt is null or temp.nextRetryAt <= :retryBefore)) or (
                     temp.status = :failed
@@ -64,7 +64,7 @@ public interface PlaceCollectionTempRepository extends JpaRepository<PlaceCollec
               ))
             order by temp.id asc
             """)
-    List<PlaceCollectionTemp> findNaverTargets(
+    List<Long> findNaverTargetIds(
             @Param("step") PlaceCollectionStep step,
             @Param("pending") PlaceCollectionTempStatus pending,
             @Param("failed") PlaceCollectionTempStatus failed,

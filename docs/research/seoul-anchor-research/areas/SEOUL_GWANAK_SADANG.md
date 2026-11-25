@@ -6,12 +6,12 @@
 | 태그 | 앵커 |
 |---|---|
 | CAFE | 샤로수길 카페·상업골목 |
-| SHOPPING | 타임스트림 신림 |
+| SHOPPING | 타임스트림 |
 | EXHIBITION | 서울시립 남서울미술관 |
-| MARKET | 노량진수산시장 |
+| MARKET | 노량진수산물도매시장 |
 | WALK | 보라매공원 · 용양봉저정공원 |
 | PARK | 보라매공원 · 용양봉저정공원 |
-| PERFORMANCE | 관악아트홀 공연장 |
+| PERFORMANCE | 관악아트홀 |
 | BOOKSTORE | 영풍문고 신림타임스트림점 |
 | WORKSHOP | 선정 보류 — reviews참조 |
 | TRENDY | 샤로수길 카페·상업골목 |
@@ -47,10 +47,10 @@
 | SCENIC_VIEW | 용양봉저정공원 | 한강·노들섬·도심 전망 감상 | [SRC-GW-VIEW](https://mediahub.seoul.go.kr/archives/2019328) |
 | WALK | 용양봉저정공원 | 오솔길·전망데크를 잇는 짧은 언덕 산책 | [SRC-GW-VIEW](https://mediahub.seoul.go.kr/archives/2019328) |
 | PARK | 용양봉저정공원 | 언덕공원 쉼터와 숲 체류 | [SRC-GW-VIEW](https://mediahub.seoul.go.kr/archives/2019328) |
-| MARKET | 노량진수산시장 | 수산물 구경·비교구매 | [SRC-GW-MARKET](https://mediahub.seoul.go.kr/archives/2008840) |
+| MARKET | 노량진수산물도매시장 | 수산물 구경·비교구매 | [SRC-GW-MARKET](https://mediahub.seoul.go.kr/archives/2008840) |
 | EXHIBITION | 서울시립 남서울미술관 | 근대건축과 미술 전시 관람 | [SRC-GW-MUSEUM](https://mediahub.seoul.go.kr/archives/2000573) |
-| SHOPPING | 타임스트림 신림 | 기기·패션·생활매장 비교쇼핑 | [SRC-GW-MALL](https://bizhankook.com/articles/22874.html) · [SRC-GW-MALL-CURRENT](https://www.cstimes.com/news/articleView.html?idxno=719978) |
+| SHOPPING | 타임스트림 | 기기·패션·생활매장 비교쇼핑 | [SRC-GW-MALL](https://bizhankook.com/articles/22874.html) · [SRC-GW-MALL-CURRENT](https://www.cstimes.com/news/articleView.html?idxno=719978) |
 | BOOKSTORE | 영풍문고 신림타임스트림점 | 도서·서가와 문구 탐색 | [SRC-GW-BOOK](https://anappa.tistory.com/495) · [SRC-GW-BOOK-RECENT](https://ikoob.tistory.com/entry/%EC%98%81%ED%92%8D-%EC%8B%A0%EB%A6%BC1%EA%B6%8C-%EC%82%AC%EB%8B%B92%EA%B6%8C) |
-| PERFORMANCE | 관악아트홀 공연장 | 클래식·뮤지컬 기획공연 관람 | [SRC-GW-STAGE](https://mbttoki.tistory.com/40) · [SRC-GW-STAGE-CURRENT](https://gfac.or.kr/site/main/performance/PERFORMANCE/view/226) |
+| PERFORMANCE | 관악아트홀 | 클래식·뮤지컬 기획공연 관람 | [SRC-GW-STAGE](https://mbttoki.tistory.com/40) · [SRC-GW-STAGE-CURRENT](https://gfac.or.kr/site/main/performance/PERFORMANCE/view/226) |
 
 채택 없는 태그와 후보별 보류 사유는 [검토 CSV](../area_tag_reviews.csv), 출처 접근 한계는 [출처 CSV](../sources.csv)를 참조하세요.

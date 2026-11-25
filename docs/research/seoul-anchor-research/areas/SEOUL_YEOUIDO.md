@@ -4,7 +4,7 @@
 
 | 태그 | 앵커 | 목적 |
 |---|---|---|
-| CAFE | 카멜커피 더현대 서울점 | 시그니처 커피를 마시는 목적방문 |
+| CAFE | 카멜커피 더현대서울점 | 시그니처 커피를 마시는 목적방문 |
 | SHOPPING | 더현대 서울 | 브랜드 상품 비교와 취향 쇼핑 |
 | POPUP | 더현대 서울 | 교체형 브랜드·캐릭터 팝업 탐방 |
 | TRENDY | 더현대 서울 | 새로운 취향상품·디자인·브랜드 공간 경험 |
@@ -14,7 +14,7 @@
 | WALK | 여의도공원 | 연못과 녹지길 걷기 |
 | PARK | 여의도공원 | 도심 공원 벤치·녹지에서 휴식 |
 | SCENIC_VIEW | 서울달 | 상공에서 여의도·한강 풍경 조망 |
-| PERFORMANCE | KBS 신관 공개홀 | 음악·코미디 공개방송 방청 |
+| PERFORMANCE | KBS홀 본관 | 음악·코미디 공개방송 방청 |
 | SHOPPING | IFC몰 | 여러 의류·생활 브랜드 비교쇼핑 |
 | BOOKSTORE | 영풍문고 여의도 IFC몰점 | 도서 진열·추천책을 탐색하고 구입 |
 
@@ -46,7 +46,7 @@
 
 | 태그 | 앵커 | 방문 목적 | 근거 |
 |---|---|---|---|
-| CAFE | 카멜커피 더현대 서울점 | 시그니처 커피를 마시는 목적방문 | [SRC-YW-CAMEL-FIELD](https://fmath.tistory.com/159) · [SRC-YW-CAMEL-LOCATION](https://www.diningcode.com/profile.php?rid=mqy9bMLGKkYH) |
+| CAFE | 카멜커피 더현대서울점 | 시그니처 커피를 마시는 목적방문 | [SRC-YW-CAMEL-FIELD](https://fmath.tistory.com/159) · [SRC-YW-CAMEL-LOCATION](https://www.diningcode.com/profile.php?rid=mqy9bMLGKkYH) |
 | SHOPPING | 더현대 서울 | 브랜드 상품 비교와 취향 쇼핑 | [SRC-YW-MALL-FIELD](https://mediahub.seoul.go.kr/archives/2000769) · [SRC-YW-POPUP-FIELD](https://woori1025.tistory.com/m/119) |
 | POPUP | 더현대 서울 | 교체형 브랜드·캐릭터 팝업 탐방 | [SRC-YW-POPUP-FIELD](https://woori1025.tistory.com/m/119) · [SRC-YW-POPUP-CURRENT](https://www.etnews.com/20261027000362) |
 | TRENDY | 더현대 서울 | 새로운 취향상품·디자인·브랜드 공간 경험 | [SRC-YW-MALL-FIELD](https://mediahub.seoul.go.kr/archives/2000769) · [SRC-YW-POPUP-FIELD](https://woori1025.tistory.com/m/119) |
@@ -56,7 +56,7 @@
 | WALK | 여의도공원 | 연못과 녹지길 걷기 | [SRC-YW-MALL-FIELD](https://mediahub.seoul.go.kr/archives/2000769) |
 | PARK | 여의도공원 | 도심 공원 벤치·녹지에서 휴식 | [SRC-YW-MALL-FIELD](https://mediahub.seoul.go.kr/archives/2000769) |
 | SCENIC_VIEW | 서울달 | 상공에서 여의도·한강 풍경 조망 | [SRC-YW-SEOULDAL-FIELD](https://mediahub.seoul.go.kr/archives/2013150) · [SRC-YW-SEOULDAL-CURRENT](https://mediahub.seoul.go.kr/archives/2019491) |
-| PERFORMANCE | KBS 신관 공개홀 | 음악·코미디 공개방송 방청 | [SRC-YW-KBS-FIELD](https://creativesilver.tistory.com/m/413764) · [SRC-YW-KBS-CURRENT](https://kbsticket.kbs.co.kr/requestnew/list.do?m_seq=139) · [SRC-YW-KBS-LOCATION](https://korean.visitseoul.net/yongsan-yeouido/KBS-hall/KOP011369) |
+| PERFORMANCE | KBS홀 본관 | 음악·코미디 공개방송 방청 | [SRC-YW-KBS-FIELD](https://creativesilver.tistory.com/m/413764) · [SRC-YW-KBS-CURRENT](https://kbsticket.kbs.co.kr/requestnew/list.do?m_seq=139) · [SRC-YW-KBS-LOCATION](https://korean.visitseoul.net/yongsan-yeouido/KBS-hall/KOP011369) |
 | SHOPPING | IFC몰 | 여러 의류·생활 브랜드 비교쇼핑 | [SRC-YW-IFC-FIELD](https://la-luz.tistory.com/80) · [SRC-YW-IFC-CURRENT](https://www.ifcmallseoul.com/kr/visit/mapList) |
 | BOOKSTORE | 영풍문고 여의도 IFC몰점 | 도서 진열·추천책을 탐색하고 구입 | [SRC-YW-IFC-FIELD](https://la-luz.tistory.com/80) · [SRC-YW-IFC-CURRENT](https://www.ifcmallseoul.com/kr/visit/mapList) · [SRC-YW-BOOK-RENEWAL](https://testfo.ifcmallseoul.com/kr/now/view/20000000845) |
 

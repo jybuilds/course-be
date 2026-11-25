@@ -31,7 +31,8 @@ assert len({(r['area_code'], r['tag_code'], r['anchor_id']) for r in links}) == 
 assert len(input_keys) == len(inputs), 'Duplicate input AreaTag'
 assert review_keys <= input_keys, 'Unexpected review AreaTag'
 assert all(row['tag_code'] in tag_names for row in inputs)
-assert {row['anchor_id'] for row in links} == set(lookup), 'Unlinked anchor'
+location_only = {'A-SEOUL-JS-MALL'}  # 롯데월드타워의 방문 태그는 별도 근거 확인 전까지 비워 둔다.
+assert {row['anchor_id'] for row in links} | location_only == set(lookup), 'Unlinked anchor'
 for row in anchors:
     assert row['anchor_type'] in {'VENUE', 'STREET', 'DISTRICT', 'ROUTE'}
     parent_id = row['parent_anchor_id']
@@ -55,13 +56,13 @@ for row in progress:
         assert int(row['selected_anchor_count']) == sum(a['area_code'] == row['area_code'] for a in anchors)
 
 lines = ['# 서울 지역별·태그별 앵커 목록', '',
-         '2026-11-07 기준 조사 결과. 지역 전체 목록은 중복 제거했고, 아래 표는 각 지역에 이미 붙은 태그별 방문 목적 앵커입니다.', '',
+         '2026-11-19 검토 반영. 지역 전체 목록은 중복 제거했고, 아래 표는 각 지역에 이미 붙은 태그별 방문 목적 앵커입니다.', '',
          '보류는 장소가 없다는 뜻이 아니라 채택 근거가 부족하다는 뜻입니다. 종료된 팝업·전시는 현재 행사로 안내하지 않습니다.', '',
          '[조사 기준·한계](README.md) · [선정 관계 CSV](area_tag_anchors.csv) · [앵커 CSV](anchors.csv) · [출처 CSV](sources.csv)', '']
 for area in progress:
     code = area['area_code']
     relations = [r for r in links if r['area_code'] == code]
-    names = list(dict.fromkeys(lookup[r['anchor_id']]['anchor_name'] for r in relations))
+    names = list(dict.fromkeys(row['anchor_name'] for row in anchors if row['area_code'] == code))
     status = '검토 완료' if area['status'] == 'COMPLETED' else area['status']
     lines += ['## ' + area['area_name'], '',
               '조사 상태: ' + status + ' · [상세 조사 기록](areas/' + code + '.md)', '',

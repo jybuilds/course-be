@@ -94,6 +94,9 @@ public class PlaceCollectionTemp {
     @Column(name = "naver_matched_at")
     private LocalDateTime naverMatchedAt;
 
+    @Column(name = "naver_name_only_search", nullable = false)
+    private boolean naverNameOnlySearch;
+
     @Column(name = "naver_blog_evidence", columnDefinition = "TEXT")
     private String naverBlogEvidence;
 
@@ -116,6 +119,12 @@ public class PlaceCollectionTemp {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private PlaceCollectionTempStatus status;
+
+    @Column(name = "screening_reason", length = 100)
+    private String screeningReason;
+
+    @Column(name = "merged_into_temp_id")
+    private Long mergedIntoTempId;
 
     @Column(name = "attempt_count", nullable = false)
     private int attemptCount;
@@ -180,6 +189,29 @@ public class PlaceCollectionTemp {
         return temp;
     }
 
+    public void excludeNewDiscovery(String reason) {
+        if (id != null || provider != PlaceProvider.KAKAO || status != PlaceCollectionTempStatus.PENDING
+                || processingStep != PlaceCollectionStep.NAVER_ENRICHMENT) {
+            throw new IllegalStateException("신규 카카오 수집 장소만 수집 단계에서 제외할 수 있습니다.");
+        }
+        if (reason == null || reason.isBlank()) {
+            throw new IllegalArgumentException("수집 제외 사유가 필요합니다.");
+        }
+        status = PlaceCollectionTempStatus.EXCLUDED;
+        screeningReason = reason;
+    }
+
+    public static PlaceCollectionTemp createNaver(
+            Area area, String sourceKey, PlaceType placeType, String title, String address, String roadAddress,
+            String category, BigDecimal latitude, BigDecimal longitude, String searchUrl
+    ) {
+        PlaceCollectionTemp temp = create(area, PlaceProvider.NAVER, sourceKey, placeType, title, address,
+                roadAddress, null, null, latitude, longitude, null, null);
+        temp.setNaverPlace(title, searchUrl, category, address, roadAddress);
+        temp.naverMatchedAt = LocalDateTime.now();
+        return temp;
+    }
+
     // 재수집한 카카오 원본만 갱신하고 현재 정제 단계와 상태는 유지한다.
     public void refreshKakao(
             Area area,
@@ -220,6 +252,15 @@ public class PlaceCollectionTemp {
         attemptCount++;
         lastAttemptAt = LocalDateTime.now();
         clearError();
+    }
+
+    // 재시도나 재시작 뒤에도 이미 결과가 없었던 두 검색을 반복하지 않는다.
+    public void useNaverNameOnlySearch() {
+        requireNaverStep();
+        if (status != PlaceCollectionTempStatus.PROCESSING) {
+            throw new IllegalStateException("처리 중인 네이버 장소만 상호명 검색으로 전환할 수 있습니다.");
+        }
+        naverNameOnlySearch = true;
     }
 
     // 매칭된 네이버 정보를 저장하고 AI 태깅 대기로 전환한다.
@@ -265,11 +306,7 @@ public class PlaceCollectionTemp {
         if (status != PlaceCollectionTempStatus.PROCESSING) {
             throw new IllegalStateException("처리 중인 장소만 네이버 정제를 완료할 수 있습니다.");
         }
-        naverTitle = title;
-        naverSearchUrl = searchUrl;
-        naverCategoryName = category;
-        naverAddressName = address;
-        naverRoadAddressName = roadAddress;
+        setNaverPlace(title, searchUrl, category, address, roadAddress);
         naverBlogEvidence = blogEvidence;
         naverBlogStatus = blogStatus;
         naverBlogErrorCode = blogErrorCode;
@@ -293,15 +330,30 @@ public class PlaceCollectionTemp {
         if (status != PlaceCollectionTempStatus.PROCESSING) {
             throw new IllegalStateException("처리 중인 장소만 이전 의심 후보를 기록할 수 있습니다.");
         }
+        setNaverPlace(title, searchUrl, category, address, roadAddress);
+        fail(
+                PlaceRefinementErrorCode.NAVER_POSSIBLE_RELOCATION,
+                "이름과 카테고리가 유사하지만 카카오와 네이버 주소가 다릅니다."
+        );
+    }
+
+    public void completeNaverHandoff(PlaceCollectionTemp naverPlace) {
+        requireNaverStep();
+        if (status != PlaceCollectionTempStatus.PROCESSING) {
+            throw new IllegalStateException("처리 중인 장소만 네이버 원본으로 이관할 수 있습니다.");
+        }
+        setNaverPlace(naverPlace.naverTitle, naverPlace.naverSearchUrl, naverPlace.naverCategoryName,
+                naverPlace.naverAddressName, naverPlace.naverRoadAddressName);
+        status = PlaceCollectionTempStatus.COMPLETED;
+        clearError();
+    }
+
+    private void setNaverPlace(String title, String searchUrl, String category, String address, String roadAddress) {
         naverTitle = title;
         naverSearchUrl = searchUrl;
         naverCategoryName = category;
         naverAddressName = address;
         naverRoadAddressName = roadAddress;
-        fail(
-                PlaceRefinementErrorCode.NAVER_POSSIBLE_RELOCATION,
-                "이름과 카테고리가 유사하지만 카카오와 네이버 주소가 다릅니다."
-        );
     }
 
     // AI 태깅을 시작하고 재시도 횟수와 시각을 기록한다.

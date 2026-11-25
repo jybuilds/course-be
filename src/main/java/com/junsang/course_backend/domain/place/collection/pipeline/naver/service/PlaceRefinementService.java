@@ -12,13 +12,17 @@ import com.junsang.course_backend.domain.place.collection.pipeline.naver.dto.Pla
 import com.junsang.course_backend.domain.place.collection.pipeline.kakao.entity.PlaceCategoryRule;
 import com.junsang.course_backend.domain.place.collection.pipeline.kakao.service.PlaceTypeClassifier;
 import com.junsang.course_backend.domain.place.collection.repository.PlaceCollectionTempRepository;
+import com.junsang.course_backend.domain.place.entity.PlaceProvider;
 import com.junsang.course_backend.domain.place.entity.PlaceType;
 import com.junsang.course_backend.global.exception.BusinessException;
 import com.junsang.course_backend.infra.naver.NaverBlogClient;
 import com.junsang.course_backend.infra.naver.NaverLocalClient;
 import com.junsang.course_backend.infra.naver.dto.response.NaverLocalSearchResponse;
 import com.junsang.course_backend.infra.naver.dto.response.NaverLocalSearchResponse.NaverLocalItem;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.regex.Pattern;
 import java.time.LocalDateTime;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
@@ -30,6 +34,8 @@ import org.springframework.stereotype.Service;
 public class PlaceRefinementService {
 
     private static final int MAX_BATCH_SIZE = 1_000;
+    private static final Pattern NAVER_MEAL_CATEGORY = Pattern.compile(
+            "음식점|한식|중식|일식|양식|아시아음식|이탈리아음식|분식|패밀리레스토랑");
 
     private final PlaceCollectionTempRepository tempRepository;
     private final NaverLocalClient naverLocalClient;
@@ -41,6 +47,7 @@ public class PlaceRefinementService {
     private final NaverRefinementWriter writer;
     private final PlaceTypeClassifier placeTypeClassifier;
     private final NaverRefinementErrorHandler errorHandler;
+    private final NaverPlaceAdoption adoption;
 
     // Temp 한 건을 네이버로 정제하고 결과 상태를 반환한다.
     public PlaceRefinementResponse refine(Long tempId) {
@@ -49,43 +56,17 @@ public class PlaceRefinementService {
 
     // 같은 실행에서 조회한 규칙으로 한 Temp의 네이버 정제를 수행한다.
     private PlaceRefinementResponse refine(Long tempId, List<PlaceCategoryRule> rules) {
-        PlaceCollectionTemp temp = writer.find(tempId);
-        if (!canRefine(temp)) {
-            return PlaceRefinementResponse.invalidStep(temp);
-        }
+        var claim = writer.tryStart(tempId);
+        PlaceCollectionTemp temp = claim.temp();
+        if (!claim.started()) return PlaceRefinementResponse.invalidStep(temp);
 
-        if (!writer.tryStart(tempId)) {
-            return PlaceRefinementResponse.invalidStep(writer.find(tempId));
-        }
-        temp = writer.find(tempId);
         try {
-            NaverLocalItem matched = findMatchedPlace(temp);
-            BlogEvidenceResult blogEvidence = findBlogEvidence(temp, matched);
-            PlaceType classification = placeTypeClassifier.classifyAfterNaver(
-                    temp.getDefaultPlaceType(),
-                    temp.getName(),
-                    temp.getKakaoCategoryName(),
-                    matched.category(),
-                    rules
-            );
-            temp = writer.complete(
-                    tempId,
-                    classification,
-                    naverPlaceNormalizer.cleanTitle(matched.title()),
-                    naverSearchUrlCreator.create(temp.getName(), temp.getAddressName()),
-                    matched.category(),
-                    matched.address(),
-                    matched.roadAddress(),
-                    blogEvidence.value(),
-                    blogEvidence.status(),
-                    blogEvidence.errorCode(),
-                    blogEvidence.errorMessage()
-            );
+            temp = temp.getProvider() == PlaceProvider.NAVER
+                    ? refineNaverSource(tempId, temp)
+                    : refineKakaoSource(tempId, temp, rules);
         } catch (CollectionDeferredException waiting) {
             writer.defer(tempId, LocalDateTime.ofInstant(waiting.retryAt(), java.time.ZoneId.systemDefault()));
             throw waiting;
-        } catch (PossibleRelocationException exception) {
-            temp = recordPossibleRelocation(tempId, exception.candidate());
         } catch (RuntimeException exception) {
             temp = errorHandler.handle(tempId, exception);
         }
@@ -97,7 +78,7 @@ public class PlaceRefinementService {
         if (limit < 1 || limit > MAX_BATCH_SIZE) {
             throw new IllegalArgumentException("정제 개수는 1 이상 1000 이하여야 합니다.");
         }
-        List<PlaceCollectionTemp> targets = tempRepository.findNaverTargets(
+        List<Long> targetIds = tempRepository.findNaverTargetIds(
                 PlaceCollectionStep.NAVER_ENRICHMENT,
                 PlaceCollectionTempStatus.PENDING,
                 PlaceCollectionTempStatus.FAILED,
@@ -106,32 +87,112 @@ public class PlaceRefinementService {
                 PageRequest.of(0, limit)
         );
         List<PlaceCategoryRule> rules = placeTypeClassifier.findActiveRules();
-        for (PlaceCollectionTemp target : targets) {
+        for (Long targetId : targetIds) {
             try {
-                refine(target.getId(), rules);
+                refine(targetId, rules);
             } catch (CollectionDeferredException waiting) {
                 break;
             }
         }
     }
 
-    // 장소명에 지번주소의 동명을 보완해 검색하고, 실패하면 전체 주소로 한 번 더 검색한다.
-    private NaverLocalItem findMatchedPlace(PlaceCollectionTemp temp) {
-        NaverLocalSearchResponse firstResponse = naverLocalClient.search(
-                naverSearchUrlCreator.createQuery(temp.getName(), temp.getAddressName())
-        );
-        try {
-            return naverPlaceMatcher.match(temp, firstResponse.items());
-        } catch (PlaceRefinementException firstException) {
-            NaverLocalItem candidate = naverPlaceMatcher.findPossibleRelocation(temp, firstResponse.items());
-            try {
-                return naverPlaceMatcher.match(temp, naverLocalClient.search(createAddressQuery(temp)).items());
-            } catch (PlaceRefinementException secondException) {
-                if (candidate != null) {
-                    throw new PossibleRelocationException(candidate);
-                }
-                throw preferredFailure(firstException, secondException);
+    private PlaceCollectionTemp refineKakaoSource(
+            Long tempId, PlaceCollectionTemp temp, List<PlaceCategoryRule> rules
+    ) {
+        NaverSelection selection = findMatchedPlace(tempId, temp);
+        NaverLocalItem item = selection.item();
+        String name = naverPlaceNormalizer.cleanTitle(item.title());
+        if (selection.independent()) {
+            PlaceType type = placeTypeClassifier.classifyAfterNaver(
+                    naverDefaultType(item.category()), name, null, item.category(), rules);
+            return adoption.reserve(tempId, item, type)
+                    .orElseGet(() -> recordPossibleRelocation(tempId, item));
+        }
+        PlaceType type = placeTypeClassifier.classifyAfterNaver(
+                temp.getDefaultPlaceType(), temp.getName(), temp.getKakaoCategoryName(), item.category(), rules);
+        return completeEnrichment(tempId, type, name, naverSearchUrlCreator.create(temp.getName(), temp.getAddressName()),
+                item.category(), item.address(), item.roadAddress(), temp.getAddressName(), false);
+    }
+
+    private PlaceCollectionTemp refineNaverSource(Long tempId, PlaceCollectionTemp temp) {
+        return completeEnrichment(tempId, temp.getDefaultPlaceType(), temp.getNaverTitle(), temp.getNaverSearchUrl(),
+                temp.getNaverCategoryName(), temp.getNaverAddressName(), temp.getNaverRoadAddressName(),
+                temp.getNaverAddressName(), true);
+    }
+
+    private PlaceCollectionTemp completeEnrichment(
+            Long tempId, PlaceType type, String title, String url, String category, String address,
+            String roadAddress, String blogAddress, boolean independent
+    ) {
+        BlogEvidenceResult blog = findBlogEvidence(title, blogAddress, independent);
+        return writer.complete(tempId, type, title, url, category, address, roadAddress,
+                blog.value(), blog.status(), blog.errorCode(), blog.errorMessage());
+    }
+
+    private PlaceType naverDefaultType(String category) {
+        String normalized = naverPlaceNormalizer.normalizeName(category);
+        if (normalized.contains("카페") || normalized.contains("베이커리") || normalized.contains("디저트")) {
+            return PlaceType.CAFE;
+        }
+        return NAVER_MEAL_CATEGORY.matcher(normalized).find() ? PlaceType.MEAL : PlaceType.ACTIVITY;
+    }
+
+    // 장소명과 동으로 조회한 뒤, 주소를 보완한 검색으로 기존 매칭을 먼저 해결한다.
+    private NaverSelection findMatchedPlace(Long tempId, PlaceCollectionTemp temp) {
+        String firstQuery = naverSearchUrlCreator.createQuery(temp.getName(), temp.getAddressName());
+        boolean differentNameQuery = !temp.getName().equals(firstQuery);
+        if (temp.isNaverNameOnlySearch()) {
+            if (!differentNameQuery) {
+                throw new PlaceRefinementException(PlaceRefinementErrorCode.NAVER_RESULT_NOT_FOUND,
+                        "기존 지역 검색에서 상호명 단독 검색도 결과가 없었습니다.");
             }
+            return matchByNameOnly(temp);
+        }
+        NaverLocalSearchResponse first = naverLocalClient.search(firstQuery);
+        try {
+            return new NaverSelection(naverPlaceMatcher.match(temp, first.items()), false);
+        } catch (PlaceRefinementException firstFailure) {
+            List<NaverLocalItem> fallback = List.of();
+            try {
+                fallback = naverLocalClient.search(createAddressQuery(temp)).items();
+                return new NaverSelection(naverPlaceMatcher.match(temp, fallback), false);
+            } catch (PlaceRefinementException secondFailure) {
+                if (firstFailure.getErrorCode() == PlaceRefinementErrorCode.NAVER_PLACE_AMBIGUOUS) throw firstFailure;
+                if (secondFailure.getErrorCode() == PlaceRefinementErrorCode.NAVER_PLACE_AMBIGUOUS) throw secondFailure;
+                if (firstFailure.getErrorCode() == PlaceRefinementErrorCode.NAVER_RESULT_NOT_FOUND
+                        && secondFailure.getErrorCode() == PlaceRefinementErrorCode.NAVER_RESULT_NOT_FOUND) {
+                    if (!differentNameQuery) throw secondFailure;
+                    writer.useNameOnlySearch(tempId);
+                    return matchByNameOnly(temp);
+                }
+                Map<CandidateKey, NaverLocalItem> candidates = new LinkedHashMap<>();
+                addIndependentCandidates(candidates, temp, first.items());
+                addIndependentCandidates(candidates, temp, fallback);
+                if (candidates.size() == 1) {
+                    return new NaverSelection(candidates.values().iterator().next(), true);
+                }
+                if (candidates.size() > 1) {
+                    throw new PlaceRefinementException(PlaceRefinementErrorCode.NAVER_PLACE_AMBIGUOUS,
+                            "별도로 정제할 네이버 장소 후보가 여러 개입니다.");
+                }
+                throw preferredFailure(firstFailure, secondFailure);
+            }
+        }
+    }
+
+    // 검색어만 넓힌 경우 기존 장소와 동일하다고 확인된 후보만 진행한다.
+    private NaverSelection matchByNameOnly(PlaceCollectionTemp temp) {
+        return new NaverSelection(naverPlaceMatcher.match(temp, naverLocalClient.search(temp.getName()).items()), false);
+    }
+
+    private void addIndependentCandidates(
+            Map<CandidateKey, NaverLocalItem> candidates, PlaceCollectionTemp temp, List<NaverLocalItem> items
+    ) {
+        for (NaverLocalItem item : naverPlaceMatcher.independentCandidates(temp, items)) {
+            CandidateKey key = new CandidateKey(naverPlaceNormalizer.normalizeName(item.title()),
+                    naverPlaceNormalizer.normalizeAddress(item.address()),
+                    naverPlaceNormalizer.normalizeAddress(item.roadAddress()), item.mapx(), item.mapy());
+            candidates.putIfAbsent(key, item);
         }
     }
 
@@ -150,14 +211,12 @@ public class PlaceRefinementService {
     }
 
     // 지역 검색 성공 후 블로그 보조 자료를 조회하며, 블로그 실패는 정제를 막지 않는다.
-    private BlogEvidenceResult findBlogEvidence(PlaceCollectionTemp temp, NaverLocalItem matched) {
+    private BlogEvidenceResult findBlogEvidence(String matchedName, String address, boolean independent) {
         try {
-            String matchedName = naverPlaceNormalizer.cleanTitle(matched.title());
-            String evidence = naverBlogEvidenceFilter.filter(
-                    naverBlogClient.search(
-                            naverSearchUrlCreator.createQuery(matchedName, temp.getAddressName())
-                    ).items()
-            );
+            var response = naverBlogClient.search(naverSearchUrlCreator.createQuery(matchedName, address));
+            String evidence = independent
+                    ? naverBlogEvidenceFilter.filterForPlace(response.items(), matchedName)
+                    : naverBlogEvidenceFilter.filter(response.items());
             return evidence.isBlank()
                     ? new BlogEvidenceResult("", NaverBlogCollectionStatus.EMPTY, null, null)
                     : new BlogEvidenceResult(evidence, NaverBlogCollectionStatus.COLLECTED, null, null);
@@ -198,24 +257,10 @@ public class PlaceRefinementService {
         return preferred == null || preferred.isBlank() ? fallback : preferred;
     }
 
-    // 네이버 정제를 시작할 수 있는 단계와 상태인지 확인한다.
-    private boolean canRefine(PlaceCollectionTemp temp) {
-        return temp.getProcessingStep() == PlaceCollectionStep.NAVER_ENRICHMENT
-                && (temp.getStatus() == PlaceCollectionTempStatus.PENDING
-                || temp.getStatus() == PlaceCollectionTempStatus.FAILED);
+    private record NaverSelection(NaverLocalItem item, boolean independent) {
     }
 
-    private static class PossibleRelocationException extends RuntimeException {
-
-        private final NaverLocalItem candidate;
-
-        private PossibleRelocationException(NaverLocalItem candidate) {
-            this.candidate = candidate;
-        }
-
-        private NaverLocalItem candidate() {
-            return candidate;
-        }
+    private record CandidateKey(String name, String address, String roadAddress, String x, String y) {
     }
 
     private record BlogEvidenceResult(

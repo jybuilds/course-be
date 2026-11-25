@@ -25,14 +25,13 @@ class CollectionDeferralTest {
         var creator = mock(NaverSearchUrlCreator.class);
         var temp = PlaceCollectionTemp.create(mock(Area.class), PlaceProvider.KAKAO, "test", PlaceType.CAFE,
                 "test", "서울 성수동", "", "카페", "CE7", BigDecimal.ZERO, BigDecimal.ZERO, "", "");
-        when(writer.find(1L)).thenReturn(temp);
-        when(writer.tryStart(1L)).thenReturn(true);
+        when(writer.tryStart(1L)).thenReturn(new NaverRefinementWriter.Claim(temp, true));
         when(classifier.findActiveRules()).thenReturn(List.of());
         when(creator.createQuery(anyString(), anyString())).thenReturn("query");
         Instant resume = Instant.parse("2026-12-01T00:00:00Z");
         when(local.search(anyString())).thenThrow(new CollectionDeferredException(resume));
         var service = new PlaceRefinementService(temps, local, mock(NaverBlogClient.class), mock(NaverPlaceMatcher.class),
-                mock(NaverPlaceNormalizer.class), creator, mock(NaverBlogEvidenceFilter.class), writer, classifier, error);
+                mock(NaverPlaceNormalizer.class), creator, mock(NaverBlogEvidenceFilter.class), writer, classifier, error, mock(NaverPlaceAdoption.class));
         assertThatThrownBy(() -> service.refine(1L)).isInstanceOf(CollectionDeferredException.class);
         verify(writer).defer(1L, LocalDateTime.ofInstant(resume, ZoneId.systemDefault()));
         verifyNoInteractions(error);

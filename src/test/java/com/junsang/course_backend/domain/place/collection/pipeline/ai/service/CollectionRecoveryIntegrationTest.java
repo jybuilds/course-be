@@ -33,6 +33,7 @@ class CollectionRecoveryIntegrationTest {
     @Autowired com.junsang.course_backend.domain.place.collection.pipeline.kakao.service.KakaoAreaCollectionService kakaoService;
     @MockitoBean com.junsang.course_backend.infra.kakao.KakaoLocalClient kakaoClient;
     @Autowired JdbcTemplate jdbc;
+    @Autowired com.junsang.course_backend.domain.place.service.PlaceNaverLinkRefreshService linkRefresh;
     @Autowired OpenAiBatchJobWriter jobs;
     @Autowired OpenAiBatchTaggingService service;
     @Autowired CollectionRestartRecovery recovery;
@@ -92,13 +93,13 @@ class CollectionRecoveryIntegrationTest {
     @Test void providerDeferralPreservesTempAndRetryAttemptsAndPersistsCredentialBlock() {
         Long id = temp("deferred");
         jdbc.update("UPDATE place_collection_temp SET processing_step='NAVER_ENRICHMENT' WHERE id=?", id);
-        assertThat(naverWriter.tryStart(id)).isTrue();
+        assertThat(naverWriter.tryStart(id).started()).isTrue();
         var later = java.time.LocalDateTime.now().plusDays(1);
         naverWriter.defer(id, later);
         assertThat(state(id)).isEqualTo("PENDING");
         assertThat(temps.findById(id).orElseThrow().getAttemptCount()).isZero();
-        assertThat(naverWriter.tryStart(id)).isFalse();
-        assertThat(temps.findNaverTargets(
+        assertThat(naverWriter.tryStart(id).started()).isFalse();
+        assertThat(temps.findNaverTargetIds(
                 com.junsang.course_backend.domain.place.collection.entity.PlaceCollectionStep.NAVER_ENRICHMENT,
                 com.junsang.course_backend.domain.place.collection.entity.PlaceCollectionTempStatus.PENDING,
                 com.junsang.course_backend.domain.place.collection.entity.PlaceCollectionTempStatus.FAILED,
@@ -159,6 +160,39 @@ class CollectionRecoveryIntegrationTest {
         assertThat(jdbc.queryForObject("SELECT error_code FROM place_collection_temp WHERE id=?",String.class,a)).isEqualTo("AI_STORAGE_FAILED");
         assertThat(jdbc.queryForObject("SELECT next_retry_at IS NOT NULL FROM place_collection_temp WHERE id=?",Boolean.class,a)).isTrue();
     }
+    @Test void keepsDirectNaverLinksAcrossAiTaggingAndBulkRefresh() throws Exception {
+        Long newPlace = temp("new-detail");
+        Long existingPlace = temp("existing-detail");
+        Long searchOnly = temp("search-only");
+        String newDetail = "https://map.naver.com/p/entry/place/2142819626";
+        String oldDetail = "https://map.naver.com/p/entry/place/36237509";
+        jdbc.update("UPDATE place_collection_temp SET naver_search_url=? WHERE id=?", newDetail, newPlace);
+        jdbc.update("""
+                INSERT INTO places(provider, provider_place_id, area_id, place_type, name,
+                                   latitude, longitude, naver_search_url)
+                SELECT provider, provider_place_id, area_id, 'CAFE', name, latitude, longitude, ?
+                FROM place_collection_temp WHERE id=?
+                """, oldDetail, existingPlace);
+        var batch = claim();
+        output(batch, place(newPlace, 90), place(existingPlace, 90), place(searchOnly, 90));
+
+        assertThat(service.collect(batch.jobId())).isTrue();
+        assertThat(naverUrl("new-detail")).isEqualTo(newDetail);
+        assertThat(naverUrl("existing-detail")).isEqualTo(oldDetail);
+        assertThat(naverUrl("search-only")).isEqualTo("https://map.naver.com/p/search/fixture-search-only");
+
+        jdbc.update("UPDATE places SET naver_search_url=NULL WHERE provider_place_id='search-only'");
+        assertThat(linkRefresh.refreshAll().updated()).isEqualTo(1);
+        assertThat(naverUrl("new-detail")).isEqualTo(newDetail);
+        assertThat(naverUrl("existing-detail")).isEqualTo(oldDetail);
+        assertThat(naverUrl("search-only")).isEqualTo("https://map.naver.com/p/search/fixture-search-only");
+    }
+
+    private String naverUrl(String providerPlaceId) {
+        return jdbc.queryForObject("SELECT naver_search_url FROM places WHERE provider_place_id=?",
+                String.class, providerPlaceId);
+    }
+
     static class ProcessStopped extends Error { }
     @Test void resumesAfterFirstPlaceCommitWithoutOverwritingThatPlace() throws Exception {
         Long a=temp("a"),b=temp("b"); var c=claim(); output(c,place(a,90),place(b,80));
@@ -242,17 +276,22 @@ class CollectionRecoveryIntegrationTest {
     }
     @Test void naverRestartRecoversOnlyProcessingAndLeavesCompletedAiStageAlone() {
         Long a=temp("a"),b=temp("b");
-        jdbc.update("UPDATE place_collection_temp SET processing_step='NAVER_ENRICHMENT',status='PROCESSING' WHERE id=?",a);
+        jdbc.update("""
+                UPDATE place_collection_temp
+                SET processing_step='NAVER_ENRICHMENT', status='PROCESSING', naver_name_only_search=true
+                WHERE id=?
+                """, a);
         jdbc.update("UPDATE place_collection_temp SET status='COMPLETED' WHERE id=?",b);
         recovery.run(new DefaultApplicationArguments());
         assertThat(state(a)).isEqualTo("PENDING"); assertThat(state(b)).isEqualTo("COMPLETED");
-        assertThat(temps.findNaverTargets(
+        assertThat(temps.findById(a).orElseThrow().isNaverNameOnlySearch()).isTrue();
+        assertThat(temps.findNaverTargetIds(
                 com.junsang.course_backend.domain.place.collection.entity.PlaceCollectionStep.NAVER_ENRICHMENT,
                 com.junsang.course_backend.domain.place.collection.entity.PlaceCollectionTempStatus.PENDING,
                 com.junsang.course_backend.domain.place.collection.entity.PlaceCollectionTempStatus.FAILED,
                 new java.util.ArrayList<>(com.junsang.course_backend.domain.place.collection.pipeline.support.error.CollectionErrorPolicy.NAVER_RETRYABLE),
                 java.time.LocalDateTime.now(),org.springframework.data.domain.PageRequest.of(0,10)))
-            .extracting(v->v.getId()).containsExactly(a);
+            .containsExactly(a);
     }
     @Test void failedPlacesAloneAreReclaimedWhenTheirRetryBecomesDue() throws Exception {
         Long a=temp("a"),b=temp("b"); var c=claim(); output(c,place(a,90)); service.collect(c.jobId());

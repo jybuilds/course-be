@@ -53,7 +53,7 @@ EXHIBITION 앵커로 추가.2026년 직접 현장발권·전시 관람기와 공
 
 |태그|채택 앵커|
 |---|---|
-|CAFE|낙원역, 청수당 익선, 차마시는뜰(차뜰)|
+|CAFE|낙원역, 청수당 베이커리, 차마시는뜰(차뜰)|
 |SHOPPING|쌈지길, 광장시장, 안녕인사동|
 |POPUP|채택 없음·보류사유 기록|
 |EXHIBITION|서울공예박물관, 국립현대미술관 서울|
@@ -73,7 +73,7 @@ EXHIBITION 앵커로 추가.2026년 직접 현장발권·전시 관람기와 공
 | 태그 | 앵커 | 방문 목적 | 근거 |
 |---|---|---|---|
 | CAFE | 낙원역 | 철길을 재해석한 한옥 카페에서 음료·디저트 즐기기 | [SRC-BI-NAKWON-FIELD](https://moonnrich.tistory.com/entry/익선동-감성-카페-낙원역-방문-후기) · [SRC-BI-IKSUN-CAFE-EDITOR](https://www.esquirekorea.co.kr/article/58550) |
-| CAFE | 청수당 익선 | 대나무 정원과 한옥 공간에서 커피·디저트 체험 | [SRC-BI-CHEONGSU-FIELD](https://waymaker37.tistory.com/168) · [SRC-BI-IKSUN-CAFE-EDITOR](https://www.esquirekorea.co.kr/article/58550) · [SRC-BI-CHEONGSU-LOCATION](https://www.diningcode.com/profile.php?rid=HcU5rhMmWAve) |
+| CAFE | 청수당 베이커리 | 대나무 정원과 한옥 공간에서 커피·디저트 체험 | [SRC-BI-CHEONGSU-FIELD](https://waymaker37.tistory.com/168) · [SRC-BI-IKSUN-CAFE-EDITOR](https://www.esquirekorea.co.kr/article/58550) · [SRC-BI-CHEONGSU-LOCATION](https://www.diningcode.com/profile.php?rid=HcU5rhMmWAve) |
 | CAFE | 차마시는뜰(차뜰) | 북촌 한옥에서 전통차와 다과 즐기기 | [SRC-BI-CHATEUL-FIELD](https://lovely-days.co.kr/5837) · [SRC-BI-CHATEUL-INFO](https://stage-kr.visitseoul.net/restaurants/Cha-teul/KOP139gfg) · [SRC-BI-CHATEUL-LOCATION](https://korean.visitseoul.net/restaurants/차마시는뜰-KR/KOP013250) |
 | SHOPPING | 쌈지길 | 수공예·디자인 잡화와 선물 상품 탐색·구매 | [SRC-BI-SSAMZIE-FIELD](https://bctrip.tistory.com/73) |
 | EXHIBITION | 서울공예박물관 | 전통·현대 공예 작품과 생활문화 전시 관람 | [SRC-BI-CRAFT-EXHIBITION-FIELD](https://mediahub.seoul.go.kr/archives/2016281) · [SRC-BI-CRAFT-WORKSHOP-FIELD](https://mediahub.seoul.go.kr/archives/2015470) |

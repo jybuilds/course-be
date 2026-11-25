@@ -7,8 +7,6 @@ import com.junsang.course_backend.domain.place.collection.entity.PlaceCollection
 import com.junsang.course_backend.domain.place.entity.PlaceProvider;
 import com.junsang.course_backend.domain.place.entity.PlaceType;
 import com.junsang.course_backend.domain.place.repository.AreaRepository;
-import com.junsang.course_backend.domain.place.collection.pipeline.kakao.service.LegalDongAreaResolver;
-import com.junsang.course_backend.domain.place.collection.pipeline.kakao.service.PlaceTypeClassifier;
 import com.junsang.course_backend.domain.place.collection.repository.PlaceCollectionTempRepository;
 import com.junsang.course_backend.infra.kakao.dto.response.KakaoPlaceDocument;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -29,6 +27,7 @@ public class KakaoPlaceWriter {
     private final PlaceCollectionTempRepository tempRepository;
     private final LegalDongAreaResolver legalDongAreaResolver;
     private final PlaceTypeClassifier placeTypeClassifier;
+
     // 카카오 응답을 법정동 기준 Area에 연결하고 Temp에 생성 또는 갱신한다.
     @org.springframework.transaction.annotation.Transactional
     public void saveDocuments(
@@ -55,6 +54,10 @@ public class KakaoPlaceWriter {
         List<PlaceCollectionTemp> tempsToSave = new ArrayList<>();
         for (ResolvedDocument resolved : resolvedDocuments) {
             KakaoPlaceDocument document = resolved.document();
+            PlaceCollectionTemp temp = tempsByProviderPlaceId.get(document.id());
+            if (temp != null && temp.getStatus().screenedOut()) {
+                continue;
+            }
             Area area = areasByCode.get(resolved.areaCode());
             if (area == null) {
                 throw new IllegalStateException("카카오 주소에 매핑된 Area를 찾을 수 없습니다: " + resolved.areaCode());
@@ -65,7 +68,6 @@ public class KakaoPlaceWriter {
                     document.placeName(),
                     rules
             );
-            PlaceCollectionTemp temp = tempsByProviderPlaceId.get(document.id());
             if (temp != null) {
                 temp.refreshKakao(
                         area,
@@ -96,6 +98,8 @@ public class KakaoPlaceWriter {
                         document.placeUrl(),
                         document.phone()
                 );
+                KakaoRecommendationScreening.exclusionReason(document.placeName(), document.categoryName())
+                        .ifPresent(temp::excludeNewDiscovery);
                 tempsByProviderPlaceId.put(document.id(), temp);
             }
             tempsToSave.add(temp);

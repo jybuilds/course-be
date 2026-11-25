@@ -37,8 +37,13 @@ public class PlaceNaverLinkRefreshService {
             }
 
             for (Place place : places) {
+                String existingUrl = place.getNaverSearchUrl();
+                if (naverSearchUrlCreator.isPlaceDetailUrl(existingUrl)) {
+                    unchanged++;
+                    continue;
+                }
                 String newUrl = naverSearchUrlCreator.create(place.getName(), place.getAddressName());
-                if (newUrl.equals(place.getNaverSearchUrl())) {
+                if (newUrl.equals(existingUrl)) {
                     unchanged++;
                 } else {
                     place.updateNaverSearchUrl(newUrl);

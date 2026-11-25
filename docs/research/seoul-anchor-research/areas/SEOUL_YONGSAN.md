@@ -32,7 +32,7 @@
 |---|---|
 | CAFE | 용리단길 신용산·삼각지 상업골목 |
 | SHOPPING | 아이파크몰 용산점 |
-| POPUP | 아이파크몰 도파민 스테이션 |
+| POPUP | 아이파크몰 용산점 도파민스테이션 |
 | EXHIBITION | 아모레퍼시픽미술관 · 전쟁기념관 |
 | MARKET | 용문전통시장 |
 | WALK | 노들섬 공개 수변문화공간 · 이촌한강공원 이촌동 공개 강변 |
@@ -70,7 +70,7 @@
 | WORKSHOP | 비라이트 캔들&향수공방 | 향과 모양을 고르며 캔들 직접 제작 | [SRC-YS-BELIGHT-CLASS](https://bizmall.sssd.co.kr/class/12673) |
 | CAFE | 용리단길 신용산·삼각지 상업골목 | 골목의 개성 있는 카페를 골라 음료·디저트 즐기기 | [SRC-YS-YONGRIDAN-FIELD](https://mediahub.seoul.go.kr/archives/2015115) · [SRC-YS-BREADY-FIELD](https://yooniday.tistory.com/110) |
 | SHOPPING | 아이파크몰 용산점 | 취미·캐릭터·리빙 등 여러 상품을 비교하고 고르기 | [SRC-YS-IPARK-FIELD](https://news.bizwatch.co.kr/article/consumer/2026/10/19/0041) · [SRC-YS-IPARK-LOCATION](https://aria2890.tistory.com/entry/yongsan-adeokpe-2026) |
-| POPUP | 아이파크몰 도파민 스테이션 | 시기마다 바뀌는 브랜드·취향 콘텐츠 팝업 탐방 | [SRC-YS-IPARK-FIELD](https://news.bizwatch.co.kr/article/consumer/2026/10/19/0041) · [SRC-YS-IPARK-LOCATION](https://aria2890.tistory.com/entry/yongsan-adeokpe-2026) |
+| POPUP | 아이파크몰 용산점 도파민스테이션 | 시기마다 바뀌는 브랜드·취향 콘텐츠 팝업 탐방 | [SRC-YS-IPARK-FIELD](https://news.bizwatch.co.kr/article/consumer/2026/10/19/0041) · [SRC-YS-IPARK-LOCATION](https://aria2890.tistory.com/entry/yongsan-adeokpe-2026) |
 | MARKET | 용문전통시장 | 시장 아케이드와 식재료·간식 점포 구경 | [SRC-YS-YONGMUN-FIELD](https://mooncake.tistory.com/2673) |
 | PARK | 이촌한강공원 이촌동 공개 강변 | 강변 공개공간에서 피크닉·녹지 휴식 | [SRC-YS-ICHON-FIELD](https://mediahub.seoul.go.kr/archives/2019641) |
 | WALK | 이촌한강공원 이촌동 공개 강변 | 자연형호안과 미루나무길 따라 강변 산책 | [SRC-YS-ICHON-FIELD](https://mediahub.seoul.go.kr/archives/2019641) |

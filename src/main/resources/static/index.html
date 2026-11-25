@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course 테스트 홈</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f3f6fa;
+      color: #172435;
+      font: 16px/1.6 system-ui, sans-serif;
+    }
+    main { width: min(100% - 40px, 780px); margin: 64px auto; }
+    h1 { margin: 0 0 22px; font-size: clamp(1.8rem, 5vw, 2.5rem); letter-spacing: -.04em; }
+    ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0; list-style: none; }
+    a {
+      display: block;
+      height: 100%;
+      padding: 20px 22px;
+      border: 1px solid #d9e2ef;
+      border-radius: 14px;
+      color: inherit;
+      background: #fff;
+      text-decoration: none;
+    }
+    a:hover { border-color: #2659a8; background: #f7faff; }
+    a:focus-visible { outline: 3px solid #2659a8; outline-offset: 3px; }
+    a strong { display: block; color: #164782; }
+    a span { display: block; margin-top: 3px; color: #4d5d71; font-size: .9rem; }
+    @media (max-width: 520px) {
+      main { margin: 32px auto; }
+      ul { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Course 테스트 홈</h1>
+  <nav aria-label="테스트 화면">
+    <ul>
+      <li><a href="./recommendation-check.html"><strong>지역 추천 테스트</strong><span>태그 선택부터 지역·앵커 추천까지 확인</span></a></li>
+      <li><a href="./check-place"><strong>장소 DB 검토</strong><span>지역·카테고리별 장소 조회</span></a></li>
+      <li><a href="./check-region/seoul"><strong>서울 지역 지도</strong><span>서비스 지역 경계와 수집 범위 확인</span></a></li>
+      <li><a href="./place-search-playground.html"><strong>용산 장소 검색 데모</strong><span>장소 검색 조건과 결과 확인</span></a></li>
+      <li><a href="./swagger-ui/index.html"><strong>Swagger UI</strong><span>백엔드 API 요청과 응답 확인</span></a></li>
+    </ul>
+  </nav>
+</main>
+</body>
+</html>

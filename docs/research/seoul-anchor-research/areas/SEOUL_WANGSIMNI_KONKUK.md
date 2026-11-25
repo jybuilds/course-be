@@ -6,11 +6,11 @@
 |---|---|---|---|
 | CAFE | 인덱스숍 | 책이 있는 공간에서 커피와 조용한 휴식 | ["SRC-WK-INDEX-FIELD", "SRC-WK-INDEX-CURRENT"] |
 | BOOKSTORE | 인덱스숍 | 큐레이션 서가와 독립출판물·책 고르기 | ["SRC-WK-INDEX-FIELD", "SRC-WK-INDEX-CURRENT"] |
-| SHOPPING | 커먼그라운드 | 컨테이너 쇼핑공간에서 패션·편집매장 둘러보기 | ["SRC-WK-COMMON-FIELD", "SRC-WK-INDEX-CURRENT"] |
+| SHOPPING | 커먼그라운드 셀렉트샵 | 컨테이너 쇼핑공간에서 패션·편집매장 둘러보기 | ["SRC-WK-COMMON-FIELD", "SRC-WK-INDEX-CURRENT"] |
 | WORKSHOP | 서울새활용플라자 | 새활용 소재로 키링·소품 직접 제작 | ["SRC-WK-SUP-FIELD"] |
 | PARK | 서울어린이대공원 | 넓은 녹지에서 단풍·나무 보며 가족 나들이 | ["SRC-WK-CHILD-PARK"] |
-| WALK | 뚝섬한강공원 자양 수변 | 자양역 인근 한강변 따라 걷기 | ["SRC-WK-TTUKSEOM-FIELD"] |
-| PARK | 뚝섬한강공원 자양 수변 | 강변 잔디와 공개공간에서 피크닉·휴식 | ["SRC-WK-TTUKSEOM-FIELD"] |
+| WALK | 뚝섬한강공원 | 자양역 인근 한강변 따라 걷기 | ["SRC-WK-TTUKSEOM-FIELD"] |
+| PARK | 뚝섬한강공원 | 강변 잔디와 공개공간에서 피크닉·휴식 | ["SRC-WK-TTUKSEOM-FIELD"] |
 
 ## 출처
 
@@ -27,7 +27,7 @@
 
 - **EXHIBITION**: 빛의 시어터
 - **MARKET**: 마장축산물시장
-- **PERFORMANCE**: YES24 LIVE HALL
+- **PERFORMANCE**: 예스24라이브홀
 - **SCENIC_VIEW**: 응봉산 팔각정
 
 10태그의 1차 검토는 완료했으며 고유9앵커·11연결이다. 앞 절의 미완료 표시는 이 절로 갱신한다. 전 매장 전수검증은 아니며 추가 로데오·스타시티·화양시장·개별카페 보완후보는 보존했다. 잘못된 층수·전시내용의 후기 대신 원문 가족관람 기록과 공식주소를 채택했다.
@@ -49,14 +49,14 @@
 |---|---|---|---|
 | CAFE | 인덱스숍 | 책이 있는 공간에서 커피와 조용한 휴식 | [SRC-WK-INDEX-FIELD](https://merriman-and-co.tistory.com/136) · [SRC-WK-INDEX-CURRENT](https://www.millie.co.kr/v3/post/1374778?id=millieplace&nav_hidden=y) |
 | BOOKSTORE | 인덱스숍 | 큐레이션 서가와 독립출판물·책 고르기 | [SRC-WK-INDEX-FIELD](https://merriman-and-co.tistory.com/136) · [SRC-WK-INDEX-CURRENT](https://www.millie.co.kr/v3/post/1374778?id=millieplace&nav_hidden=y) |
-| SHOPPING | 커먼그라운드 | 컨테이너 쇼핑공간에서 패션·편집매장 둘러보기 | [SRC-WK-COMMON-FIELD](https://mediahub.seoul.go.kr/archives/2000568) · [SRC-WK-INDEX-CURRENT](https://www.millie.co.kr/v3/post/1374778?id=millieplace&nav_hidden=y) |
+| SHOPPING | 커먼그라운드 셀렉트샵 | 컨테이너 쇼핑공간에서 패션·편집매장 둘러보기 | [SRC-WK-COMMON-FIELD](https://mediahub.seoul.go.kr/archives/2000568) · [SRC-WK-INDEX-CURRENT](https://www.millie.co.kr/v3/post/1374778?id=millieplace&nav_hidden=y) |
 | WORKSHOP | 서울새활용플라자 | 새활용 소재로 키링·소품 직접 제작 | [SRC-WK-SUP-FIELD](https://mediahub.seoul.go.kr/archives/2016935) |
 | PARK | 서울어린이대공원 | 넓은 녹지에서 단풍·나무 보며 가족 나들이 | [SRC-WK-CHILD-PARK](https://mediahub.seoul.go.kr/archives/2012751) |
-| WALK | 뚝섬한강공원 자양 수변 | 자양역 인근 한강변 따라 걷기 | [SRC-WK-TTUKSEOM-FIELD](https://mediahub.seoul.go.kr/archives/2017291) |
-| PARK | 뚝섬한강공원 자양 수변 | 강변 잔디와 공개공간에서 피크닉·휴식 | [SRC-WK-TTUKSEOM-FIELD](https://mediahub.seoul.go.kr/archives/2017291) |
+| WALK | 뚝섬한강공원 | 자양역 인근 한강변 따라 걷기 | [SRC-WK-TTUKSEOM-FIELD](https://mediahub.seoul.go.kr/archives/2017291) |
+| PARK | 뚝섬한강공원 | 강변 잔디와 공개공간에서 피크닉·휴식 | [SRC-WK-TTUKSEOM-FIELD](https://mediahub.seoul.go.kr/archives/2017291) |
 | EXHIBITION | 빛의 시어터 | 빛과 음악으로 재해석한 작품의 몰입형 전시 관람 | [SRC-WK-LIGHT-FIELD](https://petitfruits.tistory.com/316) · [SRC-WK-LIGHT-OFFICIAL](https://www.deslumieres.co.kr/theatre/visit/way) |
 | MARKET | 마장축산물시장 | 축산물 전문점포와 시장 거래 풍경 둘러보기 | [SRC-WK-MAJANG-FIELD](https://mediahub.seoul.go.kr/archives/2005734) |
-| PERFORMANCE | YES24 LIVE HALL | 가까운 무대에서 아티스트 라이브 공연 관람 | [SRC-WK-YES24-FIELD](https://canasta.tistory.com/5) · [SRC-WK-YES24-CURRENT](https://m.ticket.yes24.com/Notice/18454?order=1&type=1) · [SRC-WK-YES24-ADDRESS](https://company.yes24.com/pdf/YES24_PressKit.pdf) |
+| PERFORMANCE | 예스24라이브홀 | 가까운 무대에서 아티스트 라이브 공연 관람 | [SRC-WK-YES24-FIELD](https://canasta.tistory.com/5) · [SRC-WK-YES24-CURRENT](https://m.ticket.yes24.com/Notice/18454?order=1&type=1) · [SRC-WK-YES24-ADDRESS](https://company.yes24.com/pdf/YES24_PressKit.pdf) |
 | SCENIC_VIEW | 응봉산 팔각정 | 한강·교량·철도와 서울 야경 내려다보기 | [SRC-WK-EUNGBONG-FIELD](https://www.yna.co.kr/view/AKR20210306054400004) · [SRC-WK-EUNGBONG-INFO](https://gil.seoul.go.kr/trail/view.do?key=2405200009&sc_trailSn=66) |
 
 채택 없는 태그와 후보별 보류 사유는 [검토 CSV](../area_tag_reviews.csv), 출처 접근 한계는 [출처 CSV](../sources.csv)를 참조하세요.

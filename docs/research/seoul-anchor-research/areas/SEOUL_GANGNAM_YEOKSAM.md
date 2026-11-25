@@ -12,7 +12,7 @@
 | WALK | 율현공원 |
 | PARK | 율현공원 |
 | PERFORMANCE | GS아트센터 |
-| BOOKSTORE | 최인아책방 본점(선릉) |
+| BOOKSTORE | 최인아책방 |
 
 최인아GFC는 폐점되어 제외했고 선릉본점과 구분했다. 도곡시장후기는 오래되어 현행운영자료를 보조했다. 일상비일상의틈은2026아트플랫폼개편·협찬방문자료 한계를 기록했다. 추가나이키·개별카페·개포공원·양재천도곡구간은 보완후보이며 목록이전부라는뜻은아니다.
 
@@ -45,6 +45,6 @@
 | WALK | 율현공원 | 평탄한정원·잔디주변 산책 | [SRC-GY-PARK](https://mediahub.seoul.go.kr/archives/2010708) · [SRC-GY-PARK2](https://mediahub.seoul.go.kr/archives/2007921) |
 | PARK | 율현공원 | 잔디·정원에 머물며 쉬기 | [SRC-GY-PARK](https://mediahub.seoul.go.kr/archives/2010708) · [SRC-GY-PARK2](https://mediahub.seoul.go.kr/archives/2007921) |
 | PERFORMANCE | GS아트센터 | 뮤지컬 실관람 | [SRC-GY-STAGE](https://maereokee36.tistory.com/59) · [SRC-GY-STAGE-INFO](https://www.gsartscenter.com/location) |
-| BOOKSTORE | 최인아책방 본점(선릉) | 주제별 추천도서 탐색·구매 | [SRC-GY-BOOK](https://victoriakim916.tistory.com/185) · [SRC-GY-BOOK-NOW](https://www.ries.or.kr/notice/?bmode=view&idx=170241070) |
+| BOOKSTORE | 최인아책방 | 주제별 추천도서 탐색·구매 | [SRC-GY-BOOK](https://victoriakim916.tistory.com/185) · [SRC-GY-BOOK-NOW](https://www.ries.or.kr/notice/?bmode=view&idx=170241070) |
 
 채택 없는 태그와 후보별 보류 사유는 [검토 CSV](../area_tag_reviews.csv), 출처 접근 한계는 [출처 CSV](../sources.csv)를 참조하세요.

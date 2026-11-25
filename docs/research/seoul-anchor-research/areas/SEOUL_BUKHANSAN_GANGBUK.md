@@ -42,7 +42,7 @@ recommend_visit_places 후보: `["현대백화점 미아점"]`
 | 환기미술관 | SELECTED | 운영 주체가 등록한 2026년 10~12월 전시장 운영 공고와 8월 친구 동반 티켓 구매·관람 경험을 대조. | [SRC-WHANKI-OPERATION](https://csv.culture.go.kr/frt/biz/provol/selectProvolView.do?provolId=VOLT_000000000012400), [SRC-WHANKI-DOMESTIC-VISIT](https://bonide.tistory.com/m/7000203) |
 | 간송미술관 보화각 | SELECTED | 기관 참여 안내의 주소와 현장 취재, 부친과 도슨트 관람한 국내 가족 방문기를 대조. 대구 간송·도봉 간송옛집과 구별. | [SRC-SBART-PARTNERS](https://sbartweek.com/visit/partners), [SRC-KANSONG-YNA](https://www.yna.co.kr/view/AKR20261006141500005), [SRC-KANSONG-DOMESTIC-VISIT](https://kids.seoul.go.kr/board/boardDetail.do?p_bbsSn=2134568359) |
 | 북서울꿈의숲 상상톡톡미술관 | SELECTED | 2025·2026별도 유료 기획전 운영과 발권 후 관람한 국내 현장 기사로 반복 전시 목적을 확인.초대후기는 보조로 낮게 평가하며 종료 행사와 장소 자격을 구분했다. | [SRC-SANGSANG-CLOSED](https://www.sejongpac.or.kr/dfac/dfacPerformance/dfacPerformance/performTicket.do?menuNo=1200015&performIdx=37358), [SRC-SANGSANG-2025](https://www.sejongpac.or.kr/dfac/dfacPerformance/dfacPerformance/performTicket.do?menuNo=1200007&performIdx=36499), [SRC-SANGSANG-ONSITE](https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CMPT_CD=RPORT&CNTN_CD=A0003272593), [SRC-SANGSANG-INVITED-VISIT](https://www.yugacrew.com/crewtalk/30813) |
-| 성북구립미술관 본관 | SELECTED | 운영자 최신 전시 공지와 시민기자의 직접 작품 감상·현장 사진을 대조. 거리갤러리는 본관 주변 방문 설명으로 두고 별도 앵커로 늘리지 않았다. | [SRC-SEONGBUK-2026-PRESS](https://www.newswire.co.kr/newsRead.php?no=1044621), [SRC-SEONGBUK-CITIZEN-VISIT](https://mediahub.seoul.go.kr/archives/2009706) |
+| 성북구립미술관 | SELECTED | 운영자 최신 전시 공지와 시민기자의 직접 작품 감상·현장 사진을 대조. 거리갤러리는 본관 주변 방문 설명으로 두고 별도 앵커로 늘리지 않았다. | [SRC-SEONGBUK-2026-PRESS](https://www.newswire.co.kr/newsRead.php?no=1044621), [SRC-SEONGBUK-CITIZEN-VISIT](https://mediahub.seoul.go.kr/archives/2009706) |
 | 가나아트센터 | SELECTED | 9월 차로 전시를 찾아간 독립 관람기와 공동 주최기관의 현행 전시·평창동 주소가 일치한다. 종료된 Rain Diary는 방문 이력으로만 사용. | [SRC-GANA-VISIT-2026](https://woodbine.tistory.com/11789004), [SRC-GANA-LICHEN-PARTNER](https://asiaartcenter.org/news/138-gana-art-center/) |
 | 토탈미술관 | SELECTED | 공식 관광 주소·시설 소개와 올해 유료 발권·작품 감상 경험, 최근 현장 전시 취재를 대조해 지속 목적지로 판단. | [SRC-TOTAL-INFO](https://korean.visitseoul.net/attractions/토탈미술관/KOP003085), [SRC-TOTAL-DOMESTIC-VISIT](https://isygo.tistory.com/755), [SRC-TOTAL-YNA-2026](https://www.yna.co.kr/view/AKR20261013118900005) |
 | 우리옛돌박물관 | HOLD | 전시 시설·성북동 주소는 확인했으나 기준일에 공식 장기 휴관 중(10-15~11-16).11-17 재개 예정 후 실제 개관과 국내 관람 수요 검증을 마친 뒤 재검토. 폐업으로 단정하지 않는다. | [SRC-STONE-VISIT-INFO](https://koreanstonemuseum.com/info-3), [SRC-STONE-LONG-CLOSURE](https://koreanstonemuseum.com/info-1/?bmode=view&idx=175010140&q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&t=board) |
@@ -109,8 +109,8 @@ recommend_visit_places 후보: `["수유시장(수유전통·수유재래시장 
 | 홍제락길 홍지문·세검정 구간 | SELECTED | 종로구 제공 연결구간 자료와 시민기자의 실제 물길 산책을 대조하고 홍지·신영동 구간만 채택했다. | [SRC-HONGJERAK-CREATION](https://www.fnnews.com/news/202407241003049243), [SRC-HONGJERAK-WALK](https://mediahub.seoul.go.kr/archives/2015256) |
 
 | 오패산 자락길 | SELECTED | 공식 경유지와 시민기자의 자락길 직접 산책 사진을 대조.연결 나들길·꽃샘길은 독립 앵커로 늘리지 않았다. | [SRC-OPAE-TRAIL-INFO](https://gil.seoul.go.kr/trail/view.do?key=2405200007&sc_trailSeCd=SE001&sc_trailSn=154), [SRC-OPAE-WALK-CITIZEN](https://mediahub.seoul.go.kr/archives/1287917) |
-| 개운산근린공원 | SELECTED | 기관의 법정동과2026걷기 노선 안내,독립 탐방자의 구체적인 숲길 걷기 경험을 대조했다. | [SRC-GAEUN-BOUNDARY](https://archive.sb.go.kr/story/472?returnTo=%2Fstory%3FsearchType%3DALL%26areas%3DJONGAM_DONG%26page%3D0%26size%3D100%26sort%3DCREATED_AT%26direction%3DDESC%26view%3Dlist), [SRC-GAEUN-WALK-2026](https://sb.newstool.co.kr/pdf/sb_202605.pdf), [SRC-GAEUN-DOMESTIC-WALK](https://pynce43.tistory.com/412) |
-| 오동근린공원 월곡산 구역 | SELECTED | 기관의 상월곡동 경계·최근 영상기록 메타데이터와 독립 방문자의 실제 오솔길·데크 걷기를 대조했다. | [SRC-WOLGOK-BOUNDARY](https://archive.sb.go.kr/story/1983), [SRC-WOLGOK-RECORD-2025](https://archive.sb.go.kr/item/15677), [SRC-WOLGOK-DOMESTIC-WALK](https://myway8.tistory.com/244) |
+| 개운산근린공원 | REJECTED | 기관의 법정동과2026걷기 노선 안내,독립 탐방자의 구체적인 숲길 걷기 경험을 대조했다. | [SRC-GAEUN-BOUNDARY](https://archive.sb.go.kr/story/472?returnTo=%2Fstory%3FsearchType%3DALL%26areas%3DJONGAM_DONG%26page%3D0%26size%3D100%26sort%3DCREATED_AT%26direction%3DDESC%26view%3Dlist), [SRC-GAEUN-WALK-2026](https://sb.newstool.co.kr/pdf/sb_202605.pdf), [SRC-GAEUN-DOMESTIC-WALK](https://pynce43.tistory.com/412) |
+| 오동근린공원 | SELECTED | 기관의 상월곡동 경계·최근 영상기록 메타데이터와 독립 방문자의 실제 오솔길·데크 걷기를 대조했다. | [SRC-WOLGOK-BOUNDARY](https://archive.sb.go.kr/story/1983), [SRC-WOLGOK-RECORD-2025](https://archive.sb.go.kr/item/15677), [SRC-WOLGOK-DOMESTIC-WALK](https://myway8.tistory.com/244) |
 | 북한산자락길 정릉동 구간 | SELECTED | 성북소리의 정릉초 접근 안내와2025실제 걷기·현장사진을 대조.솔샘길 전체 종주와는 짧은 데크 체류 목적이 구별된다. | [SRC-JEONGNEUNG-JARAK-INFO](https://sb.newstool.co.kr/view.php?aid=13276&eid=8802), [SRC-JEONGNEUNG-JARAK-WALK](https://macgyver-dct.tistory.com/16165036) |
 | 우이령길 | HOLD | 우이동~양주를 잇는 실제 숲길 수요는 확인.서울에 속하는 종점과 현행 예약·입장조건을 원문으로 특정하지 못해 전체노선 채택 보류. | [SRC-UIRYEONG-FIELD](https://gonggam.korea.kr/newsContentView.es?b_list=9&code_cd=0116000000&content=NC002&mid=a10221000000&nPage=318&news_id=EBC6D4014A0E4203E0540021F662AC5F&section_id=NCCD_POLICY) |
 | 북한산둘레길 옛성길 | HOLD | 구기동~불광동 실제 걷기는 확인.탕춘대성 주변 경계와 이Area만의 연속 구간을 충분히 특정하지 못해 보류.평창마을길 종점과 중복 주의. | [SRC-OLD-WALL-WALK](https://dsooh.tistory.com/698), [SRC-BUKHAN-TRAIL-MANAGEMENT-2026](https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01363427&bidPbancOrd=000&fileSeq=4&fileType=&prcmBsneSeCd=03) |
@@ -122,7 +122,7 @@ recommend_visit_places 후보: `["수유시장(수유전통·수유재래시장 
 | 목인박물관 목석원 | SELECTED | 2026직접 방문 후 야외정원을 천천히 걷고 쉼터에서 쉬어가는 경험을 확인.실내전시 관람과 구별되는 정원걷기 목적이다. | [SRC-MOKIN-DOMESTIC](https://wowwow.tistory.com/entry/서울-도심-속-비밀-정원-부암동-목인박물관-목석원-무계원-다녀왔어요), [SRC-MOKIN-INFO](https://www.ktriptips.com/kor/culture/231976), [SRC-MOKIN-KTO](https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=5afa045e-cc87-4ed0-931a-4f6be8626187) |
 | 길상사 | SELECTED | 기관의 성북동 주소와2026구체적 현장산책 경험을 대조.성북동 기존 북정마을 도보권의 별칭이 아닌 다른 목적지다. | [SRC-GILSANG-BOUNDARY](https://archive.sb.go.kr/story/507), [SRC-GILSANG-WALK-2026](https://hellotaco.kr/seoul-gilsangsa-temple-review/) |
 
-recommend_visit_places 후보: `["성북동 문화유산 골목길(심우장·북정마을)", "북한산둘레길 소나무숲길", "북한산둘레길 순례길", "백사실계곡·백석동천 숲길", "우이천 수유동 수변산책길", "성북천 삼선교·구청 수변산책길", "북악하늘길 2산책로", "북한산둘레길 흰구름길", "북한산둘레길 솔샘길", "북한산둘레길 명상길", "북한산둘레길 평창마을길", "한양도성 삼선동 외측 성곽길", "의릉 천장산 숲길", "정릉천 정릉시장·경국사 산책길", "서울 정릉 숲길", "홍제락길 홍지문·세검정 구간", "오패산 자락길", "개운산근린공원", "오동근린공원 월곡산 구역", "북한산자락길 정릉동 구간", "북서울꿈의숲", "석파정 서울미술관", "목인박물관 목석원", "길상사"]`
+recommend_visit_places 후보: `["성북동 문화유산 골목길(심우장·북정마을)", "북한산둘레길 소나무숲길", "북한산둘레길 순례길", "백사실계곡·백석동천 숲길", "우이천 수유동 수변산책길", "성북천 삼선교·구청 수변산책길", "북악하늘길 2산책로", "북한산둘레길 흰구름길", "북한산둘레길 솔샘길", "북한산둘레길 명상길", "북한산둘레길 평창마을길", "한양도성 삼선동 외측 성곽길", "의릉 천장산 숲길", "정릉천 정릉시장·경국사 산책길", "서울 정릉 숲길", "홍제락길 홍지문·세검정 구간", "오패산 자락길", "오동근린공원 월곡산 구역", "북한산자락길 정릉동 구간", "북서울꿈의숲", "석파정 서울미술관", "목인박물관 목석원", "길상사"]`
 
 WALK 종료 점검: 기존 성북동 문화유산 도보권과 서울테마산책길·서로 다른 성북/강북 현장 탐방을 대조했다.추가 검색에서 공원·정원 목적걷기4개를 보강했다.큰산 전체·이름만 다른 연결노선·이동동선은 추가하지 않았고,경계·개방조건이 약한4개는 구체 이유와 함께 보류했다.채택24·보류4.북서울꿈의숲 둘레길과 오패산자락길 일부중첩,정릉자락길과 솔샘길 접속을 명시하고 같은전체노선을 중복생성하지 않았다.주요 보강 후보가 새장소보다 기존공원·경계보류로 수렴하여 이번 태그탐색을 종료한다.
 
@@ -134,9 +134,9 @@ WALK 종료 점검: 기존 성북동 문화유산 도보권과 서울테마산�
 | 솔밭근린공원 | SELECTED | 우이동공식주소와2026추천을듣고찾아간현장나들이·그늘쉼터경험을대조.소나무숲길통과만으로판단하지않음. | [SRC-SOLBAT-PARK-INFO](https://korean.visitseoul.net/nature/%EC%86%94%EB%B0%AD%EA%B7%BC%EB%A6%B0%EA%B3%B5%EC%9B%90/KOP029458), [SRC-SOLBAT-PARK-FIELD](https://mediahub.seoul.go.kr/archives/2018444) |
 | 석파정 서울미술관 | SELECTED | 일반공원이아니어도정원자체관람목적과실제체류감상이확인됨.미술관과동일anchor_id를사용하고통합권조건을보존. | [SRC-SEOULMUSEUM-INFO](https://www.seoulmuseum.org/%EA%B4%80%EB%9E%8C%EC%95%88%EB%82%B4), [SRC-SEOULMUSEUM-VISIT](https://tunghs.tistory.com/entry/%EC%84%9C%EC%9A%B8-%EB%8F%84%EC%8B%AC-%EC%86%8D-%EC%9E%90%EC%97%B0%EA%B3%BC-%EC%A0%84%EC%8B%9C%ED%9A%8C%EA%B0%80-%EC%9E%88%EB%8A%94-%ED%9E%90%EB%A7%81-%EB%AA%85%EC%86%8C-%EB%B6%80%EC%95%94%EB%8F%99-%EC%84%9D%ED%8C%8C%EC%A0%95-%EC%84%9C%EC%9A%B8%EB%AF%B8%EC%88%A0%EA%B4%80-%EB%B0%A9%EB%AC%B8-%ED%9B%84%EA%B8%B0), [SRC-SEOULMUSEUM-DONG](https://korean.visitseoul.net/attractions/Seoul-Museum/KOP15st7z) |
 | 목인박물관 목석원 | SELECTED | 실내전시외야외정원·쉬어가는공간·정원전망을즐긴구체감상확인.전시시설과같은anchor_id사용,내부뜰을개별앵커로늘리지않음. | [SRC-MOKIN-KTO](https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=5afa045e-cc87-4ed0-931a-4f6be8626187), [SRC-MOKIN-INFO](https://www.ktriptips.com/kor/culture/231976), [SRC-MOKIN-DOMESTIC](https://wowwow.tistory.com/entry/서울-도심-속-비밀-정원-부암동-목인박물관-목석원-무계원-다녀왔어요) |
-| 성북근린공원 | SELECTED | 공식공원목록·하늘한마당접근주소와직접숲을즐기고반려견동반휴식시민을본현장기록을대조. | [SRC-PARKS-OFFICIAL-DIRECTORY](https://parks.seoul.go.kr/template/sub/tempParkAjax.do), [SRC-SB-PARK-ACCESS](https://sb.newstool.co.kr/view.php?aid=13140&eid=8795), [SRC-SEONGBUK-PARK-FIELD](https://mediahub.seoul.go.kr/archives/1503359), [SRC-SEONGBUK-PARKS-GUIDE](https://www.yugacrew.com/crewletter/seongbuk-gu-parks) |
-| 개운산근린공원 | SELECTED | 실제탐방자의소나무숲쉼터·정자체류와공식공원그늘안내·2026정원가족축제이력을대조.둘레길과공원명칭을같은anchor_id로통합. | [SRC-GAEUN-BOUNDARY](https://archive.sb.go.kr/story/472?returnTo=%2Fstory%3FsearchType%3DALL%26areas%3DJONGAM_DONG%26page%3D0%26size%3D100%26sort%3DCREATED_AT%26direction%3DDESC%26view%3Dlist), [SRC-GAEUN-DOMESTIC-WALK](https://pynce43.tistory.com/412), [SRC-SB-SUMMER-GREEN](https://www.seoul.go.kr/storyw/summerforest/list.do), [SRC-GAEUN-GARDEN-2026](https://biz.heraldcorp.com/article/10914443) |
-| 오동근린공원 월곡산 구역 | SELECTED | 상월곡동공원경계와직접숲·단풍·탁트인공간에서마음을쉬었다는국내방문감상을대조.월곡산둘레길과공원구역을동일앵커로묶음. | [SRC-WOLGOK-BOUNDARY](https://archive.sb.go.kr/story/1983), [SRC-WOLGOK-DOMESTIC-WALK](https://myway8.tistory.com/244), [SRC-WOLGOK-RECORD-2025](https://archive.sb.go.kr/item/15677) |
+| 성북근린공원 | REJECTED | 공식공원목록·하늘한마당접근주소와직접숲을즐기고반려견동반휴식시민을본현장기록을대조. | [SRC-PARKS-OFFICIAL-DIRECTORY](https://parks.seoul.go.kr/template/sub/tempParkAjax.do), [SRC-SB-PARK-ACCESS](https://sb.newstool.co.kr/view.php?aid=13140&eid=8795), [SRC-SEONGBUK-PARK-FIELD](https://mediahub.seoul.go.kr/archives/1503359), [SRC-SEONGBUK-PARKS-GUIDE](https://www.yugacrew.com/crewletter/seongbuk-gu-parks) |
+| 개운산근린공원 | REJECTED | 실제탐방자의소나무숲쉼터·정자체류와공식공원그늘안내·2026정원가족축제이력을대조.둘레길과공원명칭을같은anchor_id로통합. | [SRC-GAEUN-BOUNDARY](https://archive.sb.go.kr/story/472?returnTo=%2Fstory%3FsearchType%3DALL%26areas%3DJONGAM_DONG%26page%3D0%26size%3D100%26sort%3DCREATED_AT%26direction%3DDESC%26view%3Dlist), [SRC-GAEUN-DOMESTIC-WALK](https://pynce43.tistory.com/412), [SRC-SB-SUMMER-GREEN](https://www.seoul.go.kr/storyw/summerforest/list.do), [SRC-GAEUN-GARDEN-2026](https://biz.heraldcorp.com/article/10914443) |
+| 오동근린공원 | SELECTED | 상월곡동공원경계와직접숲·단풍·탁트인공간에서마음을쉬었다는국내방문감상을대조.월곡산둘레길과공원구역을동일앵커로묶음. | [SRC-WOLGOK-BOUNDARY](https://archive.sb.go.kr/story/1983), [SRC-WOLGOK-DOMESTIC-WALK](https://myway8.tistory.com/244), [SRC-WOLGOK-RECORD-2025](https://archive.sb.go.kr/item/15677) |
 | 길상사 | HOLD | 공개경내의그늘·물길산책수요는WALK채택.현자료의중심은사찰관람·산책이며PARK대표정원으로추가연결할독립적정원휴식근거는약해보류. | [SRC-GILSANG-BOUNDARY](https://archive.sb.go.kr/story/507), [SRC-GILSANG-WALK-2026](https://hellotaco.kr/seoul-gilsangsa-temple-review/) |
 | 길빛근린공원 | HOLD | 2026야외독서·놀이목적방문과길음동주소확인.자료가한정행사·야외키즈카페조건에집중되어행사외공원자체나들이대표성은보류. | [SRC-GILBIT-PARK-OFFICIAL](https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SB260901), [SRC-GILBIT-READING-FIELD](https://mediahub.seoul.go.kr/archives/2017835), [SRC-GILBIT-READING-OFFICIAL](https://youth.seoul.go.kr/infoData/sprtInfo/view.do?key=2309130006&sprtInfoId=74516) |
 | 북한산생태숲 근린공원 | HOLD | 정릉동공원접근주소·실제숲방문은확인.확보한독립현장기는솔샘길종주·운동시설중심으로공원자체휴식목적의독립수요보강필요. | [SRC-SB-PARK-ACCESS](https://sb.newstool.co.kr/view.php?aid=13140&eid=8795), [SRC-BUKHAN-ECO-TRAIL-FIELD](https://mediahub.seoul.go.kr/archives/1283930) |
@@ -146,7 +146,7 @@ WALK 종료 점검: 기존 성북동 문화유산 도보권과 서울테마산�
 | 의릉 | HOLD | 시즌특별개방숲길걷기는WALK채택.능역관람·숲길걷기와구분되는공원휴식대표성자료는부족하여PARK추가연결보류. | [SRC-ROYAL-FOREST-AUTUMN-2026](https://royal.khs.go.kr/ROYAL/contents/R402000000.do?id=20260930095014604578&schBcid=normal1&schM=view), [SRC-UIREUNG-FOREST-WALK](https://mediahub.seoul.go.kr/archives/2014758) |
 | 오동근린공원 오패산 구역 | HOLD | 강북구측자락길걷기수요는확인.이번검색의피크닉·배달픽업존주장은출처가약한재가공안내로수렴하여공원전체녹지체류대표성추가채택보류.월곡산구역과실제범위다름. | [SRC-OPAE-TRAIL-INFO](https://gil.seoul.go.kr/trail/view.do?key=2405200007&sc_trailSeCd=SE001&sc_trailSn=154), [SRC-OPAE-WALK-CITIZEN](https://mediahub.seoul.go.kr/archives/1287917) |
 
-recommend_visit_places 후보: `["북서울꿈의숲", "솔밭근린공원", "석파정 서울미술관", "목인박물관 목석원", "성북근린공원", "개운산근린공원", "오동근린공원 월곡산 구역"]`
+recommend_visit_places 후보: `["북서울꿈의숲", "솔밭근린공원", "석파정 서울미술관", "목인박물관 목석원", "오동근린공원 월곡산 구역"]`
 
 PARK 종료 점검: 기존 월영지·잔디광장을 공원내방문구역으로정규화했다.강북의소나무공원·성북의공식공원3곳안내와실제숲휴식·가족정원자료,부암·평창권정원탐방을대조했다.추가검색은삼청·청운공원등타Area장소나기존숲길·행사조건으로수렴했다.새유력후보를감추기보다8개는구체부족사유로보류했다.일반공원전체·작은마당·정자·연못을별도앵커로늘리지않고7개장소관계로종료한다.보류는자료부족·태그목적성판단이며공원부재판정이아니다.
 
@@ -154,11 +154,11 @@ PARK 종료 점검: 기존 월영지·잔디광장을 공원내방문구역으�
 
 | 후보 | 판단 | 이유 | 근거 |
 |---|---|---|---|
-| 꿈의숲아트센터 공연장 | SELECTED | 기존추천공연장을공식번동주소·2026지속운영·정기연주이력과실제부모아이관람경험으로검증.초대권후기는증거강도를낮춰사용. | [SRC-DREAM-PERF-OPERATOR](https://www.sejongpac.or.kr/dfac/main/main.do), [SRC-DREAM-CONCERT-2026](https://www.sejongpac.or.kr/dfac/dfacPerformance/dfacPerformance/performTicket.do?menuNo=1200007&performIdx=37509), [SRC-DREAM-FAMILY-INVITED](https://www.yugacrew.com/crewtalk/19318) |
-| 꿈빛극장 | SELECTED | 2026여러공연이력·11월예정공연주소와팬의티켓수령·좌석·세트리스트관람기록을대조했다. | [SRC-KKUMBIT-TICKET-2026](https://nol.yanolja.com/ticket/products/26014648), [SRC-KKUMBIT-PERF-HISTORY](https://www.playdb.co.kr/placedb/PlacedbGoodsList_ifm.asp?PlacecCD=5739), [SRC-KKUMBIT-DOMESTIC](https://pelzfan.tistory.com/1305) |
+| 꿈의숲아트센터 | SELECTED | 기존추천공연장을공식번동주소·2026지속운영·정기연주이력과실제부모아이관람경험으로검증.초대권후기는증거강도를낮춰사용. | [SRC-DREAM-PERF-OPERATOR](https://www.sejongpac.or.kr/dfac/main/main.do), [SRC-DREAM-CONCERT-2026](https://www.sejongpac.or.kr/dfac/dfacPerformance/dfacPerformance/performTicket.do?menuNo=1200007&performIdx=37509), [SRC-DREAM-FAMILY-INVITED](https://www.yugacrew.com/crewtalk/19318) |
+| 성북미디어문화마루 꿈빛극장 | SELECTED | 2026여러공연이력·11월예정공연주소와팬의티켓수령·좌석·세트리스트관람기록을대조했다. | [SRC-KKUMBIT-TICKET-2026](https://nol.yanolja.com/ticket/products/26014648), [SRC-KKUMBIT-PERF-HISTORY](https://www.playdb.co.kr/placedb/PlacedbGoodsList_ifm.asp?PlacecCD=5739), [SRC-KKUMBIT-DOMESTIC](https://pelzfan.tistory.com/1305) |
 | 미아리고개예술극장 | SELECTED | 운영자의다년공연·기준일공연과실제해당극장에서관극한독립감상을대조.예전아리랑로주소자료와혼동안함. | [SRC-MIARI-OPERATOR](https://miari-cooptheater.co.kr/), [SRC-MIARI-TICKET-2026](https://nol.yanolja.com/ticket/products/26014797), [SRC-MIARI-DOMESTIC](https://lea-s-pic.tistory.com/143?category=778173) |
 | 상명아트센터 계당홀 | SELECTED | 운영자공연장안내·2026무대이용과저스트절크공연을직접예매해본좌석후기를대조.대학행사존재만으로채택하지않음. | [SRC-SMU-GYEDANG-INFO](https://cb.smu.ac.kr/smarts/space/space01.do), [SRC-SMU-DANCE-2026](https://grad.smu.ac.kr/dance/activity/smuda.do?article.offset=0&articleLimit=9&articleNo=763942&mode=view), [SRC-SMU-GYEDANG-DOMESTIC](https://levelupu.tistory.com/entry/%EC%83%81%EB%AA%85%EB%8C%80-%EC%83%81%EB%AA%85%EC%95%84%ED%8A%B8%EC%84%BC%ED%84%B0-%EA%B3%84%EB%8B%B9%ED%99%80-2%EC%B8%B5-%EC%A2%8C%EC%84%9D-%ED%9B%84%EA%B8%B0) |
-| 하땅세극장1 | SELECTED | 2024이후반복공연운영자자료·2026예매주소와기자가직접극장에들어가관객인터뷰한현장취재를대조.다른하땅세공간을동일극장으로묶지않음. | [SRC-HADDANGSE-PRESS-2026](https://www.newswire.co.kr/newsRead.php?no=1039681), [SRC-HADDANGSE-TICKET-2026](https://nol.yanolja.com/ticket/products/26009061), [SRC-HADDANGSE-REPORT](https://v.daum.net/v/Gd5EttIiVo) |
+| 하땅세극장 | SELECTED | 2024이후반복공연운영자자료·2026예매주소와기자가직접극장에들어가관객인터뷰한현장취재를대조.다른하땅세공간을동일극장으로묶지않음. | [SRC-HADDANGSE-PRESS-2026](https://www.newswire.co.kr/newsRead.php?no=1039681), [SRC-HADDANGSE-TICKET-2026](https://nol.yanolja.com/ticket/products/26009061), [SRC-HADDANGSE-REPORT](https://v.daum.net/v/Gd5EttIiVo) |
 | 천장산우화극장 | HOLD | 6월30일운영종료는과거이력.공식상세에서11월20~21일재오픈첫공연예정확인.기준일에아직재개예정단계이고현재국내일반관객이용과후속편성이확인되지않아보류.폐업으로판정하지않음. | [SRC-CWH-CLOSURE-REPORT](https://v.daum.net/v/20260717060243919), [SRC-CWH-REOPEN-2026](https://cwhtheater.or.kr/?action=SiteBoard&iBrdContNo=6&iBrdNo=1&imonth=11&iyear=2026&module=Board&sBrdContRe=0&sMode=VIEW_FORM), [SRC-CWH-LOCATION](https://cwhtheater.or.kr/?action=SiteComp&module=Html&sSubNo=4) |
 | 여행자극장 | HOLD | 2026서울연극제공연·주소는원문확인.현재확보한국내후기검색은식당플랫폼재게시·공연안내로수렴해해당극장관극원문및후속운영교차확인을이어갈때까지보류. | [SRC-YOHANGZA-PERF-2026](https://www.culture.go.kr/localperform/amateur/perform/view.do?menuNo=400013&pblprfrSn=1894) |
 | 서울연극창작센터 | SELECTED | 공식주소·2026예약공연과시민기자가연극을직접관람한감상·커튼콜사진을대조해지속관극목적지로채택. | [SRC-STC-LOCATION](https://www.stccenter.or.kr/user/community/02.do), [SRC-STC-PERF-2026](https://www.stccenter.or.kr/user/program/view.do?cate02=&no=675&page=&title=), [SRC-STC-DOMESTIC](https://mediahub.seoul.go.kr/archives/2013846) |
@@ -182,7 +182,7 @@ recommend_visit_places 후보: `["꿈의숲아트센터 공연장", "꿈빛극�
 | 목인박물관 목석원 | SELECTED | 최근 직접 방문자가 정원 높은 곳의 전망을 핵심 경험으로 서술.박물관·정원과 같은 ID를 쓰며 내부 GP전망대 등을 각각 늘리지 않았다. | [SRC-MOKIN-KTO](https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=5afa045e-cc87-4ed0-931a-4f6be8626187), [SRC-MOKIN-INFO](https://www.ktriptips.com/kor/culture/231976), [SRC-MOKIN-DOMESTIC](https://wowwow.tistory.com/entry/서울-도심-속-비밀-정원-부암동-목인박물관-목석원-무계원-다녀왔어요) |
 | 북악하늘길 2산책로 | SELECTED | 성북동 공식 경로와 하늘전망대 뷰 사진·호경암 직접 탐방을 대조.조망 구간을 관계에 특정하고 내부 전망대마다 별도 앵커를 만들지 않았다. | [SRC-BUGAK-TRAIL-ARCHIVE](https://archive.sb.go.kr/story/639), [SRC-BUGAK-PYEONGCHANG-WALK](https://levelup5.tistory.com/2151) |
 | 북한산둘레길 흰구름길 | SELECTED | 구름전망대를 향해 걷고 실제 정상에서 주변 산·서울을 본 시민기록과 공단 관리 노선표를 대조했다.흰구름길 ID를 재사용한다. | [SRC-BUKHAN-TRAIL-MANAGEMENT-2026](https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01363427&bidPbancOrd=000&fileSeq=4&fileType=&prcmBsneSeCd=03), [SRC-BUKHAN-ECO-TRAIL-FIELD](https://mediahub.seoul.go.kr/archives/1283930) |
-| 오동근린공원 월곡산 구역 | SELECTED | 상월곡동 경계와 애기능터의 탁 트인 전망을 구체적으로 경험한 국내 기록을 대조.공원 ID를 재사용하고 내부 바위를 중복 채택하지 않는다. | [SRC-WOLGOK-BOUNDARY](https://archive.sb.go.kr/story/1983), [SRC-WOLGOK-DOMESTIC-WALK](https://myway8.tistory.com/244), [SRC-WOLGOK-RECORD-2025](https://archive.sb.go.kr/item/15677) |
+| 오동근린공원 | SELECTED | 상월곡동 경계와 애기능터의 탁 트인 전망을 구체적으로 경험한 국내 기록을 대조.공원 ID를 재사용하고 내부 바위를 중복 채택하지 않는다. | [SRC-WOLGOK-BOUNDARY](https://archive.sb.go.kr/story/1983), [SRC-WOLGOK-DOMESTIC-WALK](https://myway8.tistory.com/244), [SRC-WOLGOK-RECORD-2025](https://archive.sb.go.kr/item/15677) |
 | 북한산 백운대 우이동 조망 코스 | SELECTED | 공단 지정 백운대 코스·우이동 포함 공식 고시와 일출·운해를 보려고 올라 실제 풍광을 촬영한 독립 기록을 대조.고양측 연계 하산은 제외한다. | [SRC-BAEKUN-COURSE-OPERATOR](https://main.knps.or.kr/front/portal/visit/visitCourseGuide.do?parkId=121500&vcursId=121500V008), [SRC-SAMGAK-BOUNDARY-GOSI](https://jikimi.khs.go.kr/jikimi/servlet/DownloadGosi?idNum=TXpRek9EST0%3D), [SRC-BAEKUN-VIEW-DOMESTIC](https://kimih.tistory.com/237) |
 | 북악팔각정 | HOLD | 가족 야경 방문 수요는 명확하다.공식2026새단장 일부 미운영 제목을 확인했으나 상세 링크가 다른 글로 연결되고 공식블로그 접근 제한.현재 야외 조망 허용 범위·공사 종료 원문을 확정하지 못해 보류.전면 폐쇄로 단정하지 않음. | [SRC-PALGAK-VIEW-OPERATOR](https://www.ijongno.co.kr/www/125), [SRC-PALGAK-RENEWAL-INDEX](https://www.ijongno.co.kr/www/139?action=list), [SRC-PALGAK-NIGHT-DOMESTIC](https://sjskwkfgo.tistory.com/entry/202309-서울-북악-팔각정-야경) |
 | 더피아노 평창동 | HOLD | 2021전망 목적 방문·평창동 주소는 확인.현행 운영자·최근 독립 방문 교차근거가 부족하고 소개 문구 유사성이 있어 보류.경관 카페 후보로 유지한다. | [SRC-PIANO-VIEW-DOMESTIC](https://lliamlisten.tistory.com/entry/평창동-더피아노-카페-하트시그널-촬영-장소-방문-후기) |
@@ -223,7 +223,7 @@ recommend_visit_places 후보: `["북서울꿈의숲 전망대", "산모퉁이",
 
 - **간송미술관 보화각**: 서울 성북구 성북로 102-11 (성북동)。상서 전시 2026-10-07~12-06 안내. 전시기간 외 개방을 보장하지 않음.
 
-- **성북구립미술관 본관**: 서울 성북구 성북로 134 (성북동)。어루만지다 전시10-20~12-20 안내. 월 휴관. 분관 최만린미술관·김중업 건축문화의 집과 별개.
+- **성북구립미술관**: 서울 성북구 성북로 134 (성북동)。어루만지다 전시10-20~12-20 안내. 월 휴관. 분관 최만린미술관·김중업 건축문화의 집과 별개.
 
 - **가나아트센터**: 서울 종로구 평창30길 28 (평창동)。리첸 전시10-15~11-22. 공동 주최기관 원문 확인. 자체 웹502. 다른 가나 지점과 구분.
 
@@ -627,9 +627,8 @@ WALK: 성북·정릉 수변, 북악하늘길, 북한산둘레길, 성곽 외측�
 
 - **오패산 자락길**: 강북구 번동 강북구민운동장 주변~금호아파트 뒤 자작나무숲~오동근린공원 실내배드민턴장·번동주공5단지 공개 데크산책로。기상·정비 통제 확인.무장애 데크 구간과 전체 산길 구분.공식 본문2km·표1.5km 상충
 
-- **개운산근린공원**: 성북구 안암동·종암동·돈암동 개운산 공개 둘레길(성북구의회 주변~명상의길·연인의길~산마루·사색의길 연결)。계단·경사 있음.2026걷기대회2km와 옛전체3.4km를 혼용하지 않음.군부대 구역 제외
 
-- **오동근린공원 월곡산 구역**: 성북구 상월곡동 산1-1·장월로3길93-27 일대 오동근린공원 공개 둘레길과 애기능터 연결。동덕여대 내부 통과를 필수 진입로로 안내하지 않음.경사·계단·정비 통제 확인
+- **오동근린공원**: 성북구 상월곡동 산1-1·장월로3길93-27 일대 오동근린공원 공개 둘레길과 애기능터 연결。동덕여대 내부 통과를 필수 진입로로 안내하지 않음.경사·계단·정비 통제 확인
 
 - **북한산자락길 정릉동 구간**: 성북구 정릉동 정릉초 뒤~솔샘마당·만남의장 일대 공개 자락길 데크 구간。솔샘길과 접속·일부 보행 동선 겹침.홍은동 북한산자락길과 별개.당일 통제 확인
 
@@ -691,7 +690,6 @@ WALK: 성북·정릉 수변, 북악하늘길, 북한산둘레길, 성곽 외측�
 
 - **솔밭근린공원**: 서울 강북구 삼양로561(우이동) 소나무숲 공원 공개구역。공원내그늘·광장·쉼터.맨발길당일정비·기상조건확인.둘레길1·2구간전체와구분
 
-- **성북근린공원**: 성북구 성북·돈암·정릉동 인접 공원 공개녹지와 성북로4길177 하늘한마당 접근부。시설별정비·기상통제확인.북악하늘길·와룡공원등연결길전체포함안함
 
 개운산근린공원·오동근린공원 월곡산구역은기존둘레길과동일한시설권역이므로기존anchor_id를유지하고VENUE로정규화했다.WALK관계의구체경로설명은보존했다.개운산정원축제10월24~25일종료,길빛공원야외도서관10월25일종료.석파정·목석원은같은전시시설앵커의정원목적으로연결한다.목석원기존후기의친구동반·직접발권주장은이번원문에서확인되지않아삭제했다.
 
@@ -724,15 +722,15 @@ WALK: 성북·정릉 수변, 북악하늘길, 북한산둘레길, 성곽 외측�
 
 ## PERFORMANCE 중간저장 경계·이용조건·출처
 
-- **꿈의숲아트센터 공연장**: 서울 강북구 월계로173(번동) 꿈의숲아트센터 콘서트홀·퍼포먼스홀。공연별일정·관람연령·예매조건확인.과거가족공연·8월연주회는종료.두홀은한시설권역으로묶음
+- **꿈의숲아트센터**: 서울 강북구 월계로173(번동) 꿈의숲아트센터 콘서트홀·퍼포먼스홀。공연별일정·관람연령·예매조건확인.과거가족공연·8월연주회는종료.두홀은한시설권역으로묶음
 
-- **꿈빛극장**: 서울 성북구 길음로7길20(길음동) 서울성북미디어문화마루4층。11월20~21일브런치공연예정.회차별발권·나이조건확인.공연날만객석관람
+- **성북미디어문화마루 꿈빛극장**: 서울 성북구 길음로7길20(길음동) 서울성북미디어문화마루4층。11월20~21일브런치공연예정.회차별발권·나이조건확인.공연날만객석관람
 
 - **미아리고개예술극장**: 서울 성북구 동소문로177(돈암동) 미아리고개 구름다리 아래。11월5~8일나의돈키호테씨·11월26~12월6일생활풍경2026안내.공연별연령·접근성·예매확인
 
 - **상명아트센터 계당홀**: 서울 종로구 홍지문2길20 상명대학교 서울캠퍼스(홍지동) 계당홀。대학로아트홀과다른서울캠퍼스.언덕접근·공연별예매·현행공연편성확인.경연은일반관람조건별도
 
-- **하땅세극장1**: 서울 성북구 성북로5-7(성북동1가) 지하1층。그때변홍례확인예매페이지는10월3일종료.현재후속회차·좌석·연령은운영자확인.삼선동라이트하우스와별개
+- **하땅세극장**: 서울 성북구 성북로5-7(성북동1가) 지하1층。그때변홍례확인예매페이지는10월3일종료.현재후속회차·좌석·연령은운영자확인.삼선동라이트하우스와별개
 
 - SRC-DREAM-PERF-OPERATOR: [꿈의숲아트센터 공식 홈페이지](https://www.sejongpac.or.kr/dfac/main/main.do) — 번동 월계로173 운영자주소·콘서트홀·퍼포먼스홀·2026공연장운영채용과대관공지. 한계: 광화문세종문화회관과구분.홈페이지존재만으로관람수요증명안함
 
@@ -742,7 +740,7 @@ WALK: 성북·정릉 수변, 북악하늘길, 북한산둘레길, 성곽 외측�
 
 - SRC-KKUMBIT-TICKET-2026: [11시11분 비바 바르셀로나](https://nol.yanolja.com/ticket/products/26014648) — 2026년11월20~21일브런치공연·길음로7길20미디어문화마루4층·예매조건. 한계: 예정공연.예매가능회차·잔여석실시간확인필요
 
-- SRC-KKUMBIT-PERF-HISTORY: [꿈빛극장 공연이력](https://www.playdb.co.kr/placedb/PlacedbGoodsList_ifm.asp?PlacecCD=5739) — 2026년가족공연·연극·브런치콘서트등다수공연목록. 한계: 개막예정·종료임박상태가캐시날짜기준이라실제기준일상태와구분.수요증거로는별도관람기사용
+- SRC-KKUMBIT-PERF-HISTORY: [성북미디어문화마루 꿈빛극장 공연이력](https://www.playdb.co.kr/placedb/PlacedbGoodsList_ifm.asp?PlacecCD=5739) — 2026년가족공연·연극·브런치콘서트등다수공연목록. 한계: 개막예정·종료임박상태가캐시날짜기준이라실제기준일상태와구분.수요증거로는별도관람기사용
 
 - SRC-KKUMBIT-DOMESTIC: [류수정 IT’S MY PARTY 막콘 후기](https://pelzfan.tistory.com/1305) — 2025년11월16일꿈빛극장방문·표수령·좌석단차·무대와세트리스트에대한구체관람경험. 한계: 팬블로그.2025공연은종료.좌석시야는개인경험이며모든공연보장안함
 
@@ -840,7 +838,7 @@ WALK: 성북·정릉 수변, 북악하늘길, 북한산둘레길, 성곽 외측�
 | EXHIBITION | 서울시립 미술아카이브 | 현대미술 작품과 창작 자료·아카이브 전시 관람 | [SRC-AA-VISIT-INFO](https://sema.seoul.go.kr/kr/visit/art_archive) · [SRC-AA-OHYUN](https://sema.seoul.go.kr/kr/whatson/exhibition/detail?exNo=1576838) · [SRC-AA-DOMESTIC-VISIT](https://4foursilver.tistory.com/15) |
 | EXHIBITION | 환기미술관 | 김환기 작품과 미술관 소장·기획 전시를 관람 | [SRC-WHANKI-OPERATION](https://csv.culture.go.kr/frt/biz/provol/selectProvolView.do?provolId=VOLT_000000000012400) · [SRC-WHANKI-DOMESTIC-VISIT](https://bonide.tistory.com/m/7000203) |
 | EXHIBITION | 간송미술관 보화각 | 고미술 작품·컬렉션을 기획전과 해설로 관람 | [SRC-SBART-PARTNERS](https://sbartweek.com/visit/partners) · [SRC-KANSONG-YNA](https://www.yna.co.kr/view/AKR20261006141500005) · [SRC-KANSONG-DOMESTIC-VISIT](https://kids.seoul.go.kr/board/boardDetail.do?p_bbsSn=2134568359) |
-| EXHIBITION | 성북구립미술관 본관 | 한국 현대미술 기획전 작품을 감상 | [SRC-SEONGBUK-2026-PRESS](https://www.newswire.co.kr/newsRead.php?no=1044621) · [SRC-SEONGBUK-CITIZEN-VISIT](https://mediahub.seoul.go.kr/archives/2009706) |
+| EXHIBITION | 성북구립미술관 | 한국 현대미술 기획전 작품을 감상 | [SRC-SEONGBUK-2026-PRESS](https://www.newswire.co.kr/newsRead.php?no=1044621) · [SRC-SEONGBUK-CITIZEN-VISIT](https://mediahub.seoul.go.kr/archives/2009706) |
 | EXHIBITION | 가나아트센터 | 갤러리 기획전과 현대미술 작품 관람 | [SRC-GANA-VISIT-2026](https://woodbine.tistory.com/11789004) · [SRC-GANA-LICHEN-PARTNER](https://asiaartcenter.org/news/138-gana-art-center/) |
 | EXHIBITION | 토탈미술관 | 현대미술 기획전 작품과 설치 관람 | [SRC-TOTAL-INFO](https://korean.visitseoul.net/attractions/토탈미술관/KOP003085) · [SRC-TOTAL-DOMESTIC-VISIT](https://isygo.tistory.com/755) · [SRC-TOTAL-YNA-2026](https://www.yna.co.kr/view/AKR20261013118900005) |
 | EXHIBITION | 성북선잠박물관 | 선잠 의식과 직물·복식 전시 관람 | [SRC-SEONJAM-LOCATION](https://museum.sb.go.kr/info/locate.jsp) · [SRC-SEONJAM-INFO](https://museum.sb.go.kr/info/info.jsp) · [SRC-SEONJAM-2026](https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pblprfrSn=394076) · [SRC-SEONJAM-CITIZEN](https://mediahub.seoul.go.kr/archives/2011088) |
@@ -879,8 +877,7 @@ WALK: 성북·정릉 수변, 북악하늘길, 북한산둘레길, 성곽 외측�
 | WALK | 서울 정릉 숲길 | 왕릉의 조용한 숲 순환길 산책 | [SRC-JEONGNEUNG-ROYAL-LOCATION](https://royal.khs.go.kr/ROYAL/contents/R707000000.do?ilIdx=20231030071553868441&schGroupCode=rtm) · [SRC-JEONGNEUNG-ROYAL-INFO](https://royal.khs.go.kr/ROYAL/contents/R702000000.do?schGroupCode=rtm) · [SRC-JEONGNEUNG-ROYAL-WALK](https://gloomy2.tistory.com/813) |
 | WALK | 홍제락길 홍지문·세검정 구간 | 물소리와 홍지문·세검정 풍경을 따라 걷기 | [SRC-HONGJERAK-CREATION](https://www.fnnews.com/news/202407241003049243) · [SRC-HONGJERAK-WALK](https://mediahub.seoul.go.kr/archives/2015256) |
 | WALK | 오패산 자락길 | 완만한 숲 데크에서 산림욕하며 걷기 | [SRC-OPAE-TRAIL-INFO](https://gil.seoul.go.kr/trail/view.do?key=2405200007&sc_trailSeCd=SE001&sc_trailSn=154) · [SRC-OPAE-WALK-CITIZEN](https://mediahub.seoul.go.kr/archives/1287917) |
-| WALK | 개운산근린공원 | 도심 낮은 산의 흙길·데크를 순환하며 걷기 | [SRC-GAEUN-BOUNDARY](https://archive.sb.go.kr/story/472?returnTo=%2Fstory%3FsearchType%3DALL%26areas%3DJONGAM_DONG%26page%3D0%26size%3D100%26sort%3DCREATED_AT%26direction%3DDESC%26view%3Dlist) · [SRC-GAEUN-WALK-2026](https://sb.newstool.co.kr/pdf/sb_202605.pdf) · [SRC-GAEUN-DOMESTIC-WALK](https://pynce43.tistory.com/412) |
-| WALK | 오동근린공원 월곡산 구역 | 동네 숲길과 데크를 걷고 단풍·능선 풍경 즐기기 | [SRC-WOLGOK-BOUNDARY](https://archive.sb.go.kr/story/1983) · [SRC-WOLGOK-RECORD-2025](https://archive.sb.go.kr/item/15677) · [SRC-WOLGOK-DOMESTIC-WALK](https://myway8.tistory.com/244) |
+| WALK | 오동근린공원 | 동네 숲길과 데크를 걷고 단풍·능선 풍경 즐기기 | [SRC-WOLGOK-BOUNDARY](https://archive.sb.go.kr/story/1983) · [SRC-WOLGOK-RECORD-2025](https://archive.sb.go.kr/item/15677) · [SRC-WOLGOK-DOMESTIC-WALK](https://myway8.tistory.com/244) |
 | WALK | 북한산자락길 정릉동 구간 | 산자락 데크에서 완만한 숲 산책 즐기기 | [SRC-JEONGNEUNG-JARAK-INFO](https://sb.newstool.co.kr/view.php?aid=13276&eid=8802) · [SRC-JEONGNEUNG-JARAK-WALK](https://macgyver-dct.tistory.com/16165036) |
 | WALK | 북서울꿈의숲 | 공원 내부 숲길·월영지 주변을 걸으며 계절 풍경 즐기기 | [SRC-DREAMFOREST-NATURE-TRAIL](https://gil.seoul.go.kr/trail/view.do?key=2405200007&sc_trailSn=122) · [SRC-DREAMFOREST-WALK-FIELD](https://mediahub.seoul.go.kr/archives/2009567) · [SRC-DREAMFOREST-CHERRY-FIELD](https://mediahub.seoul.go.kr/archives/2010811) · [SRC-DREAMFOREST-PARK-OFFICIAL](https://parks.seoul.go.kr/content.do?key=2604300016) |
 | WALK | 석파정 서울미술관 | 정원 숲길에서 물소리·그늘·전통가옥을 즐기는 산책 | [SRC-SEOULMUSEUM-INFO](https://www.seoulmuseum.org/%EA%B4%80%EB%9E%8C%EC%95%88%EB%82%B4) · [SRC-SEOULMUSEUM-VISIT](https://tunghs.tistory.com/entry/%EC%84%9C%EC%9A%B8-%EB%8F%84%EC%8B%AC-%EC%86%8D-%EC%9E%90%EC%97%B0%EA%B3%BC-%EC%A0%84%EC%8B%9C%ED%9A%8C%EA%B0%80-%EC%9E%88%EB%8A%94-%ED%9E%90%EB%A7%81-%EB%AA%85%EC%86%8C-%EB%B6%80%EC%95%94%EB%8F%99-%EC%84%9D%ED%8C%8C%EC%A0%95-%EC%84%9C%EC%9A%B8%EB%AF%B8%EC%88%A0%EA%B4%80-%EB%B0%A9%EB%AC%B8-%ED%9B%84%EA%B8%B0) · [SRC-SEOULMUSEUM-DONG](https://korean.visitseoul.net/attractions/Seoul-Museum/KOP15st7z) |
@@ -890,21 +887,19 @@ WALK: 성북·정릉 수변, 북악하늘길, 북한산둘레길, 성곽 외측�
 | PARK | 솔밭근린공원 | 소나무숲그늘·벤치·광장에서 쉬는 나들이 | [SRC-SOLBAT-PARK-INFO](https://korean.visitseoul.net/nature/%EC%86%94%EB%B0%AD%EA%B7%BC%EB%A6%B0%EA%B3%B5%EC%9B%90/KOP029458) · [SRC-SOLBAT-PARK-FIELD](https://mediahub.seoul.go.kr/archives/2018444) |
 | PARK | 석파정 서울미술관 | 별서정원에서 나무그늘·물길·전통가옥 즐기기 | [SRC-SEOULMUSEUM-INFO](https://www.seoulmuseum.org/%EA%B4%80%EB%9E%8C%EC%95%88%EB%82%B4) · [SRC-SEOULMUSEUM-VISIT](https://tunghs.tistory.com/entry/%EC%84%9C%EC%9A%B8-%EB%8F%84%EC%8B%AC-%EC%86%8D-%EC%9E%90%EC%97%B0%EA%B3%BC-%EC%A0%84%EC%8B%9C%ED%9A%8C%EA%B0%80-%EC%9E%88%EB%8A%94-%ED%9E%90%EB%A7%81-%EB%AA%85%EC%86%8C-%EB%B6%80%EC%95%94%EB%8F%99-%EC%84%9D%ED%8C%8C%EC%A0%95-%EC%84%9C%EC%9A%B8%EB%AF%B8%EC%88%A0%EA%B4%80-%EB%B0%A9%EB%AC%B8-%ED%9B%84%EA%B8%B0) · [SRC-SEOULMUSEUM-DONG](https://korean.visitseoul.net/attractions/Seoul-Museum/KOP15st7z) |
 | PARK | 목인박물관 목석원 | 석물정원·숲쉼터에서 쉬며 녹지 나들이 | [SRC-MOKIN-KTO](https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=5afa045e-cc87-4ed0-931a-4f6be8626187) · [SRC-MOKIN-INFO](https://www.ktriptips.com/kor/culture/231976) · [SRC-MOKIN-DOMESTIC](https://wowwow.tistory.com/entry/서울-도심-속-비밀-정원-부암동-목인박물관-목석원-무계원-다녀왔어요) |
-| PARK | 성북근린공원 | 하늘한마당·나무그늘·정자에서 동반 휴식 | [SRC-PARKS-OFFICIAL-DIRECTORY](https://parks.seoul.go.kr/template/sub/tempParkAjax.do) · [SRC-SB-PARK-ACCESS](https://sb.newstool.co.kr/view.php?aid=13140&eid=8795) · [SRC-SEONGBUK-PARK-FIELD](https://mediahub.seoul.go.kr/archives/1503359) · [SRC-SEONGBUK-PARKS-GUIDE](https://www.yugacrew.com/crewletter/seongbuk-gu-parks) |
-| PARK | 개운산근린공원 | 소나무숲·마당·정자에서 쉬는 녹지 나들이 | [SRC-GAEUN-BOUNDARY](https://archive.sb.go.kr/story/472?returnTo=%2Fstory%3FsearchType%3DALL%26areas%3DJONGAM_DONG%26page%3D0%26size%3D100%26sort%3DCREATED_AT%26direction%3DDESC%26view%3Dlist) · [SRC-GAEUN-DOMESTIC-WALK](https://pynce43.tistory.com/412) · [SRC-SB-SUMMER-GREEN](https://www.seoul.go.kr/storyw/summerforest/list.do) · [SRC-GAEUN-GARDEN-2026](https://biz.heraldcorp.com/article/10914443) |
-| PARK | 오동근린공원 월곡산 구역 | 도심숲·데크·능선쉼터에서 자연을 즐기는 휴식 | [SRC-WOLGOK-BOUNDARY](https://archive.sb.go.kr/story/1983) · [SRC-WOLGOK-DOMESTIC-WALK](https://myway8.tistory.com/244) · [SRC-WOLGOK-RECORD-2025](https://archive.sb.go.kr/item/15677) |
-| PERFORMANCE | 꿈의숲아트센터 공연장 | 가족뮤지컬·클래식·무용 등을 예매해 관람 | [SRC-DREAM-PERF-OPERATOR](https://www.sejongpac.or.kr/dfac/main/main.do) · [SRC-DREAM-CONCERT-2026](https://www.sejongpac.or.kr/dfac/dfacPerformance/dfacPerformance/performTicket.do?menuNo=1200007&performIdx=37509) · [SRC-DREAM-FAMILY-INVITED](https://www.yugacrew.com/crewtalk/19318) |
-| PERFORMANCE | 꿈빛극장 | 콘서트·연극·가족공연을 예매해 관람 | [SRC-KKUMBIT-TICKET-2026](https://nol.yanolja.com/ticket/products/26014648) · [SRC-KKUMBIT-PERF-HISTORY](https://www.playdb.co.kr/placedb/PlacedbGoodsList_ifm.asp?PlacecCD=5739) · [SRC-KKUMBIT-DOMESTIC](https://pelzfan.tistory.com/1305) |
+| PARK | 오동근린공원 | 도심숲·데크·능선쉼터에서 자연을 즐기는 휴식 | [SRC-WOLGOK-BOUNDARY](https://archive.sb.go.kr/story/1983) · [SRC-WOLGOK-DOMESTIC-WALK](https://myway8.tistory.com/244) · [SRC-WOLGOK-RECORD-2025](https://archive.sb.go.kr/item/15677) |
+| PERFORMANCE | 꿈의숲아트센터 | 가족뮤지컬·클래식·무용 등을 예매해 관람 | [SRC-DREAM-PERF-OPERATOR](https://www.sejongpac.or.kr/dfac/main/main.do) · [SRC-DREAM-CONCERT-2026](https://www.sejongpac.or.kr/dfac/dfacPerformance/dfacPerformance/performTicket.do?menuNo=1200007&performIdx=37509) · [SRC-DREAM-FAMILY-INVITED](https://www.yugacrew.com/crewtalk/19318) |
+| PERFORMANCE | 성북미디어문화마루 꿈빛극장 | 콘서트·연극·가족공연을 예매해 관람 | [SRC-KKUMBIT-TICKET-2026](https://nol.yanolja.com/ticket/products/26014648) · [SRC-KKUMBIT-PERF-HISTORY](https://www.playdb.co.kr/placedb/PlacedbGoodsList_ifm.asp?PlacecCD=5739) · [SRC-KKUMBIT-DOMESTIC](https://pelzfan.tistory.com/1305) |
 | PERFORMANCE | 미아리고개예술극장 | 창작 연극을 예매해 찾아가는 관극 | [SRC-MIARI-OPERATOR](https://miari-cooptheater.co.kr/) · [SRC-MIARI-TICKET-2026](https://nol.yanolja.com/ticket/products/26014797) · [SRC-MIARI-DOMESTIC](https://lea-s-pic.tistory.com/143?category=778173) |
 | PERFORMANCE | 상명아트센터 계당홀 | 무용·콘서트 등 무대공연을 예매해 관람 | [SRC-SMU-GYEDANG-INFO](https://cb.smu.ac.kr/smarts/space/space01.do) · [SRC-SMU-DANCE-2026](https://grad.smu.ac.kr/dance/activity/smuda.do?article.offset=0&articleLimit=9&articleNo=763942&mode=view) · [SRC-SMU-GYEDANG-DOMESTIC](https://levelupu.tistory.com/entry/%EC%83%81%EB%AA%85%EB%8C%80-%EC%83%81%EB%AA%85%EC%95%84%ED%8A%B8%EC%84%BC%ED%84%B0-%EA%B3%84%EB%8B%B9%ED%99%80-2%EC%B8%B5-%EC%A2%8C%EC%84%9D-%ED%9B%84%EA%B8%B0) |
-| PERFORMANCE | 하땅세극장1 | 관객과 배우가 가까운 소극장 연극 관람 | [SRC-HADDANGSE-PRESS-2026](https://www.newswire.co.kr/newsRead.php?no=1039681) · [SRC-HADDANGSE-TICKET-2026](https://nol.yanolja.com/ticket/products/26009061) · [SRC-HADDANGSE-REPORT](https://v.daum.net/v/Gd5EttIiVo) |
+| PERFORMANCE | 하땅세극장 | 관객과 배우가 가까운 소극장 연극 관람 | [SRC-HADDANGSE-PRESS-2026](https://www.newswire.co.kr/newsRead.php?no=1039681) · [SRC-HADDANGSE-TICKET-2026](https://nol.yanolja.com/ticket/products/26009061) · [SRC-HADDANGSE-REPORT](https://v.daum.net/v/Gd5EttIiVo) |
 | PERFORMANCE | 서울연극창작센터 | 창작 연극을 예매해 관람 | [SRC-STC-LOCATION](https://www.stccenter.or.kr/user/community/02.do) · [SRC-STC-PERF-2026](https://www.stccenter.or.kr/user/program/view.do?cate02=&no=675&page=&title=) · [SRC-STC-DOMESTIC](https://mediahub.seoul.go.kr/archives/2013846) |
 | SCENIC_VIEW | 북서울꿈의숲 전망대 | 높은 전망대에서 산군·도심 풍경 감상 | [SRC-DREAM-VIEW-OPERATOR](https://www.sejongpac.or.kr/dfac/main/contents.do?menuNo=1200026) · [SRC-DREAM-VIEW-2026-ACCESS](https://parks.seoul.go.kr/story/news/detailView.do?bIdx=3840&key=2604070028) · [SRC-DREAM-VIEW-DOMESTIC](https://pynce43.tistory.com/m/743) |
 | SCENIC_VIEW | 산모퉁이 | 테라스에서 부암동·북악산 풍경 감상 | [SRC-SANMOTO-INFO](https://m.menupan.com/restaurant/onepage.asp?acode=h119348) · [SRC-SANMOTO-VISIT](https://polle.com/place/1WpsOh/산모퉁이) |
 | SCENIC_VIEW | 목인박물관 목석원 | 언덕 정원 정상부에서 부암동·산 능선 감상 | [SRC-MOKIN-KTO](https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=5afa045e-cc87-4ed0-931a-4f6be8626187) · [SRC-MOKIN-INFO](https://www.ktriptips.com/kor/culture/231976) · [SRC-MOKIN-DOMESTIC](https://wowwow.tistory.com/entry/서울-도심-속-비밀-정원-부암동-목인박물관-목석원-무계원-다녀왔어요) |
 | SCENIC_VIEW | 북악하늘길 2산책로 | 하늘전망대·호경암 구간에서 도심·산 풍경 감상 | [SRC-BUGAK-TRAIL-ARCHIVE](https://archive.sb.go.kr/story/639) · [SRC-BUGAK-PYEONGCHANG-WALK](https://levelup5.tistory.com/2151) |
 | SCENIC_VIEW | 북한산둘레길 흰구름길 | 화계사~구름전망대~빨래골 구간의 조망 감상 | [SRC-BUKHAN-TRAIL-MANAGEMENT-2026](https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01363427&bidPbancOrd=000&fileSeq=4&fileType=&prcmBsneSeCd=03) · [SRC-BUKHAN-ECO-TRAIL-FIELD](https://mediahub.seoul.go.kr/archives/1283930) |
-| SCENIC_VIEW | 오동근린공원 월곡산 구역 | 애기능터 바위에서 열린 서울 풍경 감상 | [SRC-WOLGOK-BOUNDARY](https://archive.sb.go.kr/story/1983) · [SRC-WOLGOK-DOMESTIC-WALK](https://myway8.tistory.com/244) · [SRC-WOLGOK-RECORD-2025](https://archive.sb.go.kr/item/15677) |
+| SCENIC_VIEW | 오동근린공원 | 애기능터 바위에서 열린 서울 풍경 감상 | [SRC-WOLGOK-BOUNDARY](https://archive.sb.go.kr/story/1983) · [SRC-WOLGOK-DOMESTIC-WALK](https://myway8.tistory.com/244) · [SRC-WOLGOK-RECORD-2025](https://archive.sb.go.kr/item/15677) |
 | SCENIC_VIEW | 북한산 백운대 우이동 조망 코스 | 공식 산행 코스로 올라 정상 산세·서울측 조망 감상 | [SRC-BAEKUN-COURSE-OPERATOR](https://main.knps.or.kr/front/portal/visit/visitCourseGuide.do?parkId=121500&vcursId=121500V008) · [SRC-SAMGAK-BOUNDARY-GOSI](https://jikimi.khs.go.kr/jikimi/servlet/DownloadGosi?idNum=TXpRek9EST0%3D) · [SRC-BAEKUN-VIEW-DOMESTIC](https://kimih.tistory.com/237) |
 
 채택 없는 태그와 후보별 보류 사유는 [검토 CSV](../area_tag_reviews.csv), 출처 접근 한계는 [출처 CSV](../sources.csv)를 참조하세요.

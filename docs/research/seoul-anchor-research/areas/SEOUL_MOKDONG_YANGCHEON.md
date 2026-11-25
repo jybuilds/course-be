@@ -4,7 +4,7 @@
 
 | 태그 | 앵커 |
 |---|---|
-| CAFE | 떼르드카페 목동 보타닉하우스 |
+| CAFE | 떼르드카페 현대백화점목동점 |
 | SHOPPING | 현대백화점 목동점 |
 | EXHIBITION | 선정 보류 — 추가 목적관람 근거 필요 |
 | MARKET | 목동깨비시장 |
@@ -35,7 +35,7 @@
 
 | 태그 | 앵커 | 방문 목적 | 근거 |
 |---|---|---|---|
-| CAFE | 떼르드카페 목동 보타닉하우스 | 커피·디저트와 온실형 공간 즐기기 | [SRC-MK-CAFE](https://junie0122.tistory.com/675) · [SRC-MK-CAFE-INFO](https://www.ehyundai.com/newPortal/DP/BH000001_V.do?branchCd=B00142000) |
+| CAFE | 떼르드카페 현대백화점목동점 | 커피·디저트와 온실형 공간 즐기기 | [SRC-MK-CAFE](https://junie0122.tistory.com/675) · [SRC-MK-CAFE-INFO](https://www.ehyundai.com/newPortal/DP/BH000001_V.do?branchCd=B00142000) |
 | SHOPPING | 현대백화점 목동점 | 뷰티·의류·생활상품 비교·구매 | [SRC-MK-SHOPPING](https://v.daum.net/v/20260123060243548) · [SRC-MK-SHOPPING-VISIT](https://www.tripinfo.co.kr/info.html?content_id=2908454&content_type_id=38&device=pc&navi=shop_rank-all) |
 | MARKET | 목동깨비시장 | 시장음식과 다양한 생활점포 구경 | [SRC-MK-MARKET](https://mediahub.seoul.go.kr/archives/2009791) |
 | WALK | 서서울호수공원 | 호숫가·재생정원 산책 | [SRC-MK-PARK](https://mediahub.seoul.go.kr/archives/2019116) |

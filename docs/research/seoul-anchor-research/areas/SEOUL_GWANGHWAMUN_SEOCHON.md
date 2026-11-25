@@ -4,7 +4,7 @@
 
 |태그|채택 앵커|
 |---|---|
-|CAFE|카멜커피 서촌점|
+|CAFE|카멜커피 15호점 서촌|
 |SHOPPING|원모어백|
 |POPUP|원모어백|
 
@@ -18,9 +18,9 @@
 |EXHIBITION|상촌재|한옥·온돌과 전통생활문화 전시 관람|
 |MARKET|통인시장|엽전 도시락과 시장 점포·먹거리 구경|
 |WALK|서촌 옥류동천길·골목 산책|주거 한옥과 예술가 흔적을 잇는 골목 걷기|
-|WALK|수성동계곡|도심 계곡 산책로를 따라 자연 속 걷기|
+|WALK|인왕산 수성동계곡|도심 계곡 산책로를 따라 자연 속 걷기|
 |PARK|청운공원|언덕 녹지와 정자 주변에서 휴식·꽃 나들이|
-|SCENIC_VIEW|수성동계곡|기린교·화강암 계곡·인왕산 배경 감상|
+|SCENIC_VIEW|인왕산 수성동계곡|기린교·화강암 계곡·인왕산 배경 감상|
 
 수성동계곡의 기린교, 청운공원의 정자, 박노수미술관의 정원은 별개 앵커 수로 늘리지 않았다. 현재 행사·유량·계절성은 방문 조건으로 분리한다. 출처·확인일·한계는 연결CSV와 sources.csv에 보존했다.
 
@@ -32,7 +32,7 @@
 ## 공연·서점 추가
 
 - PERFORMANCE: 세종문화회관. 실제 예매·객석 관람 후기와2026년 다장르 편성을 대조했다.
-- BOOKSTORE / EXHIBITION: 보안1942·보안책방. 동일 공간 ID를 공유하되 주제별 책 탐색과 작품 관람 목적은 별도 연결했다. 실제 방문 원문에서 양쪽 경험을 확인했다. 공식 홈페이지는 도구 접근 실패했으므로 현재 영업은 방문일 확인이 필요하다.
+- 보안1942는 EXHIBITION, 보안책방은 BOOKSTORE 앵커로 각각 연결했다.
 
 현재 고유10앵커·14연결. 아직 박물관·대림 등 Area의 주요 추가후보 누락 점검이 남아 완료 처리하지 않는다.
 
@@ -46,17 +46,17 @@
 
 ## 최종 태그별 목록 (11/11 검토)
 
-- CAFE: ["카멜커피 서촌점"]
+- CAFE: ["카멜커피 15호점 서촌"]
 - SHOPPING: ["원모어백"]
 - POPUP: ["원모어백"]
-- EXHIBITION: ["종로구립 박노수미술관", "상촌재", "보안1942·보안책방", "국립고궁박물관", "서울역사박물관", "대한민국역사박물관", "대림미술관"]
+- EXHIBITION: ["종로구립 박노수미술관", "상촌재", "보안1942", "국립고궁박물관", "서울역사박물관", "대한민국역사박물관", "대림미술관"]
 - MARKET: ["통인시장"]
-- WALK: ["서촌 옥류동천길·골목 산책", "수성동계곡"]
+- WALK: ["서촌 옥류동천길·골목 산책", "인왕산 수성동계곡"]
 - PARK: ["청운공원"]
 - PERFORMANCE: ["세종문화회관"]
-- BOOKSTORE: ["보안1942·보안책방"]
+- BOOKSTORE: ["보안책방"]
 - WORKSHOP: ["상촌재"]
-- SCENIC_VIEW: ["수성동계곡"]
+- SCENIC_VIEW: ["인왕산 수성동계곡"]
 
 ### 보류·남은 한계
 - SHOPPING / 오에프알 서울: 기존 서촌 기사와 최근 지도형 자료의 도로명·층수가 달라 이전 여부 확인 필요. 옛 주소로 확정하지 않음.
@@ -66,7 +66,7 @@
 - SHOPPING / 서촌 편집숍 골목·므스크샵·카리미즈: 국내 기자 탐방 기사에서 상품 탐색 목적은 확인되나 개별 주소·현행 운영 대조가 부족. 일반 상권 전체를 하나의 쇼핑 앵커로 강제하지 않음.
 - POPUP / 서촌 대관공간 일반: 한 번의 행사·협업만으로 지속 팝업 목적지를 만들지 않음. 반복 운영이 확인된 원모어백을 채택.
 - EXHIBITION / 성곡미술관·아트사이드 등 추가 갤러리: 지역 탐방 교차검색에 나타나지만 이번 원문 대조에서 운영·국내 방문 목적 근거를 충분히 확보하지 못해 보류.
-- WALK / 경복궁·경희궁·사직단·광화문광장: 잠재력 있는 추가 문화산책 후보. 이번 검증은 기존 옥류동천길·수성동계곡 중심으로 완료했으며 추가 구간의 법정동 범위·독립 걷기 목적 대조가 부족하여 보류.
+- WALK / 경복궁·경희궁·사직단·광화문광장: 잠재력 있는 추가 문화산책 후보. 이번 검증은 기존 옥류동천길·인왕산 수성동계곡 중심으로 완료했으며 추가 구간의 법정동 범위·독립 걷기 목적 대조가 부족하여 보류.
 - PARK / 사직공원·경희궁 녹지: 문화재 권역과 공원 자유이용이 다르다는 최근 자료가 있어 녹지 존재만으로 PARK 채택하지 않음. 청운공원의 직접 녹지 나들이 근거를 우선.
 - SCENIC_VIEW / 대한민국역사박물관 옥상·인왕산 전망: 전시 관람이나 정상 등산만으로 별도 경관 앵커를 자동 연결하지 않음. 공개 조망 구간의 현행 접근 검증 부족.
 - PERFORMANCE / 서촌 소규모 공연공간: 공간 존재·일회성 공연 언급 외 반복 관람 목적 근거가 부족. 세종문화회관의 실제 관람과 시즌편성을 우선.
@@ -107,20 +107,20 @@
 
 | 태그 | 앵커 | 방문 목적 | 근거 |
 |---|---|---|---|
-| CAFE | 카멜커피 서촌점 | 시그니처 커피와 돌담 앞 공간 체험 | [SRC-GS-CAMEL-FIELD](https://0327history.tistory.com/m/452) · [SRC-GS-CAMEL-INFO](https://www.cmlandco.kr/Location/) |
+| CAFE | 카멜커피 15호점 서촌 | 시그니처 커피와 돌담 앞 공간 체험 | [SRC-GS-CAMEL-FIELD](https://0327history.tistory.com/m/452) · [SRC-GS-CAMEL-INFO](https://www.cmlandco.kr/Location/) |
 | SHOPPING | 원모어백 | 작가 잡화·가방·문구를 탐색하고 구매 | [SRC-GS-ONEMORE-FIELD](https://wnfmaznzl1.tistory.com/entry/서촌-소품샵-원모어백one-more-bag-in-서울) · [SRC-GS-ONEMORE-INFO](https://onemorebag.kr/shopinfo/company.html) |
 | POPUP | 원모어백 | 교체되는 작가·브랜드 기획 팝업 탐방 | [SRC-GS-ONEMORE-FIELD](https://wnfmaznzl1.tistory.com/entry/서촌-소품샵-원모어백one-more-bag-in-서울) · [SRC-GS-ONEMORE-OPERATIONS](https://onemorebag.kr/article/notice/1/72909/) · [SRC-GS-ONEMORE-POPUP](https://www.onemorebag.kr/board/plot/list.html?board_no=12) |
 | EXHIBITION | 종로구립 박노수미술관 | 화가의 작품과 생활 가옥을 함께 관람 | [SRC-GS-PARKNOSU-FIELD](https://mediahub.seoul.go.kr/archives/2013552) · [SRC-GS-SEOCHEON-EDITOR](https://love.seoul.go.kr/articles/10498) |
 | EXHIBITION | 상촌재 | 한옥·온돌과 전통생활문화 전시 관람 | [SRC-GS-ALLEY-FIELD](https://mediahub.seoul.go.kr/archives/1195576) · [SRC-GS-SEOCHEON-EDITOR](https://love.seoul.go.kr/articles/10498) |
 | MARKET | 통인시장 | 엽전 도시락과 시장 점포·먹거리 구경 | [SRC-GS-ALLEY-FIELD](https://mediahub.seoul.go.kr/archives/1195576) · [SRC-GS-SEOCHEON-EDITOR](https://love.seoul.go.kr/articles/10498) |
 | WALK | 서촌 옥류동천길·골목 산책 | 주거 한옥과 예술가 흔적을 잇는 골목 걷기 | [SRC-GS-ALLEY-FIELD](https://mediahub.seoul.go.kr/archives/1195576) |
-| WALK | 수성동계곡 | 도심 계곡 산책로를 따라 자연 속 걷기 | [SRC-GS-SUSEONG-FIELD](https://mediahub.seoul.go.kr/archives/2018366) |
+| WALK | 인왕산 수성동계곡 | 도심 계곡 산책로를 따라 자연 속 걷기 | [SRC-GS-SUSEONG-FIELD](https://mediahub.seoul.go.kr/archives/2018366) |
 | PARK | 청운공원 | 언덕 녹지와 정자 주변에서 휴식·꽃 나들이 | [SRC-GS-CHEONGUN-FIELD](https://mediahub.seoul.go.kr/archives/2001186) |
-| SCENIC_VIEW | 수성동계곡 | 기린교·화강암 계곡·인왕산 배경 감상 | [SRC-GS-SUSEONG-FIELD](https://mediahub.seoul.go.kr/archives/2018366) |
+| SCENIC_VIEW | 인왕산 수성동계곡 | 기린교·화강암 계곡·인왕산 배경 감상 | [SRC-GS-SUSEONG-FIELD](https://mediahub.seoul.go.kr/archives/2018366) |
 | WORKSHOP | 상촌재 | 한옥에서 전통 소품을 직접 만드는 예약형 체험 | [SRC-GS-SANGCHON-CRAFT-FIELD](https://mediahub.seoul.go.kr/archives/2015906) · [SRC-GS-SEOCHEON-EDITOR](https://love.seoul.go.kr/articles/10498) |
 | PERFORMANCE | 세종문화회관 | 예매한 뮤지컬·연극·음악·무용 공연 관람 | [SRC-GS-SEJONG-FIELD](https://alwaysong.tistory.com/25) · [SRC-GS-SEJONG-SEASON](https://admin.sejongpac.or.kr/season/season2026/seasonProgram.do) |
-| BOOKSTORE | 보안1942·보안책방 | 예술·사회 주제의 독립서점 큐레이션 탐색 | [SRC-GS-BOAN-FIELD](https://www.newsverse.kr/news/articleView.html?idxno=8531) · [SRC-GS-BOAN-EDITOR](https://www.marieclairekorea.com/lifestyle/2023/05/seochon/) |
-| EXHIBITION | 보안1942·보안책방 | 옛 여관의 공간과 연결된 동시대 미술 전시 감상 | [SRC-GS-BOAN-FIELD](https://www.newsverse.kr/news/articleView.html?idxno=8531) · [SRC-GS-BOAN-EDITOR](https://www.marieclairekorea.com/lifestyle/2023/05/seochon/) |
+| BOOKSTORE | 보안책방 | 예술·사회 주제의 독립서점 큐레이션 탐색 | [SRC-GS-BOAN-FIELD](https://www.newsverse.kr/news/articleView.html?idxno=8531) · [SRC-GS-BOAN-EDITOR](https://www.marieclairekorea.com/lifestyle/2023/05/seochon/) |
+| EXHIBITION | 보안1942 | 옛 여관의 공간과 연결된 동시대 미술 전시 감상 | [SRC-GS-BOAN-FIELD](https://www.newsverse.kr/news/articleView.html?idxno=8531) · [SRC-GS-BOAN-EDITOR](https://www.marieclairekorea.com/lifestyle/2023/05/seochon/) |
 | EXHIBITION | 국립고궁박물관 | 조선 왕실·대한제국 유물과 기획전 감상 | [SRC-GS-GOGUNG-FIELD](https://mediahub.seoul.go.kr/archives/2018425) · [SRC-GS-GOGUNG-INFO](https://lle.jongno.go.kr/site/main/map/lle/139) |
 | EXHIBITION | 서울역사박물관 | 서울의 역사·도시모형과 생활문화 전시 관람 | [SRC-GS-SEOULHISTORY-FIELD](https://mediahub.seoul.go.kr/archives/2016345) |
 | EXHIBITION | 대한민국역사박물관 | 대한민국 근현대사 실물·영상 전시 관람 | [SRC-GS-MUCH-FIELD](https://mediahub.seoul.go.kr/archives/2005787) |

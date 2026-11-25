@@ -135,7 +135,7 @@ public class PlaceCheckController {
     @ResponseBody
     @Operation(
             summary = "저장된 장소의 네이버 링크 일괄 갱신",
-            description = "기존 장소명과 지번 주소로 네이버 검색 링크만 다시 생성합니다. 태그·점수·수집 상태는 변경하지 않습니다.",
+            description = "상세 링크는 유지하고 기존 장소명과 지번 주소로 검색 링크를 다시 생성합니다.",
             deprecated = true
     )
     public PlaceNaverLinkRefreshService.RefreshResult rebuildNaverLinks() {

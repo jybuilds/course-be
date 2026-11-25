@@ -24,14 +24,14 @@
 | CAFE | 밤부 베이커리&브루잉 서래 |
 | SHOPPING | 고투몰 · 신세계백화점 강남점 |
 | POPUP | 신세계백화점 강남점 |
-| EXHIBITION | 예술의전당 운영 전시공간 |
+| EXHIBITION | 예술의전당 |
 | MARKET | 양재꽃시장 |
-| WALK | 반포한강공원·서래섬 공개 수변 |
-| PARK | 반포한강공원·서래섬 공개 수변 |
+| WALK | 반포한강공원 |
+| PARK | 반포한강공원 |
 | PERFORMANCE | 예술의전당 오페라극장 |
 | BOOKSTORE | 교보문고 강남점 |
 | WORKSHOP | 선정 보류 — reviews참조 |
-| SCENIC_VIEW | 반포한강공원·서래섬 공개 수변 |
+| SCENIC_VIEW | 반포한강공원 |
 
 고투몰은 운영자선별 쇼핑자료의 한계가 있고, 교보강남은 실제후기의 최신성이 부족하다. 추가 서래마을카페·몽마르뜨공원·양재시민의숲·예술의전당음악당 등은 보완후보다. 키논은 지점·체험 변경 가능성을 남겼다.
 
@@ -67,11 +67,11 @@
 | SHOPPING | 고투몰 | 여러 패션·생활상가를 비교하며 쇼핑 | [SRC-SB-GOTO](https://gotomall.kr/community/shopping-log) · [SRC-SB-GOTO-AREA](https://seocho.newstool.co.kr/pdf/seocho_202501.pdf) |
 | SHOPPING | 신세계백화점 강남점 | 백화점 브랜드·디저트 상품 비교구매 | [SRC-SB-SSG](https://department.shinsegae.com/shopping/list.do?storeCd=SC00002) · [SRC-SB-SSG-VISIT](https://sungjung6.tistory.com/67) |
 | POPUP | 신세계백화점 강남점 | 교체되는 브랜드·식음 팝업 방문 | [SRC-SB-SSG](https://department.shinsegae.com/shopping/list.do?storeCd=SC00002) · [SRC-SB-SSG-VISIT](https://sungjung6.tistory.com/67) |
-| EXHIBITION | 예술의전당 운영 전시공간 | 운영 전시실의 미술·디자인·서예 전시 관람 | [SRC-SB-EXH](https://www.a4b4.co.kr/tag/%EC%98%88%EC%88%A0%EC%9D%98%EC%A0%84%EB%8B%B9) |
+| EXHIBITION | 예술의전당 | 운영 전시실의 미술·디자인·서예 전시 관람 | [SRC-SB-EXH](https://www.a4b4.co.kr/tag/%EC%98%88%EC%88%A0%EC%9D%98%EC%A0%84%EB%8B%B9) |
 | MARKET | 양재꽃시장 | 꽃·식물·원예재료 구경과 소매구매 | [SRC-SB-FLOWER](https://api.emetro.co.kr/article/20200602500157) · [SRC-SB-FLOWER-NOW](https://amp.seoul.co.kr/news/publicnews/local_govern/news_local/2026/05/08/20260508019011?cp=go) |
-| WALK | 반포한강공원·서래섬 공개 수변 | 강변과 서래섬 산책길 연결보행 | [SRC-SB-PARK](https://mediahub.seoul.go.kr/archives/2004701) |
-| PARK | 반포한강공원·서래섬 공개 수변 | 수변·꽃밭·공원에서 쉬며 나들이 | [SRC-SB-PARK](https://mediahub.seoul.go.kr/archives/2004701) |
-| SCENIC_VIEW | 반포한강공원·서래섬 공개 수변 | 교량·세빛섬·수면의 야경 감상 | [SRC-SB-PARK](https://mediahub.seoul.go.kr/archives/2004701) |
+| WALK | 반포한강공원 | 강변과 서래섬 산책길 연결보행 | [SRC-SB-PARK](https://mediahub.seoul.go.kr/archives/2004701) |
+| PARK | 반포한강공원 | 수변·꽃밭·공원에서 쉬며 나들이 | [SRC-SB-PARK](https://mediahub.seoul.go.kr/archives/2004701) |
+| SCENIC_VIEW | 반포한강공원 | 교량·세빛섬·수면의 야경 감상 | [SRC-SB-PARK](https://mediahub.seoul.go.kr/archives/2004701) |
 | PERFORMANCE | 예술의전당 오페라극장 | 무대·음악을 실제 객석에서 관람 | [SRC-SB-STAGE](https://wonderducks.tistory.com/60) |
 | BOOKSTORE | 교보문고 강남점 | 서가·기술도서·신간 탐색 | [SRC-SB-BOOK](https://studioego.tistory.com/tag/%EA%B5%90%EB%B3%B4%EB%AC%B8%EA%B3%A0) · [SRC-SB-BOOK-NOW](https://store.kyobobook.co.kr/store-info/015) |
 

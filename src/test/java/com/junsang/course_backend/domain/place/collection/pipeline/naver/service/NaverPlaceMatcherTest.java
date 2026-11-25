@@ -12,6 +12,8 @@ import com.junsang.course_backend.infra.naver.dto.response.NaverLocalSearchRespo
 import java.math.BigDecimal;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.Mockito;
 
 class NaverPlaceMatcherTest {
@@ -156,6 +158,57 @@ class NaverPlaceMatcherTest {
                 .isInstanceOfSatisfying(PlaceRefinementException.class, exception ->
                         assertThat(exception.getErrorCode())
                                 .isEqualTo(PlaceRefinementErrorCode.NAVER_PLACE_AMBIGUOUS));
+    }
+
+    @ParameterizedTest
+    @CsvSource(delimiter = '|', value = {
+            "삼육가 논현점|삼육가 본점|서울 강남구 논현동 198|강남대로114길 8|음식점 > 한식 > 육류,고기|음식점>한식>육류,고기요리",
+            "올아워카페 화곡점|올아워카페 24시무인카페 화곡점|서울 강서구 화곡동 1057|화곡로31길 45|음식점 > 무인카페|음식점>카페,디저트",
+            "파스퇴르밀크바NC백화점송파점|파스퇴르 밀크바 NC송파점|서울 송파구 문정동 634|충민로 66|음식점 > 아이스크림|음식점>카페,디저트"
+    })
+    void matchesKnownSpellingVariantsAtSameAddress(
+            String kakaoName, String naverName, String address, String road, String kakaoCategory, String naverCategory
+    ) {
+        var temp = temp(kakaoName, address, "서울 " + road, kakaoCategory);
+        var item = item(naverName, naverCategory, address + " 1층", "서울 " + road + " 1층");
+        assertThat(matcher.match(temp, List.of(item))).isSameAs(item);
+        var differentUnit = item(naverName, naverCategory, address + " 2층", "서울 " + road + " 2층");
+        var withFloor = temp(kakaoName, address, "서울 " + road + " 1층", kakaoCategory);
+        assertThatThrownBy(() -> matcher.match(withFloor, List.of(differentUnit)))
+                .isInstanceOf(PlaceRefinementException.class);
+    }
+
+    @Test
+    void usesCoordinatesOnlyForUnnumberedAddressWithExactName() {
+        var temp = temp("여의도한강공원 물빛무대앞광장", "서울 영등포구 여의도동 83-6", "", "여행 > 공원시설물");
+        var close = new NaverLocalItem("여의도한강공원물빛무대앞광장", "", "도시,테마공원>부속시설", "", "",
+                "서울특별시 영등포구 여의도동", "서울특별시 영등포구", "1269269600", "375315231");
+        assertThat(matcher.match(temp, List.of(close))).isSameAs(close);
+        var closeWithDifferentParcel = new NaverLocalItem(close.title(), "", close.category(), "", "",
+                "서울특별시 영등포구 여의도동 99", "", close.mapx(), close.mapy());
+        assertThatThrownBy(() -> matcher.match(temp, List.of(closeWithDifferentParcel)))
+                .isInstanceOf(PlaceRefinementException.class);
+        var distant = new NaverLocalItem(close.title(), "", close.category(), "", "",
+                close.address(), "", close.mapx(), "375325231");
+        assertThatThrownBy(() -> matcher.match(temp, List.of(distant)))
+                .isInstanceOf(PlaceRefinementException.class);
+    }
+
+    @Test
+    void rejectsDifferentBranchesAndUnrelatedPartialNames() {
+        var branch = temp("삼육가 논현점", "서울 강남구 논현동 198", "서울 강남대로114길 8", "음식점 > 한식");
+        var otherBranch = item("삼육가 영등포점", "음식점>한식", branch.getAddressName(), branch.getRoadAddressName());
+        assertThatThrownBy(() -> matcher.match(branch, List.of(otherBranch)))
+                .isInstanceOf(PlaceRefinementException.class);
+        var cafe = temp("굿데이", "서울 서초구 반포동 885", "서울 신반포로 27-6", "음식점 > 카페");
+        var unrelated = item("굿데이굿플라워", "음식점>카페", "서울 서초구 방배동 768-14", "");
+        assertThat(matcher.independentCandidates(cafe, List.of(unrelated))).isEmpty();
+    }
+
+    private PlaceCollectionTemp temp(String name, String address, String road, String category) {
+        return PlaceCollectionTemp.create(Mockito.mock(Area.class), PlaceProvider.KAKAO, "example", PlaceType.ACTIVITY,
+                name, address, road, category, null,
+                new BigDecimal("37.5314574"), new BigDecimal("126.9269813"), null, null);
     }
 
     private PlaceCollectionTemp createTemp() {

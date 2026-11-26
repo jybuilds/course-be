@@ -21,6 +21,7 @@ spring:
       mode: never
 
 server:
+  forward-headers-strategy: framework
   port: ${PORT:8080}
   servlet:
     context-path: ${SERVER_CONTEXT_PATH:}

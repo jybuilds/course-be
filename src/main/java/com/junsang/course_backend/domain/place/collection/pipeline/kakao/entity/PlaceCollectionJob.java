@@ -77,6 +77,13 @@ public class PlaceCollectionJob {
     @Column(name = "collection_run_key", length = 36)
     private String collectionRunKey;
 
+    public static final String SEOUL_KEYWORD_RUN = "seoul-extra-keywords-202612";
+    public static final String SEOUL_KEYWORD_END = "2026-12-18T15:00:00Z";
+
+    public boolean isSeoulKeywordRun() {
+        return SEOUL_KEYWORD_RUN.equals(collectionRunKey);
+    }
+
     @Column(nullable = false)
     private int depth;
 

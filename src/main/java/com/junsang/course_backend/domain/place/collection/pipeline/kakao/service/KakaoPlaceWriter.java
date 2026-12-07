@@ -10,6 +10,7 @@ import com.junsang.course_backend.domain.place.repository.AreaRepository;
 import com.junsang.course_backend.domain.place.collection.repository.PlaceCollectionTempRepository;
 import com.junsang.course_backend.infra.kakao.dto.response.KakaoPlaceDocument;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -51,10 +52,20 @@ public class KakaoPlaceWriter {
         // 한 페이지의 Area·기존 Temp를 한 번에 읽어 장소마다 발생하던 조회 N+1을 막는다.
         Map<String, Area> areasByCode = findAreasByCode(resolvedDocuments);
         Map<String, PlaceCollectionTemp> tempsByProviderPlaceId = findTempsByProviderPlaceId(resolvedDocuments);
+        Set<String> existingPlaceIds = job.isSeoulKeywordRun()
+                ? Set.copyOf(new NamedParameterJdbcTemplate(jdbc).queryForList(
+                        "SELECT provider_place_id FROM places WHERE provider = 'KAKAO' AND provider_place_id IN (:ids)",
+                        Map.of("ids", distinctProviderPlaceIds(resolvedDocuments)),
+                        String.class
+                ))
+                : Set.of();
         List<PlaceCollectionTemp> tempsToSave = new ArrayList<>();
         for (ResolvedDocument resolved : resolvedDocuments) {
             KakaoPlaceDocument document = resolved.document();
             PlaceCollectionTemp temp = tempsByProviderPlaceId.get(document.id());
+            if (job.isSeoulKeywordRun() && (temp != null || existingPlaceIds.contains(document.id()))) {
+                continue;
+            }
             if (temp != null && temp.getStatus().screenedOut()) {
                 continue;
             }

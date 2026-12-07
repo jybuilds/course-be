@@ -1,9 +1,6 @@
 package com.junsang.course_backend.domain.place.collection.scheduling.scheduler;
 
-import java.util.List;
-
 import com.junsang.course_backend.domain.place.collection.budget.CollectionDeferredException;
-import com.junsang.course_backend.domain.place.collection.pipeline.kakao.entity.CollectionJobStatus;
 import com.junsang.course_backend.domain.place.collection.pipeline.kakao.repository.PlaceCollectionJobRepository;
 import com.junsang.course_backend.domain.place.collection.pipeline.kakao.service.KakaoAreaCollectionService;
 
@@ -39,9 +36,7 @@ public class KakaoCollectionScheduler {
 
     private void execute() {
         if (!state.canCollectKakao()) return;
-        if (!jobs.existsByStatusIn(List.of(
-                CollectionJobStatus.READY,
-                CollectionJobStatus.RUNNING))) {
+        if (!jobs.existsOpenJobs()) {
             for (var area : policy.nextAreas()) registration.register(area.getId());
         }
         service.resumePendingJobs(policy.settings().getKakao().getBatchSize(), state::canCollectKakao);

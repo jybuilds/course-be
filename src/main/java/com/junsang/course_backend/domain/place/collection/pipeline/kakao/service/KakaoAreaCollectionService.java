@@ -13,6 +13,7 @@ import com.junsang.course_backend.infra.kakao.KakaoLocalClient;
 import com.junsang.course_backend.infra.kakao.dto.request.KakaoCategorySearchRequest;
 import com.junsang.course_backend.infra.kakao.dto.request.KakaoKeywordSearchRequest;
 import com.junsang.course_backend.infra.kakao.dto.response.KakaoKeywordSearchResponse;
+import java.time.Instant;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -21,6 +22,7 @@ import org.springframework.stereotype.Service;
 @Service
 @RequiredArgsConstructor
 public class KakaoAreaCollectionService {
+    private static final Instant SEOUL_KEYWORD_END = Instant.parse(PlaceCollectionJob.SEOUL_KEYWORD_END);
     private static final int PAGE_SIZE = 15;
     private static final int BINARY_SPLIT_THRESHOLD_METERS = 500;
     // 기본 Area 검색은 유지하고, 포화 셀만 약 50m까지 분할한다.
@@ -99,6 +101,9 @@ public class KakaoAreaCollectionService {
 
     // Job 생성 시점에 저장한 검색 방식과 조건 스냅샷으로 카카오 API를 호출한다.
     private KakaoKeywordSearchResponse search(PlaceCollectionJob job, int page) {
+        if (job.isSeoulKeywordRun() && !Instant.now().isBefore(SEOUL_KEYWORD_END)) {
+            throw new CollectionDeferredException(SEOUL_KEYWORD_END);
+        }
         // 카테고리 검색
         if (job.getSearchType() == CollectionSearchType.CATEGORY) {
             return kakaoLocalClient.searchCategory(new KakaoCategorySearchRequest(

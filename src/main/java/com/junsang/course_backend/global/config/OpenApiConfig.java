@@ -18,7 +18,7 @@ import org.springframework.context.annotation.Configuration;
         ),
         @Tag(
                 name = "2. 앵커 목록 추천",
-                description = "선택한 Area 안에서 사용자 선택지와 인기도를 반영해 앵커 장소를 추천하는 단계입니다."
+                description = "선택한 지역과 태그에 연결된 활성 앵커 장소를 조회하는 단계입니다."
         ),
         @Tag(
                 name = "3. 코스 추천",

@@ -58,6 +58,7 @@ services:
       - "${APP_PORT:-8080}:8080"
     volumes:
       - course-app-logs:/var/log/course
+      - ./images:/app/images
     depends_on:
       postgres:
         condition: service_healthy

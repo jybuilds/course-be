@@ -92,3 +92,9 @@ place-collection:
     max-active-batches: 2
     max-naver-backlog: 10000
     max-ai-backlog: 5000
+
+image:
+  storage:
+    local:
+      directory: ./images
+      public-base-url: /course/images

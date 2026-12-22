@@ -11,7 +11,13 @@ import com.junsang.course_backend.domain.place.repository.TagRepository;
 import com.junsang.course_backend.recommendation.calculator.AreaRecommendationCalculator;
 import com.junsang.course_backend.recommendation.dto.request.RecommendationRequest;
 import com.junsang.course_backend.recommendation.dto.response.recommendationAreas.RecommendationAreasResponse;
-import com.junsang.course_backend.recommendation.dto.response.recommendationAreas.RecommendationAreasResponse.RecommendedVisitPlace;
+import com.junsang.course_backend.recommendation.dto.response.recommendationAreas.AreaAnchorsResponse;
+import com.junsang.course_backend.domain.place.entity.Place;
+import com.junsang.course_backend.domain.place.repository.PlaceRepository;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.http.HttpStatus;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import com.junsang.course_backend.recommendation.dto.response.recommendationOptions.CompanionTypeOptionResponse;
 import com.junsang.course_backend.recommendation.dto.response.recommendationOptions.CityOptionResponse;
 import com.junsang.course_backend.recommendation.dto.response.recommendationOptions.RecommendationOptionsResponse;
@@ -57,6 +63,7 @@ public class RecommendationService {
     private final TagRepository tagRepository;
     private final AreaTagRepository areaTagRepository;
     private final AreaRepository areaRepository;
+    private final PlaceRepository placeRepository;
     private final AreaRecommendationCalculator areaRecommendationCalculator;
 
     // 도시, 태그, 시간대 선택지를 반환한다.
@@ -133,20 +140,11 @@ public class RecommendationService {
     }
 
     private RecommendationAreasResponse toAreaResponse(List<Area> areas, Map<Long, List<AreaTag>> tagsByArea) {
-        Set<Long> areaTagIds = areas.stream()
-                .flatMap(area -> tagsByArea.getOrDefault(area.getId(), List.of()).stream())
-                .map(AreaTag::getId)
-                .collect(Collectors.toSet());
-        Map<Long, List<RecommendedVisitPlace>> anchorsByAreaTag = areaTagIds.isEmpty() ? Map.of()
-                : areaTagRepository.findRecommendedAnchors(areaTagIds).stream()
-                        .collect(Collectors.groupingBy(AreaTagRepository.RecommendedAnchor::getAreaTagId,
-                                Collectors.mapping(anchor -> new RecommendedVisitPlace(
-                                        anchor.getPlaceId(), anchor.getName()), Collectors.toList())));
         return new RecommendationAreasResponse(areas.stream()
                 .map(area -> new RecommendationAreasResponse.areaResponse(
                         area.getId(), area.getName(),
                         tagsByArea.getOrDefault(area.getId(), List.of()).stream()
-                                .map(tag -> toAreaTagResponse(tag, anchorsByAreaTag.getOrDefault(tag.getId(), List.of())))
+                                .map(this::toAreaTagResponse)
                                 .toList()))
                 .toList());
     }
@@ -168,14 +166,50 @@ public class RecommendationService {
         );
     }
 
-    private RecommendationAreasResponse.AreaTagResponse toAreaTagResponse(
-            AreaTag areaTag, List<RecommendedVisitPlace> anchors
-    ) {
+    public AreaAnchorsResponse getAreaAnchors(Long areaId, List<String> tagCodes) {
+        Area area = areaRepository.findById(areaId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "지역을 찾을 수 없습니다."));
+        List<AreaTag> tags = areaTagRepository.findAllByAreaIds(List.of(areaId)).stream()
+                .filter(tag -> tag.getTag().isActive())
+                .filter(tag -> tagCodes == null || tagCodes.isEmpty() || tagCodes.contains(tag.getTag().getCode()))
+                .sorted(java.util.Comparator.comparingInt(tag -> tag.getTag().getDisplayOrder()))
+                .toList();
+        Set<Long> ids = tags.stream().map(AreaTag::getId).collect(Collectors.toSet());
+        if (ids.isEmpty()) return new AreaAnchorsResponse(areaId, area.getName(), List.of());
+        Map<Long, List<AreaTagRepository.RecommendedAnchor>> grouped = areaTagRepository.findRecommendedAnchors(ids).stream()
+                .collect(Collectors.groupingBy(AreaTagRepository.RecommendedAnchor::getAreaTagId));
+        Map<Long, AreaAnchorsResponse.AnchorTag> tagById = tags.stream().collect(Collectors.toMap(
+                AreaTag::getId, tag -> new AreaAnchorsResponse.AnchorTag(tag.getTag().getCode(), tag.getTag().getDisplayName())));
+        Map<Long, LinkedHashSet<AreaAnchorsResponse.AnchorTag>> placeTags = new LinkedHashMap<>();
+        int index = 0;
+        boolean remaining;
+        do {
+            remaining = false;
+            for (AreaTag tag : tags) {
+                List<AreaTagRepository.RecommendedAnchor> candidates = grouped.getOrDefault(tag.getId(), List.of());
+                if (index < candidates.size()) {
+                    remaining = true;
+                    var candidate = candidates.get(index);
+                    placeTags.computeIfAbsent(candidate.getPlaceId(), ignored -> new LinkedHashSet<>()).add(tagById.get(tag.getId()));
+                }
+            }
+            index++;
+        } while (remaining);
+        Map<Long, Place> places = placeRepository.findAllById(placeTags.keySet()).stream()
+                .collect(Collectors.toMap(Place::getId, place -> place));
+        List<AreaAnchorsResponse.Anchor> anchors = placeTags.entrySet().stream().filter(entry -> places.containsKey(entry.getKey()))
+                .map(entry -> {
+                    Place place = places.get(entry.getKey());
+                    List<String> images = place.getImageUrls();
+                    String image = images == null || images.isEmpty() ? null : images.getFirst();
+                    return new AreaAnchorsResponse.Anchor(place.getId(), place.getName(), List.copyOf(entry.getValue()), image, null);
+                }).toList();
+        return new AreaAnchorsResponse(areaId, area.getName(), anchors);
+    }
+
+    private RecommendationAreasResponse.AreaTagResponse toAreaTagResponse(AreaTag areaTag) {
         return new RecommendationAreasResponse.AreaTagResponse(
-                areaTag.getTag().getDisplayName(),
-                anchors,
-                areaTag.getAttractionFeatures(),
-                areaTag.getDifferentiators()
-        );
+                areaTag.getTag().getCode(), areaTag.getTag().getDisplayName(),
+                areaTag.getAttractionFeatures(), areaTag.getDifferentiators());
     }
 }

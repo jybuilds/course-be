@@ -22,9 +22,11 @@ import org.junit.jupiter.api.Test;
 class RecommendationServiceTest {
     private final AreaTagRepository areaTags = mock(AreaTagRepository.class);
     private final AreaRepository areas = mock(AreaRepository.class);
+    private final PlaceRepository places = mock(PlaceRepository.class);
+    private final com.junsang.course_backend.global.image.ImageStorage imageStorage = mock(com.junsang.course_backend.global.image.ImageStorage.class);
     private final RecommendationService service = new RecommendationService(
             mock(CityRepository.class), mock(TagRepository.class), areaTags, areas,
-            mock(PlaceRepository.class), new AreaRecommendationCalculator());
+            places, new AreaRecommendationCalculator(), imageStorage);
 
     @Test
     void multiTagLoadsOnceAndGroupsSelectedTagsInCalculatorOrder() {
@@ -83,6 +85,32 @@ class RecommendationServiceTest {
         var result = service.recommendationAreas(request(List.of("CAFE")));
         assertThat(result.areas()).extracting(r -> r.areaId()).containsExactly(2L, 1L);
         verifyNoInteractions(areas);
+    }
+
+    @Test
+    void returnsCreditForTheDisplayedImage() {
+        Area a = area(1L);
+        AreaTag tag = row(a, "CAFE", 1);
+        Tag anchorTag = tag.getTag();
+        long tagId = tag.getId();
+        when(anchorTag.isActive()).thenReturn(true);
+        when(areas.findById(1L)).thenReturn(java.util.Optional.of(a));
+        when(areaTags.findAllByAreaIds(List.of(1L))).thenReturn(List.of(tag));
+        var anchor = mock(AreaTagRepository.RecommendedAnchor.class);
+        when(anchor.getAreaTagId()).thenReturn(tagId);
+        when(anchor.getPlaceId()).thenReturn(42L);
+        when(areaTags.findRecommendedAnchors(Set.of(tagId))).thenReturn(List.of(anchor));
+        var place = mock(com.junsang.course_backend.domain.place.entity.Place.class);
+        var credit = new com.junsang.course_backend.domain.place.entity.PlaceImageCredit("저작자", "제3유형", "https://example.org", false);
+        when(place.getId()).thenReturn(42L);
+        when(place.getName()).thenReturn("장소");
+        when(place.getImageUrls()).thenReturn(List.of("places/42/photo.jpg"));
+        when(place.getImageCredits()).thenReturn(java.util.Map.of("places/42/photo.jpg", credit));
+        when(places.findAllById(any())).thenReturn(List.of(place));
+        when(imageStorage.getUrl("places/42/photo.jpg")).thenReturn("/course/images/places/42/photo.jpg");
+        var result = service.getAreaAnchors(1L, List.of("CAFE"));
+        assertThat(result.anchors().getFirst().imageCredit()).isEqualTo(credit);
+        assertThat(result.anchors().getFirst().imageUrl()).isEqualTo("/course/images/places/42/photo.jpg");
     }
 
     private RecommendationRequest request(List<String> tags) {

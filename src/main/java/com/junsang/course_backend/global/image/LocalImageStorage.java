@@ -29,7 +29,15 @@ public class LocalImageStorage implements ImageStorage{
         Path target = resolvePath(path);
         try {
             Files.createDirectories(target.getParent());
-            Files.copy(inputStream, target);
+            try (var output = Files.newOutputStream(target, java.nio.file.StandardOpenOption.CREATE_NEW)) {
+                try {
+                    inputStream.transferTo(output);
+                } catch (IOException exception) {
+                    try { Files.deleteIfExists(target); }
+                    catch (IOException cleanupFailure) { exception.addSuppressed(cleanupFailure); }
+                    throw exception;
+                }
+            }
             return path;
         } catch (IOException exception) {
             throw new UncheckedIOException("이미지 저장에 실패했습니다.", exception);
@@ -40,6 +48,15 @@ public class LocalImageStorage implements ImageStorage{
     public String getUrl(String path) {
         resolvePath(path);
         return publicBaseUrl + "/" + UriUtils.encodePath(path, StandardCharsets.UTF_8);
+    }
+
+    @Override
+    public void delete(String path) {
+        try {
+            Files.deleteIfExists(resolvePath(path));
+        } catch (IOException exception) {
+            throw new UncheckedIOException("이미지 삭제에 실패했습니다.", exception);
+        }
     }
 
     private Path resolvePath(String path) {

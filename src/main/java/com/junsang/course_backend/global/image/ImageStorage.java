@@ -7,4 +7,6 @@ public interface ImageStorage {
     String save(String path, InputStream inputStream);
 
     String getUrl(String path);
+
+    void delete(String path);
 }

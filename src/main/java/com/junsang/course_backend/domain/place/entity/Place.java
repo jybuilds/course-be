@@ -20,6 +20,7 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 import java.time.LocalDateTime;
 
 /// 외부 API에서 수집·정제한 장소 Table
@@ -58,6 +59,10 @@ public class Place {
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "image_urls", columnDefinition = "jsonb")
     private List<String> imageUrls;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "image_credits", nullable = false, columnDefinition = "jsonb")
+    private Map<String, PlaceImageCredit> imageCredits = new java.util.LinkedHashMap<>();
 
     @Column(name = "address_name", length = 500)
     private String addressName;
@@ -199,6 +204,10 @@ public class Place {
 
     public void updateNeedsReview(boolean needsReview) {
         this.needsReview = needsReview;
+    }
+
+    public void updateImageCredits(Map<String, PlaceImageCredit> imageCredits) {
+        this.imageCredits = new java.util.LinkedHashMap<>(imageCredits);
     }
 
     public void updateImageUrls(List<String> imageUrls) {

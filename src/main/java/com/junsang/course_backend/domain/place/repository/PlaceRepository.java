@@ -13,6 +13,10 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 public interface PlaceRepository extends JpaRepository<Place, Long> {
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+    @Query("select p from Place p where p.id = :id")
+    Optional<Place> findByIdForImageUpdate(@Param("id") Long id);
+
     Optional<Place> findByProviderAndProviderPlaceId(PlaceProvider provider, String providerPlaceId);
 
     @EntityGraph(attributePaths = "area")

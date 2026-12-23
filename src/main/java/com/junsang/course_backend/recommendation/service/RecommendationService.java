@@ -24,6 +24,7 @@ import com.junsang.course_backend.recommendation.dto.response.recommendationOpti
 import com.junsang.course_backend.recommendation.dto.response.recommendationOptions.TagResponse;
 import com.junsang.course_backend.recommendation.dto.response.recommendationOptions.TimeSlotOptionResponse;
 import com.junsang.course_backend.recommendation.dto.response.recommendationOptions.SelectionRulesResponse;
+import com.junsang.course_backend.global.image.ImageStorage;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.data.domain.PageRequest;
@@ -65,6 +66,7 @@ public class RecommendationService {
     private final AreaRepository areaRepository;
     private final PlaceRepository placeRepository;
     private final AreaRecommendationCalculator areaRecommendationCalculator;
+    private final ImageStorage imageStorage;
 
     // 도시, 태그, 시간대 선택지를 반환한다.
     public RecommendationOptionsResponse getOptions() {
@@ -200,9 +202,23 @@ public class RecommendationService {
         List<AreaAnchorsResponse.Anchor> anchors = placeTags.entrySet().stream().filter(entry -> places.containsKey(entry.getKey()))
                 .map(entry -> {
                     Place place = places.get(entry.getKey());
+
                     List<String> images = place.getImageUrls();
-                    String image = images == null || images.isEmpty() ? null : images.getFirst();
-                    return new AreaAnchorsResponse.Anchor(place.getId(), place.getName(), List.copyOf(entry.getValue()), image, null);
+                    String image = null;
+
+                    if (images != null && !images.isEmpty()) {
+                        String imagePath = images.getFirst();
+
+                        if (imagePath.startsWith("http://") || imagePath.startsWith("https://")) {
+                            image = imagePath;
+                        } else {
+                            image = imageStorage.getUrl(imagePath);
+                        }
+                    }
+
+                    var credit = images == null || images.isEmpty() || place.getImageCredits() == null
+                            ? null : place.getImageCredits().get(images.getFirst());
+                    return new AreaAnchorsResponse.Anchor(place.getId(), place.getName(), List.copyOf(entry.getValue()), image, null, credit);
                 }).toList();
         return new AreaAnchorsResponse(areaId, area.getName(), anchors);
     }

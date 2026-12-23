@@ -1,6 +1,8 @@
 package com.junsang.course_backend.domain.place.service;
 
 import com.junsang.course_backend.domain.place.entity.Place;
+import com.junsang.course_backend.domain.place.entity.Area;
+import com.junsang.course_backend.domain.place.entity.City;
 import com.junsang.course_backend.domain.place.entity.PlaceImageCredit;
 import com.junsang.course_backend.domain.place.repository.PlaceRepository;
 import com.junsang.course_backend.global.exception.BusinessException;
@@ -26,6 +28,7 @@ import java.util.Map;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.UUID;
+import java.nio.file.Path;
 
 @Slf4j
 @Service
@@ -43,7 +46,12 @@ public class PlaceImageService {
         byte[] bytes = file.getBytes();
         String extension = imageExtension(bytes);
         Place place = findPlace(placeId);
-        String path = "places/" + placeId + "/" + UUID.randomUUID() + "." + extension;
+        Area area = place.getArea();
+        City city = area.getCity();
+        String path = directoryName(city.getName(), city.getId()) + "/"
+                + directoryName(area.getName(), area.getId()) + "/"
+                + directoryName(place.getName(), placeId) + "/"
+                + UUID.randomUUID() + "." + extension;
         storage.save(path, new ByteArrayInputStream(bytes));
         TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
             @Override
@@ -66,7 +74,7 @@ public class PlaceImageService {
     public void delete(Long placeId, String path) {
         Place place = findPlace(placeId);
         List<String> images = new ArrayList<>(place.getImageUrls() == null ? List.of() : place.getImageUrls());
-        if (!path.startsWith("places/" + placeId + "/") || !images.remove(path)) {
+        if (!isOwnedPath(path, placeId) || !images.remove(path)) {
             throw new BusinessException(ErrorCode.PLACE_IMAGE_NOT_FOUND);
         }
         place.updateImageUrls(images);
@@ -77,6 +85,29 @@ public class PlaceImageService {
             @Override
             public void afterCommit() { deleteFile(path); }
         });
+    }
+
+    private String directoryName(String name, Long id) {
+        String safeName = name.replaceAll("[^\\p{L}\\p{N}._ -]", "_").trim()
+                .replaceAll("[. ]+$", "");
+        safeName = safeName.codePoints().limit(60)
+                .collect(StringBuilder::new, StringBuilder::appendCodePoint, StringBuilder::append).toString();
+        if (safeName.isBlank() || safeName.equals(".") || safeName.equals("..")) {
+            safeName = "이름없음";
+        }
+        return safeName + "-" + id;
+    }
+
+    private boolean isOwnedPath(String path, Long placeId) {
+        if (path == null || path.isBlank() || path.contains("\\")) return false;
+        Path relative = Path.of(path);
+        if (relative.isAbsolute() || !relative.normalize().equals(relative)) return false;
+        if (relative.getNameCount() == 3) {
+            return relative.getName(0).toString().equals("places")
+                    && relative.getName(1).toString().equals(placeId.toString());
+        }
+        return relative.getNameCount() == 4
+                && relative.getName(2).toString().endsWith("-" + placeId);
     }
 
     private Place findPlace(Long id) {
